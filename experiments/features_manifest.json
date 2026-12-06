@@ -1,0 +1,38 @@
+{
+ "features/Algorithm-Generated_train.pt": {
+  "sha256": "8f05d8d68e4e455042e0a5edac3c8c15aa989c934e6a8a1d9d795985eef623ac",
+  "meta": {
+   "model": "/home/user/hf/Qwen3-Embedding-0.6B",
+   "revision": "",
+   "subset": "Algorithm-Generated",
+   "split": "train",
+   "n_files": 1564,
+   "seconds": 3650.7,
+   "sec_per_traj": 2.3342,
+   "n_truncated_steps": 0,
+   "torch": "2.3.0+cu121",
+   "transformers": "4.51.3",
+   "device": "cpu",
+   "dtype": "float32",
+   "attn_impl": "sdpa"
+  }
+ },
+ "features/Algorithm-Generated_test.pt": {
+  "sha256": "22c9d44e2fb08246008a26416ab43efcc555b7f305146d1d9c9fbd554fb2c63d",
+  "meta": {
+   "model": "/home/user/hf/Qwen3-Embedding-0.6B",
+   "revision": "",
+   "subset": "Algorithm-Generated",
+   "split": "test",
+   "n_files": 126,
+   "seconds": 1.6,
+   "sec_per_traj": 0.0126,
+   "n_truncated_steps": 3,
+   "torch": "2.3.0+cu121",
+   "transformers": "4.51.3",
+   "device": "cpu",
+   "dtype": "float32",
+   "attn_impl": "sdpa"
+  }
+ }
+}
