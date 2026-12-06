@@ -4,3 +4,5 @@ __pycache__/
 *.pth
 .venv/
 kaggle_out/
+features/
+logs/
