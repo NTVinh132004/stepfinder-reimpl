@@ -62,6 +62,18 @@ def main():
                 seeds = ",".join(str(r["seed"]) for r in rs) or "—"
                 out.append(f"| {name} | {proto} | {seeds} | " + " | ".join(cells) + f" | {ep} |")
         out.append("")
+    bp = "experiments/runs/baselines/const_step.json"
+    if os.path.exists(bp):
+        b = json.load(open(bp))
+        out += ["## Baseline hằng số (luôn dự đoán step k, 0-based)", "",
+                "Từ `experiments/runs/baselines/const_step.json` (`scripts/const_baseline.py`).", "",
+                "| Chọn k trên | k | acc test (126) | acc test_disjoint (111) |", "|---|---|---|---|"]
+        for key in ("select_on_train_full", "select_on_train_split", "select_on_val"):
+            r = b[key]
+            out.append(f"| {key[10:]} | {r['k']} | {100 * r['test_acc']:.2f} | {100 * r['test_disjoint_acc']:.2f} |")
+        o = b["oracle_on_test"]
+        out += ["", "Tham khảo (nhìn test, KHÔNG hợp lệ để so sánh): " + ", ".join(
+            f"k={k}: {100 * v:.2f}" for k, v in o.items()) + ".", ""]
     out += ["Nguồn số paper: " + "; ".join(f"{m}: {v[1]}" for m, v in PAPER.items()) + ".", ""]
     print("\n".join(out))
 

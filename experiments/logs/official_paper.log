@@ -1,0 +1,5 @@
+==> experiments/runs/official/alg_paper__paper__seed0.json: test acc 0.3175 best_epoch 16
+==> experiments/runs/official/alg_paper__paper__seed1.json: test acc 0.2857 best_epoch 14
+==> experiments/runs/official/alg_paper__paper__seed2.json: test acc 0.3175 best_epoch 20
+==> experiments/runs/official/alg_paper__paper__seed3.json: test acc 0.2937 best_epoch 14
+==> experiments/runs/official/alg_paper__paper__seed4.json: test acc 0.2540 best_epoch 15
