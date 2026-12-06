@@ -1,0 +1,44 @@
+{
+ "n_test": 58,
+ "n_train_tasks": 145,
+ "overlapping_test_files": [
+  "14.json",
+  "45.json",
+  "49.json",
+  "51.json"
+ ],
+ "details": {
+  "14.json": [
+   {
+    "ratio": 1.0,
+    "gt_equal": true,
+    "n_train_trajs": 18,
+    "train_example": "trajectory_1253.json"
+   }
+  ],
+  "45.json": [
+   {
+    "ratio": 1.0,
+    "gt_equal": true,
+    "n_train_trajs": 18,
+    "train_example": "trajectory_1235.json"
+   }
+  ],
+  "49.json": [
+   {
+    "ratio": 0.958,
+    "gt_equal": true,
+    "n_train_trajs": 18,
+    "train_example": "trajectory_0051.json"
+   }
+  ],
+  "51.json": [
+   {
+    "ratio": 0.668,
+    "gt_equal": true,
+    "n_train_trajs": 18,
+    "train_example": "trajectory_2189.json"
+   }
+  ]
+ }
+}
