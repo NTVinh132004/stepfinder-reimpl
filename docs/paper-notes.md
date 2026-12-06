@@ -125,7 +125,9 @@ Python 3.12, PyTorch 2.3.0, CUDA 12.1, 1× RTX 3080 Ti.
 | mistake_step TB | 8.0 | 3.0 | 9.9 | 15.2 |
 
 - `mistake_step` là chỉ số **0-based** vào `history` (kiểm tra: tên agent tại chỉ số đó khớp `mistake_agent` ở 123/126 Alg-test, 56/58 HC-test).
-- Không có câu hỏi trùng khớp hoàn toàn giữa train và test. Tuy nhiên 11 câu (Alg) và 4 câu (HC) trùng 200 ký tự đầu → cần kiểm tra near-duplicate trước khi kết luận.
+- **Rò rỉ mức task (trái với câu "strictly disjoint at the task level" của paper).** Sau khi bỏ dòng file đính kèm và chuẩn hoá, có **15/126 file test Alg** (1, 3, 8, 22, 30, 34, 36, 48, 49, 50, 57, 61, 63, 84, 91) có cùng câu hỏi **và** cùng ground truth với một task train. Các task này chiếm 270/1.564 trajectory train. Với HC con số là 4/58 file test (72 trajectory train). Câu hỏi chỉ khác nhau ở đường dẫn file đính kèm (`[Attachment File]: /Data2/...`), nên phép so khớp chuỗi thô không phát hiện ra. Kết quả kiểm tra nằm ở `experiments/splits/*_overlap.json`, do `scripts/check_overlap.py` tạo.
+  - Không có log nào bị sao chép nguyên văn. Trajectory train là bản LLM sinh lại cho cùng task (độ giống nội dung khoảng 0.6–0.9). Với một số task, bước lỗi trùng với nhãn test, ví dụ 6/18 trajectory train của task test 30 có cùng `mistake_step`.
+  - Cách xử lý: báo kết quả trên đủ 126 file (để so với paper), kèm tập con **test_disjoint gồm 111 file** (`experiments/splits/Algorithm-Generated_split.json`).
 - **Lệch phân phối rõ rệt**: train Alg dài gấp đôi test và lỗi nằm muộn hơn; HC test dài hơn train nhiều (tới 130 step). Điều này giải thích vì sao position bias quan trọng.
 - Số câu hỏi khác nhau ít hơn số task paper ghi (87 vs 92, 145 vs 186) — có thể do cách đếm; sẽ ghi lại như một điểm chưa giải thích được.
 - License: repo Who&When (GitHub) là MIT; repo StepFinder là MIT. Dù vậy repo này **không commit dữ liệu**, chỉ cung cấp script tải.

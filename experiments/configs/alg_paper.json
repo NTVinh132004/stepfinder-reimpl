@@ -1,0 +1,11 @@
+{
+  "_source": "Paper Table 1 (Alg) + Section 5.4; khớp default của main.py chính thức",
+  "subset": "Algorithm-Generated",
+  "content_dim": 128, "agent_dim": 32,
+  "hidden_dim": 64, "lstm_layers": 2, "dropout": 0.5,
+  "num_heads": 2, "head_dim": 32,
+  "alpha": 0.1, "beta": 0.9, "gamma": 0.4, "scales": [1, 2], "lambda_temporal": 0.9,
+  "lr": 1e-3, "weight_decay": 1e-5, "batch_size": 16,
+  "epochs": 50, "patience": 10, "grad_clip": 1.0,
+  "seeds": [0, 1, 2, 3, 4]
+}
