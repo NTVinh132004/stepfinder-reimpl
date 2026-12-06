@@ -1,0 +1,6 @@
+# Môi trường train/eval (CPU hoặc GPU). Khớp pin của paper / code gốc.
+# Python 3.12 (paper dùng 3.12). torch 2.3.0 không có wheel cho Python 3.13.
+torch==2.3.0
+numpy==1.26.4
+# Chỉ cần cho bước encode (chạy trên Kaggle):
+transformers==4.51.3
