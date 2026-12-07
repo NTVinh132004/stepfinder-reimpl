@@ -1,0 +1,21 @@
+[clean seed=1] ep  1 loss 47.6374 sel_acc 0.2650
+[clean seed=1] ep  2 loss 44.2183 sel_acc 0.2692
+[clean seed=1] ep  3 loss 34.2954 sel_acc 0.2692
+[clean seed=1] ep  4 loss 33.5617 sel_acc 0.2650
+[clean seed=1] ep  5 loss 34.7974 sel_acc 0.2650
+[clean seed=1] ep  6 loss 35.6621 sel_acc 0.2650
+[clean seed=1] ep  7 loss 36.0254 sel_acc 0.2564
+[clean seed=1] ep  8 loss 36.7531 sel_acc 0.2607
+[clean seed=1] ep  9 loss 37.0658 sel_acc 0.2564
+[clean seed=1] ep 10 loss 38.0940 sel_acc 0.2863
+[clean seed=1] ep 11 loss 38.7273 sel_acc 0.2607
+[clean seed=1] ep 12 loss 38.5820 sel_acc 0.2863
+[clean seed=1] ep 13 loss 39.1970 sel_acc 0.2821
+[clean seed=1] ep 14 loss 39.5026 sel_acc 0.2692
+[clean seed=1] ep 15 loss 39.4915 sel_acc 0.2650
+[clean seed=1] ep 16 loss 40.1922 sel_acc 0.2308
+[clean seed=1] ep 17 loss 40.2975 sel_acc 0.2692
+[clean seed=1] ep 18 loss 40.3138 sel_acc 0.2479
+[clean seed=1] ep 19 loss 40.8016 sel_acc 0.2821
+[clean seed=1] ep 20 loss 40.6940 sel_acc 0.2436
+==> experiments/runs/ablation/no_tfe__clean__seed1.json: test acc 0.2302 | disjoint 0.2072 | best_epoch 10

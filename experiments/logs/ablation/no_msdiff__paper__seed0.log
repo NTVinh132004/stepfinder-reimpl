@@ -1,0 +1,16 @@
+[paper seed=0] ep  1 loss 41.4727 sel_acc 0.1349
+[paper seed=0] ep  2 loss 14.5739 sel_acc 0.2857
+[paper seed=0] ep  3 loss 14.8743 sel_acc 0.2857
+[paper seed=0] ep  4 loss 12.3974 sel_acc 0.2540
+[paper seed=0] ep  5 loss 9.3108 sel_acc 0.3016
+[paper seed=0] ep  6 loss 8.6560 sel_acc 0.2302
+[paper seed=0] ep  7 loss 6.6537 sel_acc 0.2937
+[paper seed=0] ep  8 loss 6.1795 sel_acc 0.2698
+[paper seed=0] ep  9 loss 6.1613 sel_acc 0.2381
+[paper seed=0] ep 10 loss 4.8348 sel_acc 0.2460
+[paper seed=0] ep 11 loss 4.2252 sel_acc 0.2698
+[paper seed=0] ep 12 loss 4.3900 sel_acc 0.2381
+[paper seed=0] ep 13 loss 3.7954 sel_acc 0.2302
+[paper seed=0] ep 14 loss 4.0595 sel_acc 0.2381
+[paper seed=0] ep 15 loss 3.2021 sel_acc 0.2143
+==> experiments/runs/ablation/no_msdiff__paper__seed0.json: test acc 0.3016 | disjoint 0.2613 | best_epoch 5

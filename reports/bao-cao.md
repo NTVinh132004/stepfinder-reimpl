@@ -28,7 +28,7 @@ Mỗi dòng (b) và (c) là trung bình ± độ lệch chuẩn của 5 seed.
 
 - **Tái lập được con số của paper**, với điều kiện dùng đúng quy trình của code gốc: sau mỗi epoch đánh giá trên test, rồi giữ epoch có test accuracy cao nhất. Bản tự viết lại cho kết quả gần như trùng với code gốc.
 - **Con số đó lạc quan.** Nếu chọn checkpoint trên một tập validation tách theo task, accuracy giảm khoảng 4,5–6,7 điểm, về mức ngang các baseline BiGRU, TCN và Transformer mà paper báo (23–25%).
-- Những ý chính của paper chưa được xác nhận dưới protocol sạch. Đó là StepFinder vượt rõ các baseline học máy, và các thành phần đều đóng góp vào kết quả. Ablation ở mục 5 cho thấy rõ hơn.
+- Những ý chính của paper chưa được xác nhận dưới protocol sạch. Đó là StepFinder vượt rõ các baseline học máy, và các thành phần đều đóng góp vào kết quả. Ablation (mục 5) cho thấy chỉ BiLSTM (TFE) có đóng góp nhất quán. Bỏ temporal consistency loss, position bias hoặc thông tin agent không làm giảm accuracy, trái với Bảng 5 của paper.
 
 ## 2. Bài toán và phương pháp (tóm tắt)
 
@@ -114,11 +114,34 @@ Baseline "luôn dự đoán step k":
 
 Hai điều rút ra từ bảng này:
 - Mô hình học được tín hiệu thật. Dưới clean protocol, nó đạt 23–25%, cao hơn hẳn mọi baseline hằng số chọn mà không nhìn test (5–11%).
-- Riêng việc biết trước "nên đoán step 1" đã cho 27%, gần bằng con số của paper. Vì vậy, thành phần nào kéo dự đoán về các step đầu, như position bias γ, rất dễ được "thưởng" khi hyperparameter và checkpoint đều chọn trên test. Paper nói đã grid search nhưng không nói làm trên tập nào.
+- Mặt khác, riêng việc biết trước "nên đoán step 1" đã cho 27%, gần bằng con số của paper. Đây là bối cảnh cần nhớ khi đọc mọi con số trên Alg.
+
+Trước khi chạy ablation, em đoán rằng position bias (γ) được lợi nhờ sự lệch này. **Ablation ở mục 5 không ủng hộ giả thuyết đó:** tắt position bias không làm giảm accuracy.
 
 ## 5. Ablation (bản (c))
 
-*(Đang chạy — sẽ cập nhật từ `experiments/tables/alg_main.md`.)*
+**Thiết lập.** Mỗi biến thể chạy 5 seed × 2 protocol (`scripts/run_ablations.sh`, kết quả ở `experiments/runs/ablation/`). Số liệu là Accuracy %, mean ± std.
+
+| Biến thể | (a) paper, Bảng 5 | (c) paper protocol | (c) clean protocol | (c) clean, test_disjoint |
+|---|---|---|---|---|
+| Đầy đủ | 29.63 | 29.52 ± 2.34 | 22.86 ± 2.34 | 22.34 ± 2.33 |
+| Position bias theo T_max của batch (như code gốc) | — | 30.16 ± 2.63 | 23.17 ± 2.20 | 23.24 ± 3.21 |
+| w/o PB (γ = 0) | 26.98 | 28.73 ± 3.34 | 24.76 ± 4.43 | 23.96 ± 3.75 |
+| w/o MsDiff (β = 0) | 29.37 | 29.37 ± 2.31 | 23.81 ± 4.05 | 22.88 ± 4.06 |
+| w/o TCLoss (λ = 0) | 25.13 | 29.68 ± 3.79 | 24.92 ± 2.89 | 23.42 ± 2.38 |
+| w/o ASI | 27.51 | 26.98 ± 1.77 | 23.65 ± 3.14 | 23.78 ± 3.91 |
+| w/o AI (bỏ agent bias + gating) | 28.04 | 28.57 ± 3.17 | 26.51 ± 2.55 | 25.95 ± 2.42 |
+| w/o TFE (BiLSTM → Linear) | 25.13 | 25.08 ± 0.71 | 20.48 ± 2.41 | 17.84 ± 1.95 |
+
+**Nhận xét.** Với 5 seed và std 2–4 điểm, chênh lệch dưới khoảng 3 điểm khó phân biệt với nhiễu.
+
+1. **TFE (BiLSTM) là thành phần duy nhất có đóng góp nhất quán.** Bỏ nó làm giảm khoảng 4,4 điểm dưới paper protocol, khớp với Bảng 5 (25.13). Dưới clean protocol nó giảm 2,4 điểm, và 4,5 điểm trên test_disjoint.
+2. **ASI:** bỏ đi làm giảm 2,5 điểm dưới paper protocol, khớp hướng với paper (27.51). Dưới clean protocol thì không thấy giảm.
+3. **Temporal consistency loss:** paper báo bỏ nó làm giảm 4,5 điểm (29.63 → 25.13). Bản tái lập **không thấy hiệu ứng này** ở cả hai protocol (29.68 và 24.92). Đây là điểm lệch rõ nhất so với paper. Có một khả năng em nêu ra mà chưa kiểm chứng: L_temporal có độ lớn khoảng 10², lấn át CE (deviation M6), nên tắt nó chủ yếu làm mô hình hội tụ sớm hơn (epoch được chọn ở clean protocol trung bình 9 so với 16,6) chứ không làm kết quả kém đi.
+4. **Position bias (PB), multi-scale diff (MsDiff), agent information (AI):** bỏ từng cái đều **không** làm giảm accuracy, ở cả hai protocol. Dưới clean protocol, bỏ AI còn cho kết quả tốt nhất (26.51 so với 22.86; Welch t ≈ 2,4, p ≈ 0,05 với n = 5, chỉ ở mức biên).
+5. **Position bias theo batch hay theo trajectory:** không tạo khác biệt đo được (30.16 so với 29.52). Lỗi này của code gốc tồn tại, nhưng không ảnh hưởng đến kết luận.
+
+Tóm lại, dưới paper protocol, ablation tái lập được hướng tác động của TFE và ASI. Nó **không** tái lập được tác động của TCLoss, PB và AI. Dưới clean protocol, ngoài TFE, không thành phần nào cho thấy đóng góp có ý nghĩa.
 
 ## 6. Đã tái lập được và chưa tái lập được
 
@@ -129,7 +152,7 @@ Hai điều rút ra từ bảng này:
 **Chưa tái lập được hoặc không giữ được:**
 - **MRR@3:** khoảng 43%, thấp hơn mức ≈ 50% đọc từ Hình 4.
 - **Ưu thế so với baseline học máy:** dưới clean protocol, StepFinder chỉ đạt 23–25%, ngang BiGRU, TCN và Transformer mà paper báo. Em chưa chạy lại các baseline này, nên chưa so sánh được trên cùng protocol.
-- **Kết luận ablation:** xem mục 5.
+- **Ablation:** bản tái lập không thấy tác động của TCLoss (paper: −4,5 điểm), PB (paper: −2,65) và AI (paper: −1,6). Chỉ TFE, và ASI dưới paper protocol, cho thấy đóng góp như paper báo.
 - **Subset Hand-Crafted:** không chạy, theo phạm vi đồ án.
 - **Bảng 6 (thời gian suy luận):** không đo, vì không có GPU.
 
@@ -144,4 +167,12 @@ Hai điều rút ra từ bảng này:
 
 ## 8. Bài học rút ra
 
-*(Viết sau khi có ablation.)*
+1. **Đọc vòng train/eval của code trước khi tin bảng số.** Chỉ cần đọc 20 dòng trong `main.py` là thấy checkpoint được chọn trên test. Chi tiết này làm thay đổi cách hiểu cả Bảng 2 lẫn Bảng 5, mà paper không hề nhắc tới. Khi tái lập, việc đầu tiên nên làm là xác định *số được báo cáo được chọn ra như thế nào*.
+2. **Tái lập được con số chưa có nghĩa là xác nhận được kết luận.** Bản tái lập khớp paper tới 0,1 điểm (29.52 so với 29.63), nhưng cùng mô hình đó dưới protocol sạch chỉ còn 22.86. Nên báo song song hai con số: một cái để so với paper, một cái để đánh giá phương pháp.
+3. **Kiểm tra dữ liệu, kể cả khi paper đã khẳng định.** Câu "tách biệt hoàn toàn ở mức task" chỉ đúng nếu so chuỗi thô. Sau khi bỏ đường dẫn file đính kèm, 15/126 file test trùng task với train. Phần trùng này hoá ra ít ảnh hưởng (dưới 1 điểm), nhưng phải đo mới biết.
+4. **Baseline đơn giản giúp đặt con số vào bối cảnh.** Biết rằng "luôn đoán step 1" cho 27% trên test làm thay đổi hẳn cách đọc con số 29,6%. Mọi bài toán xếp hạng hoặc phân loại nên có baseline theo phân phối nhãn, với tham số chọn **không** nhìn test.
+5. **Giả thuyết phải được đo, không chỉ suy luận.** Trước ablation, em tin rằng position bias "khai thác" độ lệch về step đầu của test. Số đo cho thấy không phải vậy. Một trong những thay đổi quan trọng nhất của bản báo cáo này đến từ việc chạy thí nghiệm thay vì dừng ở lập luận.
+6. **Viết lại độc lập, rồi đối chiếu bằng test tự động.** Chép trọng số giữa hai bản và so đầu ra (đến 1e-5) giúp tách bạch "bản tái lập sai" với "paper và code khác nhau". Nhờ vậy, các khác biệt như position bias theo batch và chuẩn hoá L_temporal được phát hiện và ghi lại thành deviation có kiểm chứng, thay vì bị lẫn vào nhiễu kết quả.
+7. **Seed và std quan trọng hơn một con số đẹp.** Với std 2–4 điểm, nhiều chênh lệch trong Bảng 5 của paper (0,3–2,6 điểm) không thể kết luận được bằng 3–5 seed. Báo mean ± std và tránh kết luận từ chênh lệch nhỏ hơn std.
+8. **Hạ tầng tốn thời gian hơn mô hình.** Phần lớn thời gian của đồ án dành cho encode embedding: Kaggle GPU kẹt hàng đợi khi bật internet, nên phải chuyển sang CPU, mất khoảng 3 giờ. Train mỗi lần chỉ mất khoảng 2 phút. Hai thiết kế đã cứu tiến độ: lưu kết quả theo từng file để resume được, và tách bước encode khỏi bước train.
+9. **Mọi con số đều sinh từ log.** Bảng trong báo cáo được sinh bởi `scripts/make_tables.py` từ các file JSON của từng lần chạy. Nhờ vậy, khi kết quả ablation bác bỏ giả thuyết ban đầu, chỉ cần sinh lại bảng là đủ, không phải sửa số bằng tay.

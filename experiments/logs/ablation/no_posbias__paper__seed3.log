@@ -1,0 +1,20 @@
+[paper seed=3] ep  1 loss 45.3637 sel_acc 0.1270
+[paper seed=3] ep  2 loss 20.0783 sel_acc 0.1746
+[paper seed=3] ep  3 loss 14.7791 sel_acc 0.2143
+[paper seed=3] ep  4 loss 11.5320 sel_acc 0.2381
+[paper seed=3] ep  5 loss 10.3944 sel_acc 0.2460
+[paper seed=3] ep  6 loss 9.6664 sel_acc 0.2302
+[paper seed=3] ep  7 loss 8.8693 sel_acc 0.2302
+[paper seed=3] ep  8 loss 8.6305 sel_acc 0.2302
+[paper seed=3] ep  9 loss 7.1607 sel_acc 0.2540
+[paper seed=3] ep 10 loss 7.4702 sel_acc 0.1984
+[paper seed=3] ep 11 loss 6.5848 sel_acc 0.2063
+[paper seed=3] ep 12 loss 5.7549 sel_acc 0.2460
+[paper seed=3] ep 13 loss 5.4190 sel_acc 0.2460
+[paper seed=3] ep 14 loss 4.6783 sel_acc 0.2222
+[paper seed=3] ep 15 loss 4.3778 sel_acc 0.2063
+[paper seed=3] ep 16 loss 3.9871 sel_acc 0.1984
+[paper seed=3] ep 17 loss 3.7017 sel_acc 0.2381
+[paper seed=3] ep 18 loss 3.3361 sel_acc 0.2302
+[paper seed=3] ep 19 loss 3.4156 sel_acc 0.2063
+==> experiments/runs/ablation/no_posbias__paper__seed3.json: test acc 0.2540 | disjoint 0.2432 | best_epoch 9

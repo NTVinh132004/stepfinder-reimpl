@@ -1,0 +1,26 @@
+[clean seed=2] ep  1 loss 47.6686 sel_acc 0.1410
+[clean seed=2] ep  2 loss 20.6477 sel_acc 0.1282
+[clean seed=2] ep  3 loss 15.8284 sel_acc 0.1624
+[clean seed=2] ep  4 loss 12.4007 sel_acc 0.2009
+[clean seed=2] ep  5 loss 21.3007 sel_acc 0.0940
+[clean seed=2] ep  6 loss 12.5823 sel_acc 0.2479
+[clean seed=2] ep  7 loss 12.9689 sel_acc 0.2650
+[clean seed=2] ep  8 loss 8.3377 sel_acc 0.2949
+[clean seed=2] ep  9 loss 6.9061 sel_acc 0.2906
+[clean seed=2] ep 10 loss 5.8670 sel_acc 0.3077
+[clean seed=2] ep 11 loss 5.1350 sel_acc 0.3205
+[clean seed=2] ep 12 loss 5.2805 sel_acc 0.3248
+[clean seed=2] ep 13 loss 4.3323 sel_acc 0.3077
+[clean seed=2] ep 14 loss 4.1578 sel_acc 0.3077
+[clean seed=2] ep 15 loss 4.1619 sel_acc 0.3761
+[clean seed=2] ep 16 loss 3.5504 sel_acc 0.3333
+[clean seed=2] ep 17 loss 3.4546 sel_acc 0.3333
+[clean seed=2] ep 18 loss 3.4223 sel_acc 0.3419
+[clean seed=2] ep 19 loss 3.1001 sel_acc 0.3205
+[clean seed=2] ep 20 loss 2.7529 sel_acc 0.3291
+[clean seed=2] ep 21 loss 2.6611 sel_acc 0.3419
+[clean seed=2] ep 22 loss 2.2976 sel_acc 0.3162
+[clean seed=2] ep 23 loss 1.8930 sel_acc 0.3077
+[clean seed=2] ep 24 loss 1.5649 sel_acc 0.3162
+[clean seed=2] ep 25 loss 1.4149 sel_acc 0.3120
+==> experiments/runs/ablation/posbias_batch__clean__seed2.json: test acc 0.2619 | disjoint 0.2703 | best_epoch 15

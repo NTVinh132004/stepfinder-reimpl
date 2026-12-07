@@ -33,5 +33,20 @@ Từ `experiments/runs/baselines/const_step.json` (`scripts/const_baseline.py`).
 
 Tham khảo (nhìn test, KHÔNG hợp lệ để so sánh): k=0: 15.87, k=1: 26.98, k=2: 8.73, k=3: 10.32, k=4: 8.73.
 
+## Ablation trên (c), Accuracy %
+
+Đầy đủ = các run chính của (c). Số paper từ Bảng 5 (paper không nói protocol chọn checkpoint).
+
+| Biến thể | paper Bảng 5 | (c) paper protocol | (c) clean protocol | (c) clean, test_disjoint |
+|---|---|---|---|---|
+| Đầy đủ (mặc định của (c)) | 29.63 | 29.52 ± 2.34 | 22.86 ± 2.34 | 22.34 ± 2.33 |
+| Position bias theo T_max của batch (như code gốc) | — | 30.16 ± 2.63 | 23.17 ± 2.20 | 23.24 ± 3.21 |
+| w/o PB (γ = 0) | 26.98 | 28.73 ± 3.34 | 24.76 ± 4.43 | 23.96 ± 3.75 |
+| w/o MsDiff (β = 0) | 29.37 | 29.37 ± 2.31 | 23.81 ± 4.05 | 22.88 ± 4.06 |
+| w/o TCLoss (λ = 0) | 25.13 | 29.68 ± 3.79 | 24.92 ± 2.89 | 23.42 ± 2.38 |
+| w/o ASI | 27.51 | 26.98 ± 1.77 | 23.65 ± 3.14 | 23.78 ± 3.91 |
+| w/o AI (bỏ agent bias + gating) | 28.04 | 28.57 ± 3.17 | 26.51 ± 2.55 | 25.95 ± 2.42 |
+| w/o TFE (thay BiLSTM bằng Linear) | 25.13 | 25.08 ± 0.71 | 20.48 ± 2.41 | 17.84 ± 1.95 |
+
 Nguồn số paper: acc: Bảng 2; acc@2: Bảng 3 (cấu hình 'cân bằng', Acc@1 = 28.84); acc@3: Bảng 3; mrr@3: Hình 4 (đọc từ biểu đồ).
 
