@@ -34,25 +34,31 @@ def find_input(name):
     return hits[0]
 
 
-def unpack(name, dest):
-    """Kaggle có thể giữ nguyên .tar.gz hoặc tự giải nén; xử lý cả hai trường hợp."""
+def unpack(name, dest, marker):
+    """Kaggle có thể giữ nguyên .tar.gz hoặc tự giải nén nó thành thư mục. Tìm file tar;
+    nếu không có thì tìm thư mục chứa `marker` (đường dẫn tương đối) và chép sang dest."""
     os.makedirs(dest, exist_ok=True)
-    hits = glob.glob(f"/kaggle/input/**/{name}", recursive=True)
-    if hits and os.path.isfile(hits[0]):
-        with tarfile.open(hits[0]) as t:
+    tars = [p for p in glob.glob(f"/kaggle/input/**/{name}", recursive=True) if os.path.isfile(p)]
+    if tars:
+        with tarfile.open(tars[0]) as t:
             t.extractall(dest)
-    elif hits:
-        shutil.copytree(hits[0], dest, dirs_exist_ok=True)
-    else:
-        raise FileNotFoundError(name)
+        return dest
+    hits = sorted(glob.glob(f"/kaggle/input/**/{marker}", recursive=True), key=len)
+    if not hits:
+        raise FileNotFoundError(f"{name} / {marker}")
+    root = hits[0][: -len(marker)].rstrip("/")
+    shutil.copytree(root, dest, dirs_exist_ok=True, symlinks=False)
+    print(f"[unpack] {name}: dùng thư mục {root}", flush=True)
+    return dest
 
 
 # ---------------------------------------------------------------- môi trường
 sh("nvidia-smi")
+sh("find /kaggle/input -maxdepth 4 | head -60")
 REPO, DATA, OFF = "/tmp/repo", "/tmp/data", "/tmp/official"
-unpack("repo.tar.gz", REPO)
-unpack("data.tar.gz", DATA)
-unpack("official.tar.gz", OFF)
+unpack("repo.tar.gz", REPO, "src/stepfinder_reimpl/encode.py")
+unpack("data.tar.gz", DATA, "Algorithm-Generated/test/1.json")
+unpack("official.tar.gz", OFF, "feature_construction.py")
 MODEL = os.path.dirname(find_input("config.json") if not glob.glob("/kaggle/input/**/model.safetensors", recursive=True)
                         else glob.glob("/kaggle/input/**/model.safetensors", recursive=True)[0])
 manifest = json.load(open(find_input("manifest.json")))
