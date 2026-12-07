@@ -38,6 +38,10 @@ def set_seed(seed: int):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
 
 
 def batches(data, bs, shuffle, gen=None):
@@ -49,11 +53,12 @@ def batches(data, bs, shuffle, gen=None):
 
 
 @torch.no_grad()
-def evaluate(model, data, bs=16, subsets: dict[str, set] | None = None):
+def evaluate(model, data, bs=16, subsets: dict[str, set] | None = None, device="cpu"):
     model.eval()
     per = []
     for c, r, m, y, names in batches(data, bs, False):
-        logits, _, _ = model(c, r, m)
+        logits, _, _ = model(c.to(device), r.to(device), m.to(device))
+        logits, m = logits.cpu(), m.cpu()
         for i, n in enumerate(names):
             L = int(m[i].sum())
             per.append((n, logits[i, :L].clone(), int(y[i])))
@@ -64,7 +69,8 @@ def evaluate(model, data, bs=16, subsets: dict[str, set] | None = None):
     return res, preds
 
 
-def run_one(cfg: dict, protocol: str, seed: int, split: dict, feat_dir: str, log_fn=print):
+def run_one(cfg: dict, protocol: str, seed: int, split: dict, feat_dir: str, log_fn=print,
+            device: str = "cpu"):
     set_seed(seed)
     mcfg = StepFinderConfig(**{k: v for k, v in cfg.items() if k in MODEL_KEYS})
     if "hidden_dim" in cfg:
@@ -83,7 +89,7 @@ def run_one(cfg: dict, protocol: str, seed: int, split: dict, feat_dir: str, log
         raise ValueError(protocol)
     subsets = {"test_disjoint": set(split["test_disjoint"])}
 
-    model = StepFinder(mcfg)
+    model = StepFinder(mcfg).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     gen = torch.Generator().manual_seed(seed)
     best, best_state, best_ep, stagnant, hist = -1.0, None, -1, 0, []
@@ -91,6 +97,7 @@ def run_one(cfg: dict, protocol: str, seed: int, split: dict, feat_dir: str, log
         model.train()
         t0, tot, tot_ce, nb = time.time(), 0.0, 0.0, 0
         for c, r, m, y, _ in batches(train, cfg["batch_size"], True, gen):
+            c, r, m, y = c.to(device), r.to(device), m.to(device), y.to(device)
             logits, tc, _ = model(c, r, m)
             loss, ce = total_loss(logits, y, tc, cfg["lambda_temporal"])
             opt.zero_grad()
@@ -98,7 +105,7 @@ def run_one(cfg: dict, protocol: str, seed: int, split: dict, feat_dir: str, log
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["grad_clip"])
             opt.step()
             tot, tot_ce, nb = tot + loss.item(), tot_ce + ce.item(), nb + 1
-        sel_res, _ = evaluate(model, sel)
+        sel_res, _ = evaluate(model, sel, device=device)
         row = {"epoch": ep + 1, "loss": tot / nb, "ce": tot_ce / nb,
                "sel_acc": sel_res["all"]["acc"], "sel_mrr": sel_res["all"]["mrr@3"],
                "sec": round(time.time() - t0, 2)}
@@ -115,7 +122,7 @@ def run_one(cfg: dict, protocol: str, seed: int, split: dict, feat_dir: str, log
             if stagnant >= cfg["patience"]:
                 break
     model.load_state_dict(best_state)
-    test_res, preds = evaluate(model, test, subsets=subsets)
+    test_res, preds = evaluate(model, test, subsets=subsets, device=device)
     return {"protocol": protocol, "seed": seed, "best_epoch": best_ep,
             "selection_acc": best, "epochs_run": len(hist), "history": hist,
             "test": test_res, "test_preds": preds}
@@ -128,7 +135,8 @@ def env_info():
     except Exception:
         commit, dirty = None, None
     return {"git_commit": commit, "src_dirty": dirty, "torch": torch.__version__,
-            "python": platform.python_version(), "threads": torch.get_num_threads()}
+            "python": platform.python_version(), "threads": torch.get_num_threads(),
+            "cuda_device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}
 
 
 def main():
@@ -141,6 +149,7 @@ def main():
     ap.add_argument("--out_dir", default="experiments/runs/reimpl")
     ap.add_argument("--tag", default=None, help="tên run; mặc định = tên file config")
     ap.add_argument("--set", nargs="*", default=[], help="ghi đè cfg, vd. pos_bias_len=batch")
+    ap.add_argument("--device", default="cpu", help="cpu | cuda")
     a = ap.parse_args()
     cfg = json.load(open(a.config))
     for kv in a.set:
@@ -159,8 +168,9 @@ def main():
             print("skip (đã có)", out)
             continue
         t0 = time.time()
-        res = run_one(cfg, a.protocol, seed, split, a.feat_dir)
-        res.update({"tag": tag, "config": cfg, "split_file": split_path,
+        res = run_one(cfg, a.protocol, seed, split, a.feat_dir, device=a.device)
+        res.update({"tag": tag, "config": cfg, "split_file": split_path, "device": a.device,
+                    "feat_dir": a.feat_dir,
                     "env": env_info(), "wall_sec": round(time.time() - t0, 1)})
         json.dump(res, open(out, "w"), indent=1)
         t = res["test"]

@@ -30,7 +30,22 @@ import numpy as np
 import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OFFICIAL = os.path.join(os.environ.get("DATA_DIR", os.path.join(ROOT, "data")), "raw", "StepFinder")
+OFFICIAL = os.environ.get("OFFICIAL_DIR") or os.path.join(
+    os.environ.get("DATA_DIR", os.path.join(ROOT, "data")), "raw", "StepFinder")
+DEVICE = "cpu"
+
+
+def link_subset(src_dir, files, out_dir):
+    """Tạo thư mục kiểu main.py từ một thư mục cache có sẵn (vd. do feature_construction.py
+    gốc sinh ra), chỉ chứa các file trong `files` (symlink)."""
+    os.makedirs(os.path.join(out_dir, "cache"), exist_ok=True)
+    for n in (files if files is not None else sorted(f for f in os.listdir(src_dir) if f.endswith(".json"))):
+        stem = os.path.splitext(n)[0] + "_multi_features.pt"
+        for a, b in ((os.path.join(src_dir, n), os.path.join(out_dir, n)),
+                     (os.path.join(src_dir, "cache", stem), os.path.join(out_dir, "cache", stem))):
+            if not os.path.exists(b):
+                os.symlink(a, b)
+    return out_dir
 
 
 def build_cache(feat_path, files, out_dir, dc, dr):
@@ -64,7 +79,7 @@ def official_args(cfg):
     a = []
     for k in keys:
         a += [f"--{k}", str(cfg[k])]
-    return a + ["--scales", *map(str, cfg["scales"]), "--device", "cpu"]
+    return a + ["--scales", *map(str, cfg["scales"]), "--device", DEVICE]
 
 
 def per_file_eval(model, te_dir, bs, disjoint):
@@ -84,7 +99,8 @@ def per_file_eval(model, te_dir, bs, disjoint):
     with torch.no_grad():
         for i in range(0, len(data), bs):
             b = sequence_collate_fn(data[i:i + bs])
-            logits, _ = model(b["content_seq"], b["agent_seq"], b["mask"])
+            logits, _ = model(b["content_seq"].to(DEVICE), b["agent_seq"].to(DEVICE), b["mask"].to(DEVICE))
+            logits = logits.cpu()
             for j in range(logits.shape[0]):
                 L = int(b["mask"][j].sum())
                 per.append((names[i + j], logits[j, :L], int(b["mistake_labels"][j].argmax())))
@@ -123,7 +139,8 @@ def run_paper(cfg, seed, tr_dir, te_dir, work):
         if "New best model saved" in ln:
             best = hist[-1]
     model = make_model(cfg)
-    model.load_state_dict(torch.load(os.path.join(work, f"best_seed{seed}.pth")))
+    model.load_state_dict(torch.load(os.path.join(work, f"best_seed{seed}.pth"), map_location="cpu"))
+    model.to(DEVICE)
     return {"history": hist, "best_epoch": best["epoch"], "test_logged": best,
             "model": model, "stdout_tail": "\n".join(lines[-5:])}
 
@@ -140,14 +157,15 @@ def run_clean(cfg, seed, tr_dir, va_dir, te_dir, work):
                                   batch_size=cfg["batch_size"], shuffle=sh,
                                   collate_fn=sequence_collate_fn)
     train_loader, val_loader = dl(tr_dir, True), dl(va_dir, False)
-    model = make_model(cfg)
+    dev = torch.device(DEVICE)
+    model = make_model(cfg).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
-    dev = torch.device("cpu")
     best, best_state, best_ep, stagnant, hist = -1.0, None, -1, 0, []
     for ep in range(cfg["epochs"]):
         model.train()
         for b in train_loader:
             opt.zero_grad()
+            b = {k: v.to(dev) for k, v in b.items()}
             logits, tl = model(b["content_seq"], b["agent_seq"], b["mask"])
             loss = compute_loss(logits, b["mistake_labels"], b["mask"], tl,
                                 lambda_temporal=cfg["lambda_temporal"])
@@ -176,21 +194,35 @@ def main():
     ap.add_argument("--work", default="features/official_cache")
     ap.add_argument("--out_dir", default="experiments/runs/official")
     ap.add_argument("--split", default=None)
+    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--official_features", default=None,
+                    help="thư mục chứa <subset>/{train,test} đã có cache do feature_construction.py "
+                         "gốc sinh ra; nếu đặt, dùng cache này thay cho features/*.pt")
+    ap.add_argument("--tag", default=None)
     a = ap.parse_args()
+    global DEVICE
+    DEVICE = a.device
     cfg = json.load(open(a.config))
     sub = cfg["subset"]
     split = json.load(open(a.split or f"experiments/splits/{sub}_split.json"))
     tr_pt, te_pt = (os.path.abspath(os.path.join(a.feat_dir, f"{sub}_{s}.pt")) for s in ("train", "test"))
     work = os.path.abspath(a.work)
     dc, dr = cfg["content_dim"], cfg["agent_dim"]
-    te_dir = build_cache(te_pt, None, os.path.join(work, sub, "test"), dc, dr)
-    if a.protocol == "paper":
-        tr_dir = build_cache(tr_pt, None, os.path.join(work, sub, "train_full"), dc, dr)
+    if a.official_features:
+        of = os.path.abspath(os.path.join(a.official_features, sub))
+        mk = lambda split_name, files, name: link_subset(os.path.join(of, split_name), files,  # noqa: E731
+                                                         os.path.join(work, sub, name))
     else:
-        tr_dir = build_cache(tr_pt, split["train"], os.path.join(work, sub, "train_split"), dc, dr)
-        va_dir = build_cache(tr_pt, split["val"], os.path.join(work, sub, "val_split"), dc, dr)
+        mk = lambda split_name, files, name: build_cache(tr_pt if split_name == "train" else te_pt,  # noqa: E731
+                                                         files, os.path.join(work, sub, name), dc, dr)
+    te_dir = mk("test", None, "test")
+    if a.protocol == "paper":
+        tr_dir = mk("train", None, "train_full")
+    else:
+        tr_dir = mk("train", split["train"], "train_split")
+        va_dir = mk("train", split["val"], "val_split")
     os.makedirs(a.out_dir, exist_ok=True)
-    tag = os.path.splitext(os.path.basename(a.config))[0]
+    tag = a.tag or os.path.splitext(os.path.basename(a.config))[0]
     for seed in (a.seeds if a.seeds else cfg["seeds"]):
         out = os.path.join(a.out_dir, f"{tag}__{a.protocol}__seed{seed}.json")
         if os.path.exists(out):
@@ -202,9 +234,14 @@ def main():
         else:
             res = run_clean(cfg, seed, tr_dir, va_dir, te_dir, work)
         res["test"] = per_file_eval(res.pop("model"), te_dir, cfg["batch_size"], split["test_disjoint"])
+        try:
+            commit = subprocess.check_output(["git", "-C", OFFICIAL, "rev-parse", "HEAD"],
+                                             text=True, stderr=subprocess.DEVNULL).strip()
+        except Exception:
+            commit = os.environ.get("OFFICIAL_COMMIT")
         res.update({"protocol": a.protocol, "seed": seed, "tag": tag, "config": cfg,
-                    "official_commit": subprocess.check_output(
-                        ["git", "-C", OFFICIAL, "rev-parse", "HEAD"], text=True).strip(),
+                    "device": DEVICE, "features": a.official_features or a.feat_dir,
+                    "official_commit": commit,
                     "wall_sec": round(time.time() - t0, 1)})
         json.dump(res, open(out, "w"), indent=1)
         print(f"==> {out}: test acc {res['test']['all']['acc']:.4f} best_epoch {res['best_epoch']}")
