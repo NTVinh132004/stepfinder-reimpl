@@ -40,6 +40,37 @@ def fmt(vals):
     return f"{st.mean(vals):.2f} ± {st.stdev(vals):.2f}"
 
 
+ABL = [  # tag, mô tả, số paper Bảng 5 (Alg, Accuracy %)
+    ("alg_paper", "Đầy đủ (mặc định của (c))", "29.63"),
+    ("posbias_batch", "Position bias theo T_max của batch (như code gốc)", "—"),
+    ("no_posbias", "w/o PB (γ = 0)", "26.98"),
+    ("no_msdiff", "w/o MsDiff (β = 0)", "29.37"),
+    ("no_tcloss", "w/o TCLoss (λ = 0)", "25.13"),
+    ("no_asi", "w/o ASI", "27.51"),
+    ("no_agentinfo", "w/o AI (bỏ agent bias + gating)", "28.04"),
+    ("no_tfe", "w/o TFE (thay BiLSTM bằng Linear)", "25.13"),
+]
+
+
+def ablation_table():
+    runs = load("ablation")
+    full = load("reimpl")
+    if not runs:
+        return []
+    out = ["## Ablation trên (c), Accuracy %", "",
+           "Đầy đủ = các run chính của (c). Số paper từ Bảng 5 (paper không nói protocol chọn checkpoint).", "",
+           "| Biến thể | paper Bảng 5 | (c) paper protocol | (c) clean protocol | (c) clean, test_disjoint |",
+           "|---|---|---|---|---|"]
+    for tag, desc, pnum in ABL:
+        src = full if tag == "alg_paper" else runs
+        cells = []
+        for proto, sub in (("paper", "all"), ("clean", "all"), ("clean", "test_disjoint")):
+            rs = src.get((tag, proto), [])
+            cells.append(fmt([r["test"][sub]["acc"] for r in rs]) + (f" [{len(rs)}]" if 0 < len(rs) < 5 else ""))
+        out.append(f"| {desc} | {pnum} | " + " | ".join(cells) + " |")
+    return out + [""]
+
+
 def main():
     src = {"(b) official": load("official"), "(c) reimpl": load("reimpl")}
     out = ["# Kết quả chính: Who&When Algorithm-Generated", "",
@@ -74,6 +105,7 @@ def main():
         o = b["oracle_on_test"]
         out += ["", "Tham khảo (nhìn test, KHÔNG hợp lệ để so sánh): " + ", ".join(
             f"k={k}: {100 * v:.2f}" for k, v in o.items()) + ".", ""]
+    out += ablation_table()
     out += ["Nguồn số paper: " + "; ".join(f"{m}: {v[1]}" for m, v in PAPER.items()) + ".", ""]
     print("\n".join(out))
 
