@@ -4,7 +4,9 @@
 #   - Dataset private  nguynthvnh/stepfinder-reimpl-bundle: repo.tar.gz (code repo này),
 #     data.tar.gz (Who&When Algorithm-Generated train/test), official.tar.gz (code gốc
 #     StepFinder @48d71c7, MIT), manifest.json. Tạo bởi kaggle/offline/push_offline.sh.
-#   - Model  qwen-lm/qwen-3-embedding/transformers/0.6b/1 (Kaggle Models).
+#   - Dataset private  nguynthvnh/qwen3-embedding-0-6b-97b0c614: Qwen3-Embedding-0.6B đúng
+#     revision HF 97b0c614 (Apache-2.0). Không dùng Kaggle Models vì kernel gắn model
+#     từ đó bị kẹt QUEUED trên tài khoản này.
 #
 # Output (/kaggle/working):
 #   features_gpu/                 feature của encode.py (fp16, GPU)
