@@ -3,9 +3,9 @@
 # Cần: đã chạy scripts/fetch_data.sh; Kaggle token (proxy tiêm); KAGGLE_USERNAME.
 # Lần đầu cần MODEL_DIR = thư mục Qwen3-Embedding-0.6B tải từ HF ở revision 97b0c614.
 #
-# Vì sao không dùng internet hay Kaggle Models trong kernel: trên tài khoản này, kernel
-# GPU bật internet HOẶC gắn qwen-lm/qwen-3-embedding từ Kaggle Models đều kẹt QUEUED,
-# còn kernel chỉ gắn dataset của mình thì chạy ngay (kiểm tra 2026-12-07).
+# Kernel chạy offline (không internet, không Kaggle Models) để ít phụ thuộc bên ngoài.
+# Kernel GPU gửi qua API thường kẹt QUEUED rất lâu (hàng đợi thất thường, xem deviations E1).
+# Cách chạy được ngay: mở kernel trên web, chọn GPU T4, Run All, rồi Quick Save kèm output.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 U=${KAGGLE_USERNAME:-nguynthvnh}

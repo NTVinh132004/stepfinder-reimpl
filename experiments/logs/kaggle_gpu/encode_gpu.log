@@ -1,0 +1,71 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:07,  2.42it/s]Loading weights:  93%|█████████▎| 289/310 [00:00<00:00, 727.70it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 571.83it/s]
+  25/126
+  50/126
+  75/126
+  100/126
+  125/126
+[encode] test: 126 files, 152s -> /kaggle/working/features_gpu/Algorithm-Generated_test.pt {"model": "/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614", "revision": "", "subset": "Algorithm-Generated", "split": "test", "n_files": 126, "seconds": 151.9, "sec_per_traj": 1.2053, "n_truncated_steps": 3, "torch": "2.11.0+cu130", "transformers": "5.20.2", "device": "Tesla T4", "dtype": "float16", "attn_impl": "sdpa"}
+  25/1564
+  50/1564
+  75/1564
+  100/1564
+  125/1564
+  150/1564
+  175/1564
+  200/1564
+  225/1564
+  250/1564
+  275/1564
+  300/1564
+  325/1564
+  350/1564
+  375/1564
+  400/1564
+  425/1564
+  450/1564
+  475/1564
+  500/1564
+  525/1564
+  550/1564
+  575/1564
+  600/1564
+  625/1564
+  650/1564
+  675/1564
+  700/1564
+  725/1564
+  750/1564
+  775/1564
+  800/1564
+  825/1564
+  850/1564
+  875/1564
+  900/1564
+  925/1564
+  950/1564
+  975/1564
+  1000/1564
+  1025/1564
+  1050/1564
+  1075/1564
+  1100/1564
+  1125/1564
+  1150/1564
+  1175/1564
+  1200/1564
+  1225/1564
+  1250/1564
+  1275/1564
+  1300/1564
+  1325/1564
+  1350/1564
+  1375/1564
+  1400/1564
+  1425/1564
+  1450/1564
+  1475/1564
+  1500/1564
+  1525/1564
+  1550/1564
+[encode] train: 1564 files, 1435s -> /kaggle/working/features_gpu/Algorithm-Generated_train.pt {"model": "/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614", "revision": "", "subset": "Algorithm-Generated", "split": "train", "n_files": 1564, "seconds": 1434.5, "sec_per_traj": 0.9172, "n_truncated_steps": 0, "torch": "2.11.0+cu130", "transformers": "5.20.2", "device": "Tesla T4", "dtype": "float16", "attn_impl": "sdpa"}

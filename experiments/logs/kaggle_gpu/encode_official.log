@@ -1,0 +1,6 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO] Loading Qwen3-Embedding from /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 (revision: local/default) ...
+[INFO] Model loaded successfully.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO] Loading Qwen3-Embedding from /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 (revision: local/default) ...
+[INFO] Model loaded successfully.

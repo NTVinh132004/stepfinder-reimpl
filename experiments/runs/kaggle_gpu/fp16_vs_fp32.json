@@ -1,0 +1,21 @@
+{
+ "test": {
+  "n": 126,
+  "content_max_abs_diff": 0.068359375,
+  "content_median_max_abs_diff": 0.03515625,
+  "content_min_cosine": 0.999993622303009,
+  "agent_max_abs_diff": 0.03125,
+  "labels_agree": 126,
+  "content_abs_mean_cpu": 2.9450325965881348,
+  "zero_rows_both": 2
+ },
+ "train": {
+  "n": 1564,
+  "content_max_abs_diff": 0.0859375,
+  "content_median_max_abs_diff": 0.0390625,
+  "content_min_cosine": 0.9999663829803467,
+  "agent_max_abs_diff": 0.03515625,
+  "labels_agree": 1564,
+  "content_abs_mean_cpu": 2.77699875831604
+ }
+}

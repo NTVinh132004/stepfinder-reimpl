@@ -1,0 +1,108 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[paper seed=0] ep  1 loss 43.6779 sel_acc 0.1111
+[paper seed=0] ep  2 loss 17.9171 sel_acc 0.2063
+[paper seed=0] ep  3 loss 14.1827 sel_acc 0.2143
+[paper seed=0] ep  4 loss 10.1644 sel_acc 0.1825
+[paper seed=0] ep  5 loss 11.8129 sel_acc 0.1984
+[paper seed=0] ep  6 loss 8.2470 sel_acc 0.2143
+[paper seed=0] ep  7 loss 8.3027 sel_acc 0.2143
+[paper seed=0] ep  8 loss 6.8719 sel_acc 0.2381
+[paper seed=0] ep  9 loss 7.3764 sel_acc 0.2063
+[paper seed=0] ep 10 loss 5.8171 sel_acc 0.2302
+[paper seed=0] ep 11 loss 5.2110 sel_acc 0.2460
+[paper seed=0] ep 12 loss 4.4948 sel_acc 0.2143
+[paper seed=0] ep 13 loss 3.8216 sel_acc 0.2857
+[paper seed=0] ep 14 loss 4.2434 sel_acc 0.3175
+[paper seed=0] ep 15 loss 3.4561 sel_acc 0.2937
+[paper seed=0] ep 16 loss 3.0185 sel_acc 0.2857
+[paper seed=0] ep 17 loss 2.9168 sel_acc 0.3095
+[paper seed=0] ep 18 loss 2.6195 sel_acc 0.2381
+[paper seed=0] ep 19 loss 2.4092 sel_acc 0.2778
+[paper seed=0] ep 20 loss 2.1784 sel_acc 0.2698
+[paper seed=0] ep 21 loss 1.8414 sel_acc 0.2778
+[paper seed=0] ep 22 loss 1.9636 sel_acc 0.2698
+[paper seed=0] ep 23 loss 1.4654 sel_acc 0.2698
+[paper seed=0] ep 24 loss 1.2591 sel_acc 0.2619
+==> /kaggle/working/runs/reimpl/alg_paper__paper__seed0.json: test acc 0.3175 | disjoint 0.3153 | best_epoch 14
+[paper seed=1] ep  1 loss 40.6843 sel_acc 0.1032
+[paper seed=1] ep  2 loss 23.0037 sel_acc 0.1508
+[paper seed=1] ep  3 loss 14.0784 sel_acc 0.2460
+[paper seed=1] ep  4 loss 9.5470 sel_acc 0.2381
+[paper seed=1] ep  5 loss 9.0650 sel_acc 0.2619
+[paper seed=1] ep  6 loss 8.4158 sel_acc 0.2540
+[paper seed=1] ep  7 loss 6.9308 sel_acc 0.2460
+[paper seed=1] ep  8 loss 7.0371 sel_acc 0.2143
+[paper seed=1] ep  9 loss 6.5797 sel_acc 0.2302
+[paper seed=1] ep 10 loss 5.3342 sel_acc 0.2540
+[paper seed=1] ep 11 loss 5.0294 sel_acc 0.2381
+[paper seed=1] ep 12 loss 4.6459 sel_acc 0.2302
+[paper seed=1] ep 13 loss 4.2437 sel_acc 0.2381
+[paper seed=1] ep 14 loss 3.9065 sel_acc 0.2460
+[paper seed=1] ep 15 loss 3.2160 sel_acc 0.2698
+[paper seed=1] ep 16 loss 2.9500 sel_acc 0.2381
+[paper seed=1] ep 17 loss 2.4965 sel_acc 0.2619
+[paper seed=1] ep 18 loss 2.5097 sel_acc 0.2619
+[paper seed=1] ep 19 loss 2.2042 sel_acc 0.2619
+[paper seed=1] ep 20 loss 2.0797 sel_acc 0.2381
+[paper seed=1] ep 21 loss 1.9611 sel_acc 0.2460
+[paper seed=1] ep 22 loss 1.7520 sel_acc 0.2222
+[paper seed=1] ep 23 loss 1.8035 sel_acc 0.2302
+[paper seed=1] ep 24 loss 1.6529 sel_acc 0.2540
+[paper seed=1] ep 25 loss 1.7438 sel_acc 0.2460
+==> /kaggle/working/runs/reimpl/alg_paper__paper__seed1.json: test acc 0.2698 | disjoint 0.2432 | best_epoch 15
+[paper seed=2] ep  1 loss 45.2518 sel_acc 0.1190
+[paper seed=2] ep  2 loss 14.2402 sel_acc 0.1349
+[paper seed=2] ep  3 loss 14.9638 sel_acc 0.2619
+[paper seed=2] ep  4 loss 9.9205 sel_acc 0.2222
+[paper seed=2] ep  5 loss 7.6037 sel_acc 0.2460
+[paper seed=2] ep  6 loss 7.8378 sel_acc 0.2302
+[paper seed=2] ep  7 loss 6.7534 sel_acc 0.2302
+[paper seed=2] ep  8 loss 5.7459 sel_acc 0.2619
+[paper seed=2] ep  9 loss 6.1158 sel_acc 0.3095
+[paper seed=2] ep 10 loss 5.2481 sel_acc 0.2540
+[paper seed=2] ep 11 loss 4.8778 sel_acc 0.2857
+[paper seed=2] ep 12 loss 4.4092 sel_acc 0.2698
+[paper seed=2] ep 13 loss 3.5747 sel_acc 0.2937
+[paper seed=2] ep 14 loss 3.2090 sel_acc 0.2778
+[paper seed=2] ep 15 loss 2.9540 sel_acc 0.2460
+[paper seed=2] ep 16 loss 2.6980 sel_acc 0.2698
+[paper seed=2] ep 17 loss 2.7018 sel_acc 0.2937
+[paper seed=2] ep 18 loss 2.3140 sel_acc 0.2460
+[paper seed=2] ep 19 loss 2.2836 sel_acc 0.2857
+==> /kaggle/working/runs/reimpl/alg_paper__paper__seed2.json: test acc 0.3095 | disjoint 0.3063 | best_epoch 9
+[paper seed=3] ep  1 loss 43.2441 sel_acc 0.0873
+[paper seed=3] ep  2 loss 15.7228 sel_acc 0.2063
+[paper seed=3] ep  3 loss 14.9013 sel_acc 0.2460
+[paper seed=3] ep  4 loss 13.1267 sel_acc 0.2302
+[paper seed=3] ep  5 loss 9.3616 sel_acc 0.2222
+[paper seed=3] ep  6 loss 7.8432 sel_acc 0.2143
+[paper seed=3] ep  7 loss 7.3001 sel_acc 0.2063
+[paper seed=3] ep  8 loss 7.5409 sel_acc 0.2302
+[paper seed=3] ep  9 loss 5.9967 sel_acc 0.2143
+[paper seed=3] ep 10 loss 5.2512 sel_acc 0.2302
+[paper seed=3] ep 11 loss 4.4283 sel_acc 0.1984
+[paper seed=3] ep 12 loss 4.4181 sel_acc 0.1984
+[paper seed=3] ep 13 loss 4.1666 sel_acc 0.2143
+==> /kaggle/working/runs/reimpl/alg_paper__paper__seed3.json: test acc 0.2460 | disjoint 0.2523 | best_epoch 3
+[paper seed=4] ep  1 loss 41.7080 sel_acc 0.1349
+[paper seed=4] ep  2 loss 16.9105 sel_acc 0.1190
+[paper seed=4] ep  3 loss 11.9322 sel_acc 0.2063
+[paper seed=4] ep  4 loss 9.4943 sel_acc 0.2222
+[paper seed=4] ep  5 loss 10.6131 sel_acc 0.2143
+[paper seed=4] ep  6 loss 6.8268 sel_acc 0.2143
+[paper seed=4] ep  7 loss 5.9660 sel_acc 0.2619
+[paper seed=4] ep  8 loss 6.1032 sel_acc 0.2063
+[paper seed=4] ep  9 loss 5.2158 sel_acc 0.2302
+[paper seed=4] ep 10 loss 5.2071 sel_acc 0.2222
+[paper seed=4] ep 11 loss 4.7107 sel_acc 0.2540
+[paper seed=4] ep 12 loss 3.9748 sel_acc 0.2460
+[paper seed=4] ep 13 loss 3.3956 sel_acc 0.2063
+[paper seed=4] ep 14 loss 3.0055 sel_acc 0.1746
+[paper seed=4] ep 15 loss 2.9808 sel_acc 0.2143
+[paper seed=4] ep 16 loss 2.5314 sel_acc 0.1984
+[paper seed=4] ep 17 loss 2.3327 sel_acc 0.2381
+==> /kaggle/working/runs/reimpl/alg_paper__paper__seed4.json: test acc 0.2619 | disjoint 0.2703 | best_epoch 7

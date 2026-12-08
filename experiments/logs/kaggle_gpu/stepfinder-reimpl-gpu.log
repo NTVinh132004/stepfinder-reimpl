@@ -1,0 +1,565 @@
+[{"stream_name":"stdout","time":1.149459143,"data":"+ [      0s] nvidia-smi\n"}
+,{"stream_name":"stdout","time":1.18189018,"data":"Mon Dec  7 19:50:54 2026       \n"}
+,{"stream_name":"stdout","time":1.181928139,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.18193403,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.181938524,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.181942772,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.181946961,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.18195153,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.181955575,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.2423433369999999,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.242363009,"data":"| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.242366303,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.242368808,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.24237132,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.242373818,"data":"| N/A   58C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.242376623,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.242379098,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.243014985,"data":"\n"}
+,{"stream_name":"stdout","time":1.2430264580000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.243030402,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.243035568,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.243042496,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.2430450259999999,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.244416023,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.244427399,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.565487888,"data":"+ [      0s] find /kaggle/input -maxdepth 4 | head -60\n"}
+,{"stream_name":"stdout","time":1.763709637,"data":"/kaggle/input\n"}
+,{"stream_name":"stdout","time":1.763748524,"data":"/kaggle/input/datasets\n"}
+,{"stream_name":"stdout","time":1.763769295,"data":"/kaggle/input/datasets/nguynthvnh\n"}
+,{"stream_name":"stdout","time":1.763773893,"data":"/kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle\n"}
+,{"stream_name":"stdout","time":1.7637785209999999,"data":"/kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/data\n"}
+,{"stream_name":"stdout","time":1.763782932,"data":"/kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/manifest.json\n"}
+,{"stream_name":"stdout","time":1.7637869830000001,"data":"/kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/official\n"}
+,{"stream_name":"stdout","time":1.763791008,"data":"/kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/repo\n"}
+,{"stream_name":"stdout","time":1.763795255,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614\n"}
+,{"stream_name":"stdout","time":1.763799176,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/1_Pooling\n"}
+,{"stream_name":"stdout","time":1.763804031,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/HF_REVISION.txt\n"}
+,{"stream_name":"stdout","time":1.763808432,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/README.md\n"}
+,{"stream_name":"stdout","time":1.763812657,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/config.json\n"}
+,{"stream_name":"stdout","time":1.763817312,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/config_sentence_transformers.json\n"}
+,{"stream_name":"stdout","time":1.763821847,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.7638258690000002,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/merges.txt\n"}
+,{"stream_name":"stdout","time":1.763829788,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.763833686,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/modules.json\n"}
+,{"stream_name":"stdout","time":1.763837688,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.763841664,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.7638457,"data":"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614/vocab.json\n"}
+,{"stream_name":"stdout","time":15.137957345,"data":"[unpack] repo.tar.gz: dùng thư mục /kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/repo\n"}
+,{"stream_name":"stdout","time":111.682156064,"data":"[unpack] data.tar.gz: dùng thư mục /kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/data\n"}
+,{"stream_name":"stdout","time":113.681238968,"data":"[unpack] official.tar.gz: dùng thư mục /kaggle/input/datasets/nguynthvnh/stepfinder-reimpl-bundle/official\n"}
+,{"stream_name":"stdout","time":142.660784404,"data":"{\n"}
+,{"stream_name":"stdout","time":142.660822139,"data":" \"manifest\": {\n"}
+,{"stream_name":"stdout","time":142.66082872,"data":"  \"repo_commit\": \"448a2d54bf7cb7793e9acb693fd5bbbd0ddfaf29\",\n"}
+,{"stream_name":"stdout","time":142.660833276,"data":"  \"official_commit\": \"48d71c7090adca3667a31b043a78484f407b4a2f\",\n"}
+,{"stream_name":"stdout","time":142.660837757,"data":"  \"whowhen_commit\": \"b2bae5c5b06d681d04ea5e9b63b7a30525c04925\",\n"}
+,{"stream_name":"stdout","time":142.66084216,"data":"  \"created\": \"2026-12-07T06:44:47Z\"\n"}
+,{"stream_name":"stdout","time":142.660846522,"data":" },\n"}
+,{"stream_name":"stdout","time":142.66085061,"data":" \"model_dir\": \"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614\",\n"}
+,{"stream_name":"stdout","time":142.66086336,"data":" \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":142.660866945,"data":" \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":142.660870336,"data":" \"python\": \"3.13.16\",\n"}
+,{"stream_name":"stdout","time":142.660873701,"data":" \"gpu\": [\n"}
+,{"stream_name":"stdout","time":142.660876962,"data":"  \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":142.660880317,"data":"  \"Tesla T4\"\n"}
+,{"stream_name":"stdout","time":142.660889505,"data":" ],\n"}
+,{"stream_name":"stdout","time":142.660892322,"data":" \"model_files\": {\n"}
+,{"stream_name":"stdout","time":142.660894569,"data":"  \"HF_REVISION.txt\": \"77c30ea7bca064e082f31873eaf485226b2548a6b8d51b7aec72e732c927790c\",\n"}
+,{"stream_name":"stdout","time":142.660897026,"data":"  \"README.md\": \"c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3\",\n"}
+,{"stream_name":"stdout","time":142.660899365,"data":"  \"config.json\": \"b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9\",\n"}
+,{"stream_name":"stdout","time":142.6609018,"data":"  \"config_sentence_transformers.json\": \"10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961\",\n"}
+,{"stream_name":"stdout","time":142.660904188,"data":"  \"generation_config.json\": \"28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb\",\n"}
+,{"stream_name":"stdout","time":142.660906588,"data":"  \"merges.txt\": \"8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5\",\n"}
+,{"stream_name":"stdout","time":142.660909103,"data":"  \"model.safetensors\": \"0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd\",\n"}
+,{"stream_name":"stdout","time":142.660925974,"data":"  \"modules.json\": \"84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf\",\n"}
+,{"stream_name":"stdout","time":142.660929923,"data":"  \"tokenizer.json\": \"def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a\",\n"}
+,{"stream_name":"stdout","time":142.660933812,"data":"  \"tokenizer_config.json\": \"253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0\",\n"}
+,{"stream_name":"stdout","time":142.660937555,"data":"  \"vocab.json\": \"ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910\"\n"}
+,{"stream_name":"stdout","time":142.660941782,"data":" },\n"}
+,{"stream_name":"stdout","time":142.660945135,"data":" \"flash_attn\": false\n"}
+,{"stream_name":"stdout","time":142.660948493,"data":"}\n"}
+,{"stream_name":"stdout","time":142.660952791,"data":"+ [    142s] cd /tmp/repo \u0026\u0026 /usr/bin/python3 -m src.stepfinder_reimpl.encode --data_dir /tmp/data --subset Algorithm-Generated --splits test train --out_dir /kaggle/working/features_gpu --model_path /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 --revision ''\n"}
+,{"stream_name":"stdout","time":157.459027088,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":159.908501947,"data":"\rLoading weights:   0%|          | 0/310 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/310 [00:00\u003c02:07,  2.42it/s]\rLoading weights:  93%|█████████▎| 289/310 [00:00\u003c00:00, 727.70it/s]\rLoading weights: 100%|██████████| 310/310 [00:00\u003c00:00, 571.83it/s]\n"}
+,{"stream_name":"stdout","time":202.18538614,"data":"  25/126\n"}
+,{"stream_name":"stdout","time":229.135097939,"data":"  50/126\n"}
+,{"stream_name":"stdout","time":248.994638109,"data":"  75/126\n"}
+,{"stream_name":"stdout","time":266.047820902,"data":"  100/126\n"}
+,{"stream_name":"stdout","time":311.821982793,"data":"  125/126\n"}
+,{"stream_name":"stdout","time":312.479775938,"data":"[encode] test: 126 files, 152s -\u003e /kaggle/working/features_gpu/Algorithm-Generated_test.pt {\"model\": \"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614\", \"revision\": \"\", \"subset\": \"Algorithm-Generated\", \"split\": \"test\", \"n_files\": 126, \"seconds\": 151.9, \"sec_per_traj\": 1.2053, \"n_truncated_steps\": 3, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.20.2\", \"device\": \"Tesla T4\", \"dtype\": \"float16\", \"attn_impl\": \"sdpa\"}\n"}
+,{"stream_name":"stdout","time":353.296289404,"data":"  25/1564\n"}
+,{"stream_name":"stdout","time":393.448966264,"data":"  50/1564\n"}
+,{"stream_name":"stdout","time":410.021980938,"data":"  75/1564\n"}
+,{"stream_name":"stdout","time":420.791728821,"data":"  100/1564\n"}
+,{"stream_name":"stdout","time":442.320453716,"data":"  125/1564\n"}
+,{"stream_name":"stdout","time":481.898788801,"data":"  150/1564\n"}
+,{"stream_name":"stdout","time":508.213327066,"data":"  175/1564\n"}
+,{"stream_name":"stdout","time":539.532092895,"data":"  200/1564\n"}
+,{"stream_name":"stdout","time":561.97988324,"data":"  225/1564\n"}
+,{"stream_name":"stdout","time":594.459315145,"data":"  250/1564\n"}
+,{"stream_name":"stdout","time":607.05079861,"data":"  275/1564\n"}
+,{"stream_name":"stdout","time":623.135619628,"data":"  300/1564\n"}
+,{"stream_name":"stdout","time":650.235956994,"data":"  325/1564\n"}
+,{"stream_name":"stdout","time":662.458008561,"data":"  350/1564\n"}
+,{"stream_name":"stdout","time":683.361782763,"data":"  375/1564\n"}
+,{"stream_name":"stdout","time":715.85100156,"data":"  400/1564\n"}
+,{"stream_name":"stdout","time":736.139259636,"data":"  425/1564\n"}
+,{"stream_name":"stdout","time":757.3715008,"data":"  450/1564\n"}
+,{"stream_name":"stdout","time":791.061860463,"data":"  475/1564\n"}
+,{"stream_name":"stdout","time":817.828622355,"data":"  500/1564\n"}
+,{"stream_name":"stdout","time":833.239733309,"data":"  525/1564\n"}
+,{"stream_name":"stdout","time":847.139437852,"data":"  550/1564\n"}
+,{"stream_name":"stdout","time":874.239662482,"data":"  575/1564\n"}
+,{"stream_name":"stdout","time":888.643850567,"data":"  600/1564\n"}
+,{"stream_name":"stdout","time":912.950983423,"data":"  625/1564\n"}
+,{"stream_name":"stdout","time":943.14033457,"data":"  650/1564\n"}
+,{"stream_name":"stdout","time":971.277366648,"data":"  675/1564\n"}
+,{"stream_name":"stdout","time":991.066647487,"data":"  700/1564\n"}
+,{"stream_name":"stdout","time":1005.522931542,"data":"  725/1564\n"}
+,{"stream_name":"stdout","time":1015.376569473,"data":"  750/1564\n"}
+,{"stream_name":"stdout","time":1040.996945789,"data":"  775/1564\n"}
+,{"stream_name":"stdout","time":1053.681474193,"data":"  800/1564\n"}
+,{"stream_name":"stdout","time":1067.839074135,"data":"  825/1564\n"}
+,{"stream_name":"stdout","time":1080.589117954,"data":"  850/1564\n"}
+,{"stream_name":"stdout","time":1095.269128073,"data":"  875/1564\n"}
+,{"stream_name":"stdout","time":1111.178390237,"data":"  900/1564\n"}
+,{"stream_name":"stdout","time":1141.168874766,"data":"  925/1564\n"}
+,{"stream_name":"stdout","time":1164.06226662,"data":"  950/1564\n"}
+,{"stream_name":"stdout","time":1199.986753033,"data":"  975/1564\n"}
+,{"stream_name":"stdout","time":1226.556504209,"data":"  1000/1564\n"}
+,{"stream_name":"stdout","time":1256.910885525,"data":"  1025/1564\n"}
+,{"stream_name":"stdout","time":1275.73871946,"data":"  1050/1564\n"}
+,{"stream_name":"stdout","time":1296.524609993,"data":"  1075/1564\n"}
+,{"stream_name":"stdout","time":1317.420093446,"data":"  1100/1564\n"}
+,{"stream_name":"stdout","time":1338.388742039,"data":"  1125/1564\n"}
+,{"stream_name":"stdout","time":1363.294625176,"data":"  1150/1564\n"}
+,{"stream_name":"stdout","time":1377.637507298,"data":"  1175/1564\n"}
+,{"stream_name":"stdout","time":1401.119224524,"data":"  1200/1564\n"}
+,{"stream_name":"stdout","time":1420.24151675,"data":"  1225/1564\n"}
+,{"stream_name":"stdout","time":1437.40189342,"data":"  1250/1564\n"}
+,{"stream_name":"stdout","time":1457.554553481,"data":"  1275/1564\n"}
+,{"stream_name":"stdout","time":1493.818402279,"data":"  1300/1564\n"}
+,{"stream_name":"stdout","time":1516.50300603,"data":"  1325/1564\n"}
+,{"stream_name":"stdout","time":1531.808652754,"data":"  1350/1564\n"}
+,{"stream_name":"stdout","time":1542.946477825,"data":"  1375/1564\n"}
+,{"stream_name":"stdout","time":1563.227816736,"data":"  1400/1564\n"}
+,{"stream_name":"stdout","time":1598.563366855,"data":"  1425/1564\n"}
+,{"stream_name":"stdout","time":1621.014439923,"data":"  1450/1564\n"}
+,{"stream_name":"stdout","time":1652.773546353,"data":"  1475/1564\n"}
+,{"stream_name":"stdout","time":1673.030110916,"data":"  1500/1564\n"}
+,{"stream_name":"stdout","time":1691.724748398,"data":"  1525/1564\n"}
+,{"stream_name":"stdout","time":1720.818214843,"data":"  1550/1564\n"}
+,{"stream_name":"stdout","time":1747.21786831,"data":"[encode] train: 1564 files, 1435s -\u003e /kaggle/working/features_gpu/Algorithm-Generated_train.pt {\"model\": \"/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614\", \"revision\": \"\", \"subset\": \"Algorithm-Generated\", \"split\": \"train\", \"n_files\": 1564, \"seconds\": 1434.5, \"sec_per_traj\": 0.9172, \"n_truncated_steps\": 0, \"torch\": \"2.11.0+cu130\", \"transformers\": \"5.20.2\", \"device\": \"Tesla T4\", \"dtype\": \"float16\", \"attn_impl\": \"sdpa\"}\n"}
+,{"stream_name":"stdout","time":1751.578193674,"data":"+ [   1750s] cd /tmp/official \u0026\u0026 TQDM_DISABLE=1 /usr/bin/python3 feature_construction.py --data_dir /kaggle/working/official_features/Algorithm-Generated/test --model_path /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 --model_revision ''\n"}
+,{"stream_name":"stdout","time":1759.636949275,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":1974.425481172,"data":"[INFO] Loading Qwen3-Embedding from /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 (revision: local/default) ...\n"}
+,{"stream_name":"stdout","time":1974.4255437,"data":"[INFO] Model loaded successfully.\n"}
+,{"stream_name":"stdout","time":1975.954935855,"data":"+ [   1975s] cd /tmp/official \u0026\u0026 TQDM_DISABLE=1 /usr/bin/python3 feature_construction.py --data_dir /kaggle/working/official_features/Algorithm-Generated/train --model_path /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 --model_revision ''\n"}
+,{"stream_name":"stdout","time":1983.562632132,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":4677.421931772,"data":"[INFO] Loading Qwen3-Embedding from /kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614 (revision: local/default) ...\n"}
+,{"stream_name":"stdout","time":4677.421981707,"data":"[INFO] Model loaded successfully.\n"}
+,{"stream_name":"stdout","time":4679.812120539,"data":"{\n"}
+,{"stream_name":"stdout","time":4679.812154697,"data":" \"test\": {\n"}
+,{"stream_name":"stdout","time":4679.81215913,"data":"  \"n\": 126,\n"}
+,{"stream_name":"stdout","time":4679.812162099,"data":"  \"max_abs_diff_content\": 0.0,\n"}
+,{"stream_name":"stdout","time":4679.812165985,"data":"  \"median_max_abs_diff_content\": 0.0,\n"}
+,{"stream_name":"stdout","time":4679.812184081,"data":"  \"max_abs_diff_agent\": 0.0,\n"}
+,{"stream_name":"stdout","time":4679.812201829,"data":"  \"labels_agree\": 126\n"}
+,{"stream_name":"stdout","time":4679.812205855,"data":" },\n"}
+,{"stream_name":"stdout","time":4679.812209402,"data":" \"train\": {\n"}
+,{"stream_name":"stdout","time":4679.812212652,"data":"  \"n\": 1564,\n"}
+,{"stream_name":"stdout","time":4679.812215941,"data":"  \"max_abs_diff_content\": 0.0,\n"}
+,{"stream_name":"stdout","time":4679.812219235,"data":"  \"median_max_abs_diff_content\": 0.0,\n"}
+,{"stream_name":"stdout","time":4679.812222582,"data":"  \"max_abs_diff_agent\": 0.0,\n"}
+,{"stream_name":"stdout","time":4679.812225857,"data":"  \"labels_agree\": 1564\n"}
+,{"stream_name":"stdout","time":4679.812230627,"data":" }\n"}
+,{"stream_name":"stdout","time":4679.812236879,"data":"}\n"}
+,{"stream_name":"stdout","time":4679.81223926,"data":"+ [   4679s] cd /tmp/repo \u0026\u0026 /usr/bin/python3 -m src.stepfinder_reimpl.train --config experiments/configs/alg_paper.json --protocol paper --device cuda --feat_dir /kaggle/working/features_gpu --out_dir /kaggle/working/runs/reimpl\n"}
+,{"stream_name":"stdout","time":4736.648835403,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":4787.831399938,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":4826.626312675,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":4853.674168815,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":4888.725024114,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":4888.75404502,"data":"[paper seed=0] ep  1 loss 43.6779 sel_acc 0.1111\n"}
+,{"stream_name":"stdout","time":4888.754071283,"data":"[paper seed=0] ep  2 loss 17.9171 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754081853,"data":"[paper seed=0] ep  3 loss 14.1827 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754085009,"data":"[paper seed=0] ep  4 loss 10.1644 sel_acc 0.1825\n"}
+,{"stream_name":"stdout","time":4888.754087845,"data":"[paper seed=0] ep  5 loss 11.8129 sel_acc 0.1984\n"}
+,{"stream_name":"stdout","time":4888.754090901,"data":"[paper seed=0] ep  6 loss 8.2470 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.75409401,"data":"[paper seed=0] ep  7 loss 8.3027 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754096848,"data":"[paper seed=0] ep  8 loss 6.8719 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.754099739,"data":"[paper seed=0] ep  9 loss 7.3764 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754102499,"data":"[paper seed=0] ep 10 loss 5.8171 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754105285,"data":"[paper seed=0] ep 11 loss 5.2110 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754122882,"data":"[paper seed=0] ep 12 loss 4.4948 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754127894,"data":"[paper seed=0] ep 13 loss 3.8216 sel_acc 0.2857\n"}
+,{"stream_name":"stdout","time":4888.754132356,"data":"[paper seed=0] ep 14 loss 4.2434 sel_acc 0.3175\n"}
+,{"stream_name":"stdout","time":4888.75413705,"data":"[paper seed=0] ep 15 loss 3.4561 sel_acc 0.2937\n"}
+,{"stream_name":"stdout","time":4888.754141848,"data":"[paper seed=0] ep 16 loss 3.0185 sel_acc 0.2857\n"}
+,{"stream_name":"stdout","time":4888.754146088,"data":"[paper seed=0] ep 17 loss 2.9168 sel_acc 0.3095\n"}
+,{"stream_name":"stdout","time":4888.754150194,"data":"[paper seed=0] ep 18 loss 2.6195 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.75416984,"data":"[paper seed=0] ep 19 loss 2.4092 sel_acc 0.2778\n"}
+,{"stream_name":"stdout","time":4888.754172938,"data":"[paper seed=0] ep 20 loss 2.1784 sel_acc 0.2698\n"}
+,{"stream_name":"stdout","time":4888.754175248,"data":"[paper seed=0] ep 21 loss 1.8414 sel_acc 0.2778\n"}
+,{"stream_name":"stdout","time":4888.754177417,"data":"[paper seed=0] ep 22 loss 1.9636 sel_acc 0.2698\n"}
+,{"stream_name":"stdout","time":4888.754179596,"data":"[paper seed=0] ep 23 loss 1.4654 sel_acc 0.2698\n"}
+,{"stream_name":"stdout","time":4888.754181845,"data":"[paper seed=0] ep 24 loss 1.2591 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754184086,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__paper__seed0.json: test acc 0.3175 | disjoint 0.3153 | best_epoch 14\n"}
+,{"stream_name":"stdout","time":4888.754186785,"data":"[paper seed=1] ep  1 loss 40.6843 sel_acc 0.1032\n"}
+,{"stream_name":"stdout","time":4888.754189013,"data":"[paper seed=1] ep  2 loss 23.0037 sel_acc 0.1508\n"}
+,{"stream_name":"stdout","time":4888.754191269,"data":"[paper seed=1] ep  3 loss 14.0784 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754193452,"data":"[paper seed=1] ep  4 loss 9.5470 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.75419563,"data":"[paper seed=1] ep  5 loss 9.0650 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754197792,"data":"[paper seed=1] ep  6 loss 8.4158 sel_acc 0.2540\n"}
+,{"stream_name":"stdout","time":4888.754200038,"data":"[paper seed=1] ep  7 loss 6.9308 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754202213,"data":"[paper seed=1] ep  8 loss 7.0371 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754204382,"data":"[paper seed=1] ep  9 loss 6.5797 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754206545,"data":"[paper seed=1] ep 10 loss 5.3342 sel_acc 0.2540\n"}
+,{"stream_name":"stdout","time":4888.754208832,"data":"[paper seed=1] ep 11 loss 5.0294 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.754211038,"data":"[paper seed=1] ep 12 loss 4.6459 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.75421332,"data":"[paper seed=1] ep 13 loss 4.2437 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.754215476,"data":"[paper seed=1] ep 14 loss 3.9065 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754217658,"data":"[paper seed=1] ep 15 loss 3.2160 sel_acc 0.2698\n"}
+,{"stream_name":"stdout","time":4888.75421985,"data":"[paper seed=1] ep 16 loss 2.9500 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.754222932,"data":"[paper seed=1] ep 17 loss 2.4965 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754225156,"data":"[paper seed=1] ep 18 loss 2.5097 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754227329,"data":"[paper seed=1] ep 19 loss 2.2042 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754229515,"data":"[paper seed=1] ep 20 loss 2.0797 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.754231687,"data":"[paper seed=1] ep 21 loss 1.9611 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754233866,"data":"[paper seed=1] ep 22 loss 1.7520 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":4888.754236043,"data":"[paper seed=1] ep 23 loss 1.8035 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754238213,"data":"[paper seed=1] ep 24 loss 1.6529 sel_acc 0.2540\n"}
+,{"stream_name":"stdout","time":4888.754240377,"data":"[paper seed=1] ep 25 loss 1.7438 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754242578,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__paper__seed1.json: test acc 0.2698 | disjoint 0.2432 | best_epoch 15\n"}
+,{"stream_name":"stdout","time":4888.754244943,"data":"[paper seed=2] ep  1 loss 45.2518 sel_acc 0.1190\n"}
+,{"stream_name":"stdout","time":4888.754249665,"data":"[paper seed=2] ep  2 loss 14.2402 sel_acc 0.1349\n"}
+,{"stream_name":"stdout","time":4888.754251983,"data":"[paper seed=2] ep  3 loss 14.9638 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.75425416,"data":"[paper seed=2] ep  4 loss 9.9205 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":4888.754256348,"data":"[paper seed=2] ep  5 loss 7.6037 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754258515,"data":"[paper seed=2] ep  6 loss 7.8378 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754260683,"data":"[paper seed=2] ep  7 loss 6.7534 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754262848,"data":"[paper seed=2] ep  8 loss 5.7459 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754265017,"data":"[paper seed=2] ep  9 loss 6.1158 sel_acc 0.3095\n"}
+,{"stream_name":"stdout","time":4888.754267197,"data":"[paper seed=2] ep 10 loss 5.2481 sel_acc 0.2540\n"}
+,{"stream_name":"stdout","time":4888.754269371,"data":"[paper seed=2] ep 11 loss 4.8778 sel_acc 0.2857\n"}
+,{"stream_name":"stdout","time":4888.754271565,"data":"[paper seed=2] ep 12 loss 4.4092 sel_acc 0.2698\n"}
+,{"stream_name":"stdout","time":4888.754273743,"data":"[paper seed=2] ep 13 loss 3.5747 sel_acc 0.2937\n"}
+,{"stream_name":"stdout","time":4888.754275905,"data":"[paper seed=2] ep 14 loss 3.2090 sel_acc 0.2778\n"}
+,{"stream_name":"stdout","time":4888.75427808,"data":"[paper seed=2] ep 15 loss 2.9540 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754280246,"data":"[paper seed=2] ep 16 loss 2.6980 sel_acc 0.2698\n"}
+,{"stream_name":"stdout","time":4888.754282417,"data":"[paper seed=2] ep 17 loss 2.7018 sel_acc 0.2937\n"}
+,{"stream_name":"stdout","time":4888.754284606,"data":"[paper seed=2] ep 18 loss 2.3140 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754286787,"data":"[paper seed=2] ep 19 loss 2.2836 sel_acc 0.2857\n"}
+,{"stream_name":"stdout","time":4888.754288996,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__paper__seed2.json: test acc 0.3095 | disjoint 0.3063 | best_epoch 9\n"}
+,{"stream_name":"stdout","time":4888.754291287,"data":"[paper seed=3] ep  1 loss 43.2441 sel_acc 0.0873\n"}
+,{"stream_name":"stdout","time":4888.754293661,"data":"[paper seed=3] ep  2 loss 15.7228 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754295848,"data":"[paper seed=3] ep  3 loss 14.9013 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754298113,"data":"[paper seed=3] ep  4 loss 13.1267 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754300295,"data":"[paper seed=3] ep  5 loss 9.3616 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":4888.754302491,"data":"[paper seed=3] ep  6 loss 7.8432 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.75430467,"data":"[paper seed=3] ep  7 loss 7.3001 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754306991,"data":"[paper seed=3] ep  8 loss 7.5409 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.75430918,"data":"[paper seed=3] ep  9 loss 5.9967 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754311358,"data":"[paper seed=3] ep 10 loss 5.2512 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754313758,"data":"[paper seed=3] ep 11 loss 4.4283 sel_acc 0.1984\n"}
+,{"stream_name":"stdout","time":4888.754316048,"data":"[paper seed=3] ep 12 loss 4.4181 sel_acc 0.1984\n"}
+,{"stream_name":"stdout","time":4888.7543182,"data":"[paper seed=3] ep 13 loss 4.1666 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754320426,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__paper__seed3.json: test acc 0.2460 | disjoint 0.2523 | best_epoch 3\n"}
+,{"stream_name":"stdout","time":4888.754324643,"data":"[paper seed=4] ep  1 loss 41.7080 sel_acc 0.1349\n"}
+,{"stream_name":"stdout","time":4888.754327055,"data":"[paper seed=4] ep  2 loss 16.9105 sel_acc 0.1190\n"}
+,{"stream_name":"stdout","time":4888.754329227,"data":"[paper seed=4] ep  3 loss 11.9322 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754331416,"data":"[paper seed=4] ep  4 loss 9.4943 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":4888.754333593,"data":"[paper seed=4] ep  5 loss 10.6131 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754335775,"data":"[paper seed=4] ep  6 loss 6.8268 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754337946,"data":"[paper seed=4] ep  7 loss 5.9660 sel_acc 0.2619\n"}
+,{"stream_name":"stdout","time":4888.754340115,"data":"[paper seed=4] ep  8 loss 6.1032 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754342298,"data":"[paper seed=4] ep  9 loss 5.2158 sel_acc 0.2302\n"}
+,{"stream_name":"stdout","time":4888.754344465,"data":"[paper seed=4] ep 10 loss 5.2071 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":4888.754346644,"data":"[paper seed=4] ep 11 loss 4.7107 sel_acc 0.2540\n"}
+,{"stream_name":"stdout","time":4888.75434883,"data":"[paper seed=4] ep 12 loss 3.9748 sel_acc 0.2460\n"}
+,{"stream_name":"stdout","time":4888.754351007,"data":"[paper seed=4] ep 13 loss 3.3956 sel_acc 0.2063\n"}
+,{"stream_name":"stdout","time":4888.754353171,"data":"[paper seed=4] ep 14 loss 3.0055 sel_acc 0.1746\n"}
+,{"stream_name":"stdout","time":4888.754355359,"data":"[paper seed=4] ep 15 loss 2.9808 sel_acc 0.2143\n"}
+,{"stream_name":"stdout","time":4888.754357537,"data":"[paper seed=4] ep 16 loss 2.5314 sel_acc 0.1984\n"}
+,{"stream_name":"stdout","time":4888.754359701,"data":"[paper seed=4] ep 17 loss 2.3327 sel_acc 0.2381\n"}
+,{"stream_name":"stdout","time":4888.754361933,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__paper__seed4.json: test acc 0.2619 | disjoint 0.2703 | best_epoch 7\n"}
+,{"stream_name":"stdout","time":4890.827103355,"data":"+ [   4890s] cd /tmp/repo \u0026\u0026 /usr/bin/python3 scripts/run_official.py --protocol paper --device cuda --official_features /kaggle/working/official_features --work /tmp/offwork --out_dir /kaggle/working/runs/official\n"}
+,{"stream_name":"stdout","time":5174.554736969,"data":"==\u003e /kaggle/working/runs/official/alg_paper__paper__seed0.json: test acc 0.3016 best_epoch 18\n"}
+,{"stream_name":"stdout","time":5174.55477407,"data":"==\u003e /kaggle/working/runs/official/alg_paper__paper__seed1.json: test acc 0.2778 best_epoch 17\n"}
+,{"stream_name":"stdout","time":5174.55477827,"data":"==\u003e /kaggle/working/runs/official/alg_paper__paper__seed2.json: test acc 0.2857 best_epoch 8\n"}
+,{"stream_name":"stdout","time":5174.554781806,"data":"==\u003e /kaggle/working/runs/official/alg_paper__paper__seed3.json: test acc 0.2698 best_epoch 5\n"}
+,{"stream_name":"stdout","time":5174.554801532,"data":"==\u003e /kaggle/working/runs/official/alg_paper__paper__seed4.json: test acc 0.2857 best_epoch 16\n"}
+,{"stream_name":"stdout","time":5175.09508483,"data":"+ [   5174s] cd /tmp/repo \u0026\u0026 /usr/bin/python3 -m src.stepfinder_reimpl.train --config experiments/configs/alg_paper.json --protocol clean --device cuda --feat_dir /kaggle/working/features_gpu --out_dir /kaggle/working/runs/reimpl\n"}
+,{"stream_name":"stdout","time":5225.060911387,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":5260.32807953,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":5305.283822785,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":5351.565014545,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":5392.811076543,"data":"fatal: not a git repository (or any of the parent directories): .git\n"}
+,{"stream_name":"stdout","time":5392.83934817,"data":"[clean seed=0] ep  1 loss 42.0228 sel_acc 0.0769\n"}
+,{"stream_name":"stdout","time":5392.839374241,"data":"[clean seed=0] ep  2 loss 18.9803 sel_acc 0.0983\n"}
+,{"stream_name":"stdout","time":5392.839380427,"data":"[clean seed=0] ep  3 loss 15.1253 sel_acc 0.1752\n"}
+,{"stream_name":"stdout","time":5392.839385669,"data":"[clean seed=0] ep  4 loss 14.2429 sel_acc 0.2521\n"}
+,{"stream_name":"stdout","time":5392.839389969,"data":"[clean seed=0] ep  5 loss 9.7858 sel_acc 0.2607\n"}
+,{"stream_name":"stdout","time":5392.839394185,"data":"[clean seed=0] ep  6 loss 8.3239 sel_acc 0.2607\n"}
+,{"stream_name":"stdout","time":5392.839398443,"data":"[clean seed=0] ep  7 loss 7.2170 sel_acc 0.2650\n"}
+,{"stream_name":"stdout","time":5392.839402463,"data":"[clean seed=0] ep  8 loss 6.9585 sel_acc 0.2650\n"}
+,{"stream_name":"stdout","time":5392.839406549,"data":"[clean seed=0] ep  9 loss 6.9184 sel_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5392.839410798,"data":"[clean seed=0] ep 10 loss 5.7725 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839415237,"data":"[clean seed=0] ep 11 loss 5.7137 sel_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5392.839425382,"data":"[clean seed=0] ep 12 loss 4.6838 sel_acc 0.3248\n"}
+,{"stream_name":"stdout","time":5392.839428507,"data":"[clean seed=0] ep 13 loss 4.5693 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839431264,"data":"[clean seed=0] ep 14 loss 3.8858 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839434079,"data":"[clean seed=0] ep 15 loss 3.8127 sel_acc 0.3333\n"}
+,{"stream_name":"stdout","time":5392.839437174,"data":"[clean seed=0] ep 16 loss 3.6263 sel_acc 0.3376\n"}
+,{"stream_name":"stdout","time":5392.839440276,"data":"[clean seed=0] ep 17 loss 3.0047 sel_acc 0.3248\n"}
+,{"stream_name":"stdout","time":5392.839443147,"data":"[clean seed=0] ep 18 loss 3.1195 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839446036,"data":"[clean seed=0] ep 19 loss 2.8487 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839448835,"data":"[clean seed=0] ep 20 loss 2.9066 sel_acc 0.3333\n"}
+,{"stream_name":"stdout","time":5392.83945226,"data":"[clean seed=0] ep 21 loss 2.2565 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839469467,"data":"[clean seed=0] ep 22 loss 1.9579 sel_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5392.83947443,"data":"[clean seed=0] ep 23 loss 1.7512 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839479292,"data":"[clean seed=0] ep 24 loss 1.4666 sel_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5392.839484349,"data":"[clean seed=0] ep 25 loss 1.3509 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839489566,"data":"[clean seed=0] ep 26 loss 1.2596 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839493833,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__clean__seed0.json: test acc 0.1905 | disjoint 0.1982 | best_epoch 16\n"}
+,{"stream_name":"stdout","time":5392.83949869,"data":"[clean seed=1] ep  1 loss 42.1144 sel_acc 0.1709\n"}
+,{"stream_name":"stdout","time":5392.839502898,"data":"[clean seed=1] ep  2 loss 19.2428 sel_acc 0.1111\n"}
+,{"stream_name":"stdout","time":5392.839507096,"data":"[clean seed=1] ep  3 loss 14.7487 sel_acc 0.2308\n"}
+,{"stream_name":"stdout","time":5392.839511257,"data":"[clean seed=1] ep  4 loss 13.8661 sel_acc 0.2308\n"}
+,{"stream_name":"stdout","time":5392.839515441,"data":"[clean seed=1] ep  5 loss 13.5443 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":5392.839528958,"data":"[clean seed=1] ep  6 loss 10.1211 sel_acc 0.2650\n"}
+,{"stream_name":"stdout","time":5392.839537936,"data":"[clean seed=1] ep  7 loss 9.6227 sel_acc 0.2607\n"}
+,{"stream_name":"stdout","time":5392.839540347,"data":"[clean seed=1] ep  8 loss 7.7445 sel_acc 0.2778\n"}
+,{"stream_name":"stdout","time":5392.839542548,"data":"[clean seed=1] ep  9 loss 7.1710 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839544756,"data":"[clean seed=1] ep 10 loss 6.3705 sel_acc 0.3333\n"}
+,{"stream_name":"stdout","time":5392.839547038,"data":"[clean seed=1] ep 11 loss 6.2658 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839549468,"data":"[clean seed=1] ep 12 loss 5.7628 sel_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5392.839564566,"data":"[clean seed=1] ep 13 loss 5.5755 sel_acc 0.3333\n"}
+,{"stream_name":"stdout","time":5392.839568306,"data":"[clean seed=1] ep 14 loss 5.1607 sel_acc 0.2778\n"}
+,{"stream_name":"stdout","time":5392.839574702,"data":"[clean seed=1] ep 15 loss 3.9571 sel_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5392.839578156,"data":"[clean seed=1] ep 16 loss 3.5234 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839582289,"data":"[clean seed=1] ep 17 loss 3.1306 sel_acc 0.3205\n"}
+,{"stream_name":"stdout","time":5392.839585703,"data":"[clean seed=1] ep 18 loss 3.2832 sel_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5392.839588925,"data":"[clean seed=1] ep 19 loss 2.7579 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839592158,"data":"[clean seed=1] ep 20 loss 2.3170 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839595481,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__clean__seed1.json: test acc 0.2698 | disjoint 0.2703 | best_epoch 10\n"}
+,{"stream_name":"stdout","time":5392.839599021,"data":"[clean seed=2] ep  1 loss 47.5802 sel_acc 0.1282\n"}
+,{"stream_name":"stdout","time":5392.839602385,"data":"[clean seed=2] ep  2 loss 17.8732 sel_acc 0.1667\n"}
+,{"stream_name":"stdout","time":5392.839605584,"data":"[clean seed=2] ep  3 loss 17.0208 sel_acc 0.2009\n"}
+,{"stream_name":"stdout","time":5392.839608836,"data":"[clean seed=2] ep  4 loss 19.2678 sel_acc 0.2179\n"}
+,{"stream_name":"stdout","time":5392.839612029,"data":"[clean seed=2] ep  5 loss 15.7673 sel_acc 0.2179\n"}
+,{"stream_name":"stdout","time":5392.839615338,"data":"[clean seed=2] ep  6 loss 11.6214 sel_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5392.839618598,"data":"[clean seed=2] ep  7 loss 9.9611 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":5392.839621935,"data":"[clean seed=2] ep  8 loss 12.7549 sel_acc 0.2735\n"}
+,{"stream_name":"stdout","time":5392.839625151,"data":"[clean seed=2] ep  9 loss 11.9196 sel_acc 0.2607\n"}
+,{"stream_name":"stdout","time":5392.839628376,"data":"[clean seed=2] ep 10 loss 9.3009 sel_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5392.839631586,"data":"[clean seed=2] ep 11 loss 7.3304 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.83963485,"data":"[clean seed=2] ep 12 loss 7.3368 sel_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5392.839638266,"data":"[clean seed=2] ep 13 loss 6.2562 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839647155,"data":"[clean seed=2] ep 14 loss 5.1506 sel_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5392.839650081,"data":"[clean seed=2] ep 15 loss 4.5897 sel_acc 0.3590\n"}
+,{"stream_name":"stdout","time":5392.839664777,"data":"[clean seed=2] ep 16 loss 4.7366 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839668588,"data":"[clean seed=2] ep 17 loss 3.7628 sel_acc 0.3205\n"}
+,{"stream_name":"stdout","time":5392.839672557,"data":"[clean seed=2] ep 18 loss 3.4136 sel_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5392.83967642,"data":"[clean seed=2] ep 19 loss 3.1748 sel_acc 0.3376\n"}
+,{"stream_name":"stdout","time":5392.839684031,"data":"[clean seed=2] ep 20 loss 2.7203 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839687326,"data":"[clean seed=2] ep 21 loss 2.2432 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.839690538,"data":"[clean seed=2] ep 22 loss 1.9600 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839693713,"data":"[clean seed=2] ep 23 loss 1.6462 sel_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5392.839697612,"data":"[clean seed=2] ep 24 loss 1.3534 sel_acc 0.2735\n"}
+,{"stream_name":"stdout","time":5392.839722633,"data":"[clean seed=2] ep 25 loss 1.2764 sel_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5392.839726124,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__clean__seed2.json: test acc 0.2381 | disjoint 0.2432 | best_epoch 15\n"}
+,{"stream_name":"stdout","time":5392.839729655,"data":"[clean seed=3] ep  1 loss 42.9162 sel_acc 0.1111\n"}
+,{"stream_name":"stdout","time":5392.839733066,"data":"[clean seed=3] ep  2 loss 14.3097 sel_acc 0.1282\n"}
+,{"stream_name":"stdout","time":5392.839736329,"data":"[clean seed=3] ep  3 loss 13.5719 sel_acc 0.1410\n"}
+,{"stream_name":"stdout","time":5392.839739566,"data":"[clean seed=3] ep  4 loss 22.8075 sel_acc 0.2094\n"}
+,{"stream_name":"stdout","time":5392.839742836,"data":"[clean seed=3] ep  5 loss 17.5384 sel_acc 0.2094\n"}
+,{"stream_name":"stdout","time":5392.839746111,"data":"[clean seed=3] ep  6 loss 12.6262 sel_acc 0.2137\n"}
+,{"stream_name":"stdout","time":5392.839749873,"data":"[clean seed=3] ep  7 loss 8.8279 sel_acc 0.2521\n"}
+,{"stream_name":"stdout","time":5392.839753177,"data":"[clean seed=3] ep  8 loss 8.0202 sel_acc 0.2521\n"}
+,{"stream_name":"stdout","time":5392.839756373,"data":"[clean seed=3] ep  9 loss 7.2758 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839759575,"data":"[clean seed=3] ep 10 loss 6.1297 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839762765,"data":"[clean seed=3] ep 11 loss 5.7526 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839766026,"data":"[clean seed=3] ep 12 loss 5.7686 sel_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5392.839769361,"data":"[clean seed=3] ep 13 loss 4.9608 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839772683,"data":"[clean seed=3] ep 14 loss 4.3921 sel_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5392.839782707,"data":"[clean seed=3] ep 15 loss 4.4967 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839797616,"data":"[clean seed=3] ep 16 loss 3.8059 sel_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5392.83980138,"data":"[clean seed=3] ep 17 loss 4.0996 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839804922,"data":"[clean seed=3] ep 18 loss 3.5722 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839808593,"data":"[clean seed=3] ep 19 loss 3.1371 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.83981255,"data":"[clean seed=3] ep 20 loss 2.6087 sel_acc 0.2735\n"}
+,{"stream_name":"stdout","time":5392.839816372,"data":"[clean seed=3] ep 21 loss 2.1492 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839819661,"data":"[clean seed=3] ep 22 loss 2.0376 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839822885,"data":"[clean seed=3] ep 23 loss 1.9067 sel_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5392.839826048,"data":"[clean seed=3] ep 24 loss 1.8402 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.83982926,"data":"[clean seed=3] ep 25 loss 1.7212 sel_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5392.839832539,"data":"[clean seed=3] ep 26 loss 1.4989 sel_acc 0.2735\n"}
+,{"stream_name":"stdout","time":5392.839835744,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__clean__seed3.json: test acc 0.2063 | disjoint 0.1982 | best_epoch 16\n"}
+,{"stream_name":"stdout","time":5392.83985569,"data":"[clean seed=4] ep  1 loss 43.9905 sel_acc 0.1154\n"}
+,{"stream_name":"stdout","time":5392.839859071,"data":"[clean seed=4] ep  2 loss 16.8796 sel_acc 0.1368\n"}
+,{"stream_name":"stdout","time":5392.839862324,"data":"[clean seed=4] ep  3 loss 13.8044 sel_acc 0.1453\n"}
+,{"stream_name":"stdout","time":5392.839865596,"data":"[clean seed=4] ep  4 loss 13.5284 sel_acc 0.2222\n"}
+,{"stream_name":"stdout","time":5392.839868836,"data":"[clean seed=4] ep  5 loss 13.2037 sel_acc 0.2350\n"}
+,{"stream_name":"stdout","time":5392.839873906,"data":"[clean seed=4] ep  6 loss 10.0688 sel_acc 0.2350\n"}
+,{"stream_name":"stdout","time":5392.839881068,"data":"[clean seed=4] ep  7 loss 7.4883 sel_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5392.839896527,"data":"[clean seed=4] ep  8 loss 6.6140 sel_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5392.839900394,"data":"[clean seed=4] ep  9 loss 6.0826 sel_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5392.839904271,"data":"[clean seed=4] ep 10 loss 5.9897 sel_acc 0.3248\n"}
+,{"stream_name":"stdout","time":5392.839916421,"data":"[clean seed=4] ep 11 loss 5.2591 sel_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5392.839919895,"data":"[clean seed=4] ep 12 loss 4.2538 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.83992322,"data":"[clean seed=4] ep 13 loss 3.9615 sel_acc 0.3291\n"}
+,{"stream_name":"stdout","time":5392.839926359,"data":"[clean seed=4] ep 14 loss 3.4742 sel_acc 0.3205\n"}
+,{"stream_name":"stdout","time":5392.839929613,"data":"[clean seed=4] ep 15 loss 3.3940 sel_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5392.839932851,"data":"[clean seed=4] ep 16 loss 3.7093 sel_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5392.839936245,"data":"[clean seed=4] ep 17 loss 2.8496 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839939373,"data":"[clean seed=4] ep 18 loss 3.3271 sel_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5392.839942579,"data":"[clean seed=4] ep 19 loss 3.1746 sel_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5392.839945721,"data":"[clean seed=4] ep 20 loss 2.2592 sel_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5392.83994885,"data":"[clean seed=4] ep 21 loss 1.8902 sel_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5392.839952966,"data":"[clean seed=4] ep 22 loss 1.7329 sel_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5392.839956258,"data":"[clean seed=4] ep 23 loss 1.7423 sel_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5392.839959491,"data":"==\u003e /kaggle/working/runs/reimpl/alg_paper__clean__seed4.json: test acc 0.2619 | disjoint 0.2523 | best_epoch 13\n"}
+,{"stream_name":"stdout","time":5393.597539521,"data":"+ [   5392s] cd /tmp/repo \u0026\u0026 /usr/bin/python3 scripts/run_official.py --protocol clean --device cuda --official_features /kaggle/working/official_features --work /tmp/offwork --out_dir /kaggle/working/runs/official\n"}
+,{"stream_name":"stdout","time":5400.108164261,"data":"[official clean seed=0] ep 1 val_acc 0.0598\n"}
+,{"stream_name":"stdout","time":5402.147904896,"data":"[official clean seed=0] ep 2 val_acc 0.1368\n"}
+,{"stream_name":"stdout","time":5404.156008665,"data":"[official clean seed=0] ep 3 val_acc 0.2094\n"}
+,{"stream_name":"stdout","time":5406.120344413,"data":"[official clean seed=0] ep 4 val_acc 0.2308\n"}
+,{"stream_name":"stdout","time":5408.042461823,"data":"[official clean seed=0] ep 5 val_acc 0.2393\n"}
+,{"stream_name":"stdout","time":5410.024326525,"data":"[official clean seed=0] ep 6 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5412.048550441,"data":"[official clean seed=0] ep 7 val_acc 0.2778\n"}
+,{"stream_name":"stdout","time":5414.000872426,"data":"[official clean seed=0] ep 8 val_acc 0.2650\n"}
+,{"stream_name":"stdout","time":5415.927188268,"data":"[official clean seed=0] ep 9 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5417.918553191,"data":"[official clean seed=0] ep 10 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5419.912822117,"data":"[official clean seed=0] ep 11 val_acc 0.2607\n"}
+,{"stream_name":"stdout","time":5421.901133586,"data":"[official clean seed=0] ep 12 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5423.916575803,"data":"[official clean seed=0] ep 13 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5425.797690222,"data":"[official clean seed=0] ep 14 val_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5427.728353247,"data":"[official clean seed=0] ep 15 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5429.713283774,"data":"[official clean seed=0] ep 16 val_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5431.706130881,"data":"[official clean seed=0] ep 17 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5433.683039554,"data":"[official clean seed=0] ep 18 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5435.585583231,"data":"[official clean seed=0] ep 19 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5437.560631086,"data":"[official clean seed=0] ep 20 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5439.537330377,"data":"[official clean seed=0] ep 21 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5441.559982968,"data":"[official clean seed=0] ep 22 val_acc 0.2393\n"}
+,{"stream_name":"stdout","time":5443.565048641,"data":"[official clean seed=0] ep 23 val_acc 0.2607\n"}
+,{"stream_name":"stdout","time":5445.442097821,"data":"[official clean seed=0] ep 24 val_acc 0.2650\n"}
+,{"stream_name":"stdout","time":5447.368868497,"data":"[official clean seed=0] ep 25 val_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5450.239056348,"data":"==\u003e /kaggle/working/runs/official/alg_paper__clean__seed0.json: test acc 0.2143 best_epoch 15\n"}
+,{"stream_name":"stdout","time":5450.239083682,"data":"[official clean seed=1] ep 1 val_acc 0.1239\n"}
+,{"stream_name":"stdout","time":5452.213180052,"data":"[official clean seed=1] ep 2 val_acc 0.1709\n"}
+,{"stream_name":"stdout","time":5454.189853867,"data":"[official clean seed=1] ep 3 val_acc 0.2094\n"}
+,{"stream_name":"stdout","time":5456.153131757,"data":"[official clean seed=1] ep 4 val_acc 0.2137\n"}
+,{"stream_name":"stdout","time":5458.067535682,"data":"[official clean seed=1] ep 5 val_acc 0.2521\n"}
+,{"stream_name":"stdout","time":5460.010520612,"data":"[official clean seed=1] ep 6 val_acc 0.2350\n"}
+,{"stream_name":"stdout","time":5461.986126943,"data":"[official clean seed=1] ep 7 val_acc 0.2521\n"}
+,{"stream_name":"stdout","time":5464.029506503,"data":"[official clean seed=1] ep 8 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5466.044639724,"data":"[official clean seed=1] ep 9 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5468.068386235,"data":"[official clean seed=1] ep 10 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5470.021464471,"data":"[official clean seed=1] ep 11 val_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5471.934794713,"data":"[official clean seed=1] ep 12 val_acc 0.3291\n"}
+,{"stream_name":"stdout","time":5473.882093561,"data":"[official clean seed=1] ep 13 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5475.844472493,"data":"[official clean seed=1] ep 14 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5477.760479828,"data":"[official clean seed=1] ep 15 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5479.720781712,"data":"[official clean seed=1] ep 16 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5481.739057925,"data":"[official clean seed=1] ep 17 val_acc 0.2778\n"}
+,{"stream_name":"stdout","time":5483.774012283,"data":"[official clean seed=1] ep 18 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5485.763031233,"data":"[official clean seed=1] ep 19 val_acc 0.2735\n"}
+,{"stream_name":"stdout","time":5487.775207176,"data":"[official clean seed=1] ep 20 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5489.794807124,"data":"[official clean seed=1] ep 21 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5491.819428056,"data":"[official clean seed=1] ep 22 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5494.625873247,"data":"==\u003e /kaggle/working/runs/official/alg_paper__clean__seed1.json: test acc 0.2143 best_epoch 12\n"}
+,{"stream_name":"stdout","time":5494.625902552,"data":"[official clean seed=2] ep 1 val_acc 0.0897\n"}
+,{"stream_name":"stdout","time":5496.662767295,"data":"[official clean seed=2] ep 2 val_acc 0.0897\n"}
+,{"stream_name":"stdout","time":5498.710933014,"data":"[official clean seed=2] ep 3 val_acc 0.1368\n"}
+,{"stream_name":"stdout","time":5500.732450028,"data":"[official clean seed=2] ep 4 val_acc 0.1111\n"}
+,{"stream_name":"stdout","time":5502.706861623,"data":"[official clean seed=2] ep 5 val_acc 0.2308\n"}
+,{"stream_name":"stdout","time":5504.667928478,"data":"[official clean seed=2] ep 6 val_acc 0.2479\n"}
+,{"stream_name":"stdout","time":5506.585790431,"data":"[official clean seed=2] ep 7 val_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5508.601057251,"data":"[official clean seed=2] ep 8 val_acc 0.2735\n"}
+,{"stream_name":"stdout","time":5510.610517889,"data":"[official clean seed=2] ep 9 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5512.577037659,"data":"[official clean seed=2] ep 10 val_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5514.496956581,"data":"[official clean seed=2] ep 11 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5516.505690289,"data":"[official clean seed=2] ep 12 val_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5518.426535847,"data":"[official clean seed=2] ep 13 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5520.39608781,"data":"[official clean seed=2] ep 14 val_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5522.398123299,"data":"[official clean seed=2] ep 15 val_acc 0.3291\n"}
+,{"stream_name":"stdout","time":5524.316874004,"data":"[official clean seed=2] ep 16 val_acc 0.3291\n"}
+,{"stream_name":"stdout","time":5526.214232085,"data":"[official clean seed=2] ep 17 val_acc 0.2778\n"}
+,{"stream_name":"stdout","time":5528.144562797,"data":"[official clean seed=2] ep 18 val_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5530.064673393,"data":"[official clean seed=2] ep 19 val_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5531.952911948,"data":"[official clean seed=2] ep 20 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5533.885420816,"data":"[official clean seed=2] ep 21 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5535.814129841,"data":"[official clean seed=2] ep 22 val_acc 0.2436\n"}
+,{"stream_name":"stdout","time":5537.833023108,"data":"[official clean seed=2] ep 23 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5539.794371529,"data":"[official clean seed=2] ep 24 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5541.7121197,"data":"[official clean seed=2] ep 25 val_acc 0.2692\n"}
+,{"stream_name":"stdout","time":5544.600203395,"data":"==\u003e /kaggle/working/runs/official/alg_paper__clean__seed2.json: test acc 0.2302 best_epoch 15\n"}
+,{"stream_name":"stdout","time":5544.600243134,"data":"[official clean seed=3] ep 1 val_acc 0.1068\n"}
+,{"stream_name":"stdout","time":5546.575981108,"data":"[official clean seed=3] ep 2 val_acc 0.1538\n"}
+,{"stream_name":"stdout","time":5548.499483044,"data":"[official clean seed=3] ep 3 val_acc 0.2350\n"}
+,{"stream_name":"stdout","time":5550.492680098,"data":"[official clean seed=3] ep 4 val_acc 0.2436\n"}
+,{"stream_name":"stdout","time":5552.498834825,"data":"[official clean seed=3] ep 5 val_acc 0.2393\n"}
+,{"stream_name":"stdout","time":5554.523095605,"data":"[official clean seed=3] ep 6 val_acc 0.2479\n"}
+,{"stream_name":"stdout","time":5556.534878062,"data":"[official clean seed=3] ep 7 val_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5558.562156288,"data":"[official clean seed=3] ep 8 val_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5560.570038078,"data":"[official clean seed=3] ep 9 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5562.618421513,"data":"[official clean seed=3] ep 10 val_acc 0.2564\n"}
+,{"stream_name":"stdout","time":5564.528281093,"data":"[official clean seed=3] ep 11 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5566.413291071,"data":"[official clean seed=3] ep 12 val_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5568.397835944,"data":"[official clean seed=3] ep 13 val_acc 0.3205\n"}
+,{"stream_name":"stdout","time":5570.330497105,"data":"[official clean seed=3] ep 14 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5572.310835972,"data":"[official clean seed=3] ep 15 val_acc 0.3205\n"}
+,{"stream_name":"stdout","time":5574.305945446,"data":"[official clean seed=3] ep 16 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5576.196129468,"data":"[official clean seed=3] ep 17 val_acc 0.3248\n"}
+,{"stream_name":"stdout","time":5578.079727979,"data":"[official clean seed=3] ep 18 val_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5580.026982274,"data":"[official clean seed=3] ep 19 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5582.032565744,"data":"[official clean seed=3] ep 20 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5584.010371238,"data":"[official clean seed=3] ep 21 val_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5586.026441646,"data":"[official clean seed=3] ep 22 val_acc 0.2863\n"}
+,{"stream_name":"stdout","time":5587.945349715,"data":"[official clean seed=3] ep 23 val_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5589.92804931,"data":"[official clean seed=3] ep 24 val_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5591.941375767,"data":"[official clean seed=3] ep 25 val_acc 0.2821\n"}
+,{"stream_name":"stdout","time":5594.004360726,"data":"[official clean seed=3] ep 26 val_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5596.020411288,"data":"[official clean seed=3] ep 27 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5598.792773686,"data":"==\u003e /kaggle/working/runs/official/alg_paper__clean__seed3.json: test acc 0.2302 best_epoch 17\n"}
+,{"stream_name":"stdout","time":5598.792803124,"data":"[official clean seed=4] ep 1 val_acc 0.0983\n"}
+,{"stream_name":"stdout","time":5600.827481314,"data":"[official clean seed=4] ep 2 val_acc 0.0897\n"}
+,{"stream_name":"stdout","time":5602.840170785,"data":"[official clean seed=4] ep 3 val_acc 0.1325\n"}
+,{"stream_name":"stdout","time":5604.860630948,"data":"[official clean seed=4] ep 4 val_acc 0.1838\n"}
+,{"stream_name":"stdout","time":5606.884374222,"data":"[official clean seed=4] ep 5 val_acc 0.2179\n"}
+,{"stream_name":"stdout","time":5608.880157087,"data":"[official clean seed=4] ep 6 val_acc 0.2564\n"}
+,{"stream_name":"stdout","time":5610.788534936,"data":"[official clean seed=4] ep 7 val_acc 0.2778\n"}
+,{"stream_name":"stdout","time":5612.797112441,"data":"[official clean seed=4] ep 8 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5614.837445512,"data":"[official clean seed=4] ep 9 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5616.744731557,"data":"[official clean seed=4] ep 10 val_acc 0.3291\n"}
+,{"stream_name":"stdout","time":5618.668639519,"data":"[official clean seed=4] ep 11 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5620.568961868,"data":"[official clean seed=4] ep 12 val_acc 0.3376\n"}
+,{"stream_name":"stdout","time":5622.632264593,"data":"[official clean seed=4] ep 13 val_acc 0.3077\n"}
+,{"stream_name":"stdout","time":5624.629565588,"data":"[official clean seed=4] ep 14 val_acc 0.3291\n"}
+,{"stream_name":"stdout","time":5626.621214345,"data":"[official clean seed=4] ep 15 val_acc 0.3462\n"}
+,{"stream_name":"stdout","time":5628.6483904,"data":"[official clean seed=4] ep 16 val_acc 0.3419\n"}
+,{"stream_name":"stdout","time":5630.545949259,"data":"[official clean seed=4] ep 17 val_acc 0.3333\n"}
+,{"stream_name":"stdout","time":5632.509083718,"data":"[official clean seed=4] ep 18 val_acc 0.3248\n"}
+,{"stream_name":"stdout","time":5634.516103011,"data":"[official clean seed=4] ep 19 val_acc 0.3333\n"}
+,{"stream_name":"stdout","time":5636.540362984,"data":"[official clean seed=4] ep 20 val_acc 0.3590\n"}
+,{"stream_name":"stdout","time":5638.563253731,"data":"[official clean seed=4] ep 21 val_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5640.474991794,"data":"[official clean seed=4] ep 22 val_acc 0.3120\n"}
+,{"stream_name":"stdout","time":5642.473092268,"data":"[official clean seed=4] ep 23 val_acc 0.3248\n"}
+,{"stream_name":"stdout","time":5644.368274012,"data":"[official clean seed=4] ep 24 val_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5646.338055013,"data":"[official clean seed=4] ep 25 val_acc 0.3162\n"}
+,{"stream_name":"stdout","time":5648.251816974,"data":"[official clean seed=4] ep 26 val_acc 0.2949\n"}
+,{"stream_name":"stdout","time":5650.192026285,"data":"[official clean seed=4] ep 27 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5652.282926721,"data":"[official clean seed=4] ep 28 val_acc 0.3034\n"}
+,{"stream_name":"stdout","time":5654.306836349,"data":"[official clean seed=4] ep 29 val_acc 0.2906\n"}
+,{"stream_name":"stdout","time":5656.204760403,"data":"[official clean seed=4] ep 30 val_acc 0.2991\n"}
+,{"stream_name":"stdout","time":5656.323465936,"data":"==\u003e /kaggle/working/runs/official/alg_paper__clean__seed4.json: test acc 0.2143 best_epoch 20\n"}
+,{"stream_name":"stdout","time":5657.139896009,"data":"DONE in 5656s\n"}
+,{"stream_name":"stderr","time":5659.820245585,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5659.820278124,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5660.062754404,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5660.062782542,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5660.891494013,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5661.93379896,"data":"[NbConvertApp] Writing 307179 bytes to __results__.html\n"}
+]

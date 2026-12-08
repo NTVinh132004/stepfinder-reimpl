@@ -1,0 +1,16 @@
+{
+ "test": {
+  "n": 126,
+  "max_abs_diff_content": 0.0,
+  "median_max_abs_diff_content": 0.0,
+  "max_abs_diff_agent": 0.0,
+  "labels_agree": 126
+ },
+ "train": {
+  "n": 1564,
+  "max_abs_diff_content": 0.0,
+  "median_max_abs_diff_content": 0.0,
+  "max_abs_diff_agent": 0.0,
+  "labels_agree": 1564
+ }
+}

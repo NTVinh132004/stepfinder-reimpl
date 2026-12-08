@@ -72,7 +72,9 @@ def ablation_table():
 
 
 def main():
-    src = {"(b) official": load("official"), "(c) reimpl": load("reimpl")}
+    src = {"(b) official [CPU, fp32]": load("official"), "(c) reimpl [CPU, fp32]": load("reimpl"),
+           "(b) official [Kaggle 2×T4, fp16]": load("kaggle_gpu/official"),
+           "(c) reimpl [Kaggle 2×T4, fp16]": load("kaggle_gpu/reimpl")}
     out = ["# Kết quả chính: Who&When Algorithm-Generated", "",
            "Sinh tự động bởi `scripts/make_tables.py` từ `experiments/runs/`. Đơn vị %, "
            "mean ± std (độ lệch chuẩn mẫu) qua các seed. *paper protocol* = chọn checkpoint "
@@ -105,6 +107,22 @@ def main():
         o = b["oracle_on_test"]
         out += ["", "Tham khảo (nhìn test, KHÔNG hợp lệ để so sánh): " + ", ".join(
             f"k={k}: {100 * v:.2f}" for k, v in o.items()) + ".", ""]
+    gp = "experiments/runs/kaggle_gpu"
+    if os.path.exists(f"{gp}/verify.json"):
+        v, d = json.load(open(f"{gp}/verify.json")), json.load(open(f"{gp}/fp16_vs_fp32.json"))
+        out += ["## Feature trên Kaggle GPU", "",
+                "Từ `experiments/runs/kaggle_gpu/{verify,fp16_vs_fp32}.json` (cắt 128/32 chiều).", "",
+                "| So sánh | split | n | max abs diff content | max abs diff agent | min cosine content | nhãn khớp |",
+                "|---|---|---|---|---|---|---|"]
+        for sp in ("test", "train"):
+            a = v[sp]
+            out.append(f"| encode.py vs feature_construction.py gốc (cùng GPU, fp16) | {sp} | {a['n']} | "
+                       f"{a['max_abs_diff_content']:.4g} | {a['max_abs_diff_agent']:.4g} | — | {a['labels_agree']} |")
+        for sp in ("test", "train"):
+            a = d[sp]
+            out.append(f"| encode.py GPU fp16 vs CPU fp32 | {sp} | {a['n']} | {a['content_max_abs_diff']:.4g} | "
+                       f"{a['agent_max_abs_diff']:.4g} | {a['content_min_cosine']:.6f} | {a['labels_agree']} |")
+        out.append("")
     out += ablation_table()
     out += ["Nguồn số paper: " + "; ".join(f"{m}: {v[1]}" for m, v in PAPER.items()) + ".", ""]
     print("\n".join(out))

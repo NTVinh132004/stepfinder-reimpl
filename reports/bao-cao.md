@@ -53,7 +53,7 @@ Chi tiết từng phương trình và các điểm code gốc khác paper nằm 
 
 **Embedding.**
 - Qwen3-Embedding-0.6B, last-token pooling, không chuẩn hoá, `max_length` 8192, giống code gốc.
-- Chạy trên **CPU ở fp32**, trong khi code gốc chạy GPU ở fp16 (deviation E1).
+- Kết quả chính chạy trên **CPU ở fp32**, trong khi code gốc chạy GPU ở fp16 (deviation E1). Sau đó em chạy lại toàn bộ trên **Kaggle 2× T4 ở fp16** để kiểm tra (mục 4.4).
 - (b) và (c) dùng **cùng một** file feature (checksum ở `experiments/features_manifest.json`), nên so sánh giữa (b) và (c) là công bằng.
 
 **Hyperparameter.** Theo Bảng 1 của paper, trùng với default của `main.py`:
@@ -68,7 +68,7 @@ Chi tiết từng phương trình và các điểm code gốc khác paper nằm 
 
 **Tập test_disjoint.** Theo paper, train và test "tách biệt hoàn toàn ở mức task". Khi kiểm tra, em thấy **15/126 file test** có cùng câu hỏi và cùng đáp án với một task trong train (sau khi bỏ dòng đường dẫn file đính kèm). Vì vậy em báo thêm kết quả trên 111 file còn lại.
 
-**Phần cứng.** Container 4 CPU, không GPU. Mỗi lần train mất khoảng 2 phút (1 thread, 4 job song song).
+**Phần cứng.** Container 4 CPU, không GPU: mỗi lần train mất khoảng 2 phút (1 thread, 4 job song song). Lần chạy lại trên Kaggle dùng 2× Tesla T4 (torch 2.11, CUDA 13), mỗi lần train khoảng 40–55 giây.
 
 ## 4. Kết quả chính
 
@@ -118,6 +118,29 @@ Hai điều rút ra từ bảng này:
 
 Trước khi chạy ablation, em đoán rằng position bias (γ) được lợi nhờ sự lệch này. **Ablation ở mục 5 không ủng hộ giả thuyết đó:** tắt position bias không làm giảm accuracy.
 
+### 4.4 Chạy lại trên Kaggle GPU (2× T4, fp16)
+
+Kernel `kaggle/offline/run_kernel.py` chạy không cần internet, tổng thời gian 5.656 giây. Nó encode lại toàn bộ dữ liệu ở fp16 bằng **cả** `encode.py` của repo **và** `feature_construction.py` gốc, rồi chạy lại 4 ô chính, mỗi ô 5 seed. Kết quả nằm ở `experiments/runs/kaggle_gpu/`, log ở `experiments/logs/kaggle_gpu/`.
+
+**Feature:**
+- `encode.py` và `feature_construction.py` gốc cho ra feature **giống hệt nhau** (chênh lệch tuyệt đối lớn nhất 0.0 trên cả 1.690 file, nhãn khớp 100%). Như vậy, việc (b) dùng chung feature với (c) (deviation E2) không làm sai lệch gì.
+- So feature fp16 (GPU) với fp32 (CPU): cosine nhỏ nhất 0,99999. Chênh lệch tuyệt đối lớn nhất là 0,086, trong khi giá trị tuyệt đối trung bình của feature khoảng 2,8. Đây chỉ là sai số làm tròn của fp16.
+
+**Accuracy, test 126, %:**
+
+| Nguồn | Protocol | CPU fp32 | Kaggle T4 fp16 |
+|---|---|---|---|
+| (b) code gốc | paper | 29.37 ± 2.63 | 28.41 ± 1.18 |
+| (b) code gốc | clean | 24.92 ± 3.25 | 22.06 ± 0.87 |
+| (c) reimpl | paper | 29.52 ± 2.34 | 28.10 ± 3.10 |
+| (c) reimpl | clean | 22.86 ± 2.34 | 23.33 ± 3.44 |
+
+Tất cả chênh lệch giữa CPU và GPU (0,5–2,9 điểm) đều nằm trong khoảng 1 std. Feature gần như trùng nhau, nên phần chênh còn lại chủ yếu đến từ thứ tự phép tính trên GPU so với CPU, cộng với nhiễu do chỉ có 5 seed. Kết luận chính vẫn giữ nguyên trên GPU:
+- Dưới paper protocol, kết quả sát paper (28–29%).
+- Dưới clean protocol, kết quả giảm khoảng 5–6 điểm (22–23%).
+
+Bảng đầy đủ mọi metric nằm ở `experiments/tables/alg_main.md`.
+
 ## 5. Ablation (bản (c))
 
 **Thiết lập.** Mỗi biến thể chạy 5 seed × 2 protocol (`scripts/run_ablations.sh`, kết quả ở `experiments/runs/ablation/`). Số liệu là Accuracy %, mean ± std.
@@ -154,11 +177,11 @@ Tóm lại, dưới paper protocol, ablation tái lập được hướng tác �
 - **Ưu thế so với baseline học máy:** dưới clean protocol, StepFinder chỉ đạt 23–25%, ngang BiGRU, TCN và Transformer mà paper báo. Em chưa chạy lại các baseline này, nên chưa so sánh được trên cùng protocol.
 - **Ablation:** bản tái lập không thấy tác động của TCLoss (paper: −4,5 điểm), PB (paper: −2,65) và AI (paper: −1,6). Chỉ TFE, và ASI dưới paper protocol, cho thấy đóng góp như paper báo.
 - **Subset Hand-Crafted:** không chạy, theo phạm vi đồ án.
-- **Bảng 6 (thời gian suy luận):** không đo, vì không có GPU.
+- **Bảng 6 (thời gian suy luận):** không đo. Lần chạy Kaggle GPU chỉ ghi thời gian train (40–55 giây mỗi lần), không đo riêng thời gian suy luận theo cách của paper.
 
 ## 7. Hạn chế của bản tái lập
 
-1. **Embedding fp32 trên CPU** thay cho fp16 trên GPU. Kaggle GPU chỉ chạy được khi tắt internet; bật internet thì kernel kẹt ở hàng đợi. Em chưa đo được chênh lệch fp16/fp32. Tuy vậy, các con số dưới paper protocol đã khớp paper, nên ảnh hưởng nhiều khả năng nhỏ.
+1. **Kết quả chính dùng embedding fp32 trên CPU** thay cho fp16 trên GPU. Ảnh hưởng của khác biệt này đã được đo ở mục 4.4: feature fp16 và fp32 có cosine ≥ 0,99999, và accuracy chênh trong khoảng 1 std. GPU dùng cho lần chạy lại là T4, khác RTX 3080 Ti của paper.
 2. **Một split validation duy nhất** (seed 0, 13 task). Kết quả clean protocol phụ thuộc vào cách chia này, và tập validation khá nhỏ (234 trajectory), nên tín hiệu chọn epoch có nhiễu. Chưa thử nhiều split khác nhau.
 3. **Validation lấy từ train, có phân phối giống train** (bước lỗi trung bình khoảng 8), trong khi test lệch hẳn về các step đầu. Mức giảm 4,5–6,7 điểm ở clean protocol gồm cả tác động của sự lệch phân phối này, chứ không thuần túy do "chọn trên test".
 4. **Không tune lại hyperparameter** cho clean protocol. Một grid search làm đúng trên validation có thể cho kết quả khác.
@@ -174,5 +197,5 @@ Tóm lại, dưới paper protocol, ablation tái lập được hướng tác �
 5. **Giả thuyết phải được đo, không chỉ suy luận.** Trước ablation, em tin rằng position bias "khai thác" độ lệch về step đầu của test. Số đo cho thấy không phải vậy. Một trong những thay đổi quan trọng nhất của bản báo cáo này đến từ việc chạy thí nghiệm thay vì dừng ở lập luận.
 6. **Viết lại độc lập, rồi đối chiếu bằng test tự động.** Chép trọng số giữa hai bản và so đầu ra (đến 1e-5) giúp tách bạch "bản tái lập sai" với "paper và code khác nhau". Nhờ vậy, các khác biệt như position bias theo batch và chuẩn hoá L_temporal được phát hiện và ghi lại thành deviation có kiểm chứng, thay vì bị lẫn vào nhiễu kết quả.
 7. **Seed và std quan trọng hơn một con số đẹp.** Với std 2–4 điểm, nhiều chênh lệch trong Bảng 5 của paper (0,3–2,6 điểm) không thể kết luận được bằng 3–5 seed. Báo mean ± std và tránh kết luận từ chênh lệch nhỏ hơn std.
-8. **Hạ tầng tốn thời gian hơn mô hình.** Phần lớn thời gian của đồ án dành cho encode embedding: Kaggle GPU kẹt hàng đợi khi bật internet, nên phải chuyển sang CPU, mất khoảng 3 giờ. Train mỗi lần chỉ mất khoảng 2 phút. Hai thiết kế đã cứu tiến độ: lưu kết quả theo từng file để resume được, và tách bước encode khỏi bước train.
+8. **Hạ tầng tốn thời gian hơn mô hình.** Phần lớn thời gian của đồ án dành cho encode embedding: kernel GPU gửi qua Kaggle API thường nằm hàng đợi rất lâu, nên phải encode trên CPU, mất khoảng 3 giờ. Trên T4, encode chỉ mất khoảng 26 phút. Bài học là cần có sẵn phương án chạy được ngay, và không nên kết luận nguyên nhân hàng đợi từ vài lần thử. Train mỗi lần chỉ mất khoảng 2 phút. Hai thiết kế đã cứu tiến độ: lưu kết quả theo từng file để resume được, và tách bước encode khỏi bước train.
 9. **Mọi con số đều sinh từ log.** Bảng trong báo cáo được sinh bởi `scripts/make_tables.py` từ các file JSON của từng lần chạy. Nhờ vậy, khi kết quả ablation bác bỏ giả thuyết ban đầu, chỉ cần sinh lại bảng là đủ, không phải sửa số bằng tay.
