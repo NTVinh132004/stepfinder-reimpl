@@ -169,7 +169,7 @@ def main():
             continue
         t0 = time.time()
         res = run_one(cfg, a.protocol, seed, split, a.feat_dir, device=a.device)
-        res.update({"tag": tag, "config": cfg, "split_file": split_path, "device": a.device,
+        res.update({"tag": tag, "config": cfg, "overrides": a.set, "split_file": split_path, "device": a.device,
                     "feat_dir": a.feat_dir,
                     "env": env_info(), "wall_sec": round(time.time() - t0, 1)})
         json.dump(res, open(out, "w"), indent=1)

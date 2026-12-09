@@ -47,8 +47,10 @@ for v in "${VARIANTS[@]}"; do
   for proto in paper clean; do jobs+=("$(echo "${v%%|*} $proto ${v#*|}" | sed 's/ *$//')"); done
 done
 
+if [ "${DRY:-0}" = 1 ]; then printf '%s\n' "${jobs[@]}"; exit 0; fi
 printf '%s\n' "${jobs[@]}" | xargs -P "$P" -L 1 bash -c '
-  tag=$0 proto=$1; shift 2
+  # bash -c: $0 = tag, $1 = protocol, phần còn lại = các ghi đè cấu hình
+  tag=$0 proto=$1; shift 1
   if [ "$tag" = OFFICIAL ]; then
     .venv/bin/python scripts/run_official.py --config "$CFG" --protocol "$proto" --tag official \
       --feat_dir features_gpu \
