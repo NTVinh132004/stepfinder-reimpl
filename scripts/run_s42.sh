@@ -43,7 +43,8 @@ done
 
 jobs=("OFFICIAL paper" "OFFICIAL clean")
 for v in "${VARIANTS[@]}"; do
-  for proto in paper clean; do jobs+=("${v%%|*} $proto ${v#*|}"); done
+  # không để dấu cách cuối dòng: với xargs -L, dòng kết thúc bằng dấu cách bị nối với dòng sau
+  for proto in paper clean; do jobs+=("$(echo "${v%%|*} $proto ${v#*|}" | sed 's/ *$//')"); done
 done
 
 printf '%s\n' "${jobs[@]}" | xargs -P "$P" -L 1 bash -c '
