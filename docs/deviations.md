@@ -37,3 +37,17 @@ Kiểm tra tương đương: `tests/test_model.py::test_matches_official_core` c
 | T2 | Số seed | không nói (ước lượng 3) | 5 seed (0–4) |
 | T3 | Tính tất định | `use_deterministic_algorithms` trên CUDA | CPU, `torch.manual_seed`; thứ tự shuffle dùng `torch.Generator` riêng theo seed |
 | T4 | Tập test | 126 file | Báo cả 126 và **test_disjoint** (111 file, bỏ 15 file trùng task với train) |
+
+## Đợt tái lập toàn bộ paper, seed 42 (`experiments/tables/s42_full.md`)
+
+| # | Hạng mục | Paper / code gốc | Ở đây | Lý do / ảnh hưởng |
+|---|---|---|---|---|
+| S1 | Số seed | không nói | **một seed (42)**, mặc định của `main.py` gốc | Theo yêu cầu đồ án. Không có std; std đo qua 5 seed trên Alg là 2–3 điểm, nên chênh lệch nhỏ hơn mức đó không có ý nghĩa. |
+| S2 | Feature | GPU fp16 | Kaggle T4, fp16 (`features_gpu/`) cho **cả hai** subset | Hand-Crafted chỉ được encode trên GPU (kernel `kaggle/offline/run_kernel_hc.py`). Checksum ở `experiments/features_manifest_gpu.json`. |
+| S3 | Split clean cho Hand-Crafted | — | tách theo task (seed 0): 123 task / 2.208 trajectory train, 22 task / 396 trajectory val | Cố định và commit trước khi chạy (`experiments/splits/Hand-Crafted_split.json`). |
+| S4 | Baseline BiGRU / TCN / Transformer | §5.4: thay TFE+ASI bằng encoder tuần tự, cùng đầu ra | `seq_baseline=true`: bỏ ASI, MsDiff, PB; encoder BiGRU 2 lớp, TCN 2 lớp (kernel 3, dilation 2^i, causal, residual), Transformer 2 lớp 4 head + PE sinusoid; cùng MLP head, chỉ CE (λ = 0); cùng lr và lịch train với StepFinder | Paper không công bố code hay hyperparameter riêng của baseline. |
+| S5 | Encoder variant (Bảng 5) | thay BiLSTM bằng LSTM / BiGRU / Transformer | giữ ASI, MsDiff, PB, TCLoss; chỉ đổi encoder trong TFE | Với Transformer + λ = 0.9 trên Alg, L_temporal lấn át CE (M6) và mô hình không học (11.90%). Kết quả thật, giữ nguyên. |
+| S6 | Random baseline | 15.08 (Alg), 4.60 (HC); không nói cách tính | kỳ vọng giải tích (trung bình 1/T) và một lần lấy mẫu đều với seed 42 | Kỳ vọng 12.00 (Alg) thấp hơn số paper; paper có thể lấy trung bình nhiều lần lấy mẫu hoặc dùng định nghĩa khác. |
+| S7 | Bảng 3 | "cấu hình cân bằng nhất trên mọi metric" (Acc@1 khác Bảng 2) | dùng đúng checkpoint của Bảng 2 | Paper không nói cấu hình đó là gì. |
+| S8 | Bảng 6 | RTX 3080 Ti; không nói cách đo | Tesla T4 fp16; encode từng step (content + agent, không cache, không batch giữa trajectory) + một forward, bỏ warm-up | Thời gian không so trực tiếp được vì khác GPU; số token đo bằng tokenizer Qwen3. |
+| S9 | Baseline LLM (All-at-Once, Step-by-Step, Binary Search) và Bảng 7 | GPT-4o / số trích từ paper khác | **not run** | Cần API trả phí; Bảng 7 là số của paper khác, không có gì để chạy. |

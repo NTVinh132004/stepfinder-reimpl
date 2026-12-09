@@ -130,8 +130,8 @@ Paper: RTX 3080 Ti. Ở đây: Kaggle Tesla T4, fp16; thời gian = encode mọi
 
 | Subset | Paper input tokens | Đo input tokens | Output tokens | Paper thời gian (s) | Đo thời gian TB (s) | Đo trung vị (s) |
 |---|---|---|---|---|---|---|
-| Alg | 3,289.35 | not run | 0 | 0.61 | not run | not run |
-| HC | 19,257.17 | not run | 0 | 3.56 | not run | not run |
+| Alg | 3,289.35 | 2,924.58 | 0 | 0.61 | 1.53 | 1.01 |
+| HC | 19,257.17 | 17,130.97 | 0 | 3.56 | 9.59 | 5.81 |
 
 ## Hình 5: độ nhạy hyperparameter (Accuracy %, (c))
 
