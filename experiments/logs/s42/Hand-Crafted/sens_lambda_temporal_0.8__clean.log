@@ -15,3 +15,4 @@
 [clean seed=42] ep 15 loss 21.7127 sel_acc 0.1439
 [clean seed=42] ep 16 loss 21.0323 sel_acc 0.1515
 [clean seed=42] ep 17 loss 20.8144 sel_acc 0.1641
+[clean seed=42] ep 18 loss 20.9803 sel_acc 0.1692

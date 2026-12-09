@@ -7,3 +7,4 @@
 [paper seed=42] ep  7 loss 91.1568 sel_acc 0.0517
 [paper seed=42] ep  8 loss 51.7096 sel_acc 0.0862
 [paper seed=42] ep  9 loss 32.4310 sel_acc 0.0690
+[paper seed=42] ep 10 loss 29.2335 sel_acc 0.0690

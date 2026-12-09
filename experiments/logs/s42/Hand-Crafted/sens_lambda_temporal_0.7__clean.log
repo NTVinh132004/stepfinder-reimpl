@@ -34,3 +34,4 @@
 [clean seed=42] ep 34 loss 30.2770 sel_acc 0.1566
 [clean seed=42] ep 35 loss 31.6261 sel_acc 0.1439
 [clean seed=42] ep 36 loss 32.9870 sel_acc 0.1389
+[clean seed=42] ep 37 loss 33.5830 sel_acc 0.1490
