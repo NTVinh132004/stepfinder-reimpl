@@ -1,4 +1,4 @@
-# Báo cáo đồ án: Tái lập StepFinder trên Who&When Algorithm-Generated
+# Báo cáo đồ án: Tái lập StepFinder trên Who&When (Algorithm-Generated, kèm Hand-Crafted)
 
 **Paper:** *StepFinder: A Temporal Semantic Framework for Failure Attribution in Multi-Agent Systems*, KDD 2026, arXiv:2606.03467.
 
@@ -29,6 +29,8 @@ Mỗi dòng (b) và (c) là trung bình ± độ lệch chuẩn của 5 seed.
 - **Tái lập được con số của paper**, với điều kiện dùng đúng quy trình của code gốc: sau mỗi epoch đánh giá trên test, rồi giữ epoch có test accuracy cao nhất. Bản tự viết lại cho kết quả gần như trùng với code gốc.
 - **Con số đó lạc quan.** Nếu chọn checkpoint trên một tập validation tách theo task, accuracy giảm khoảng 4,5–6,7 điểm, về mức ngang các baseline BiGRU, TCN và Transformer mà paper báo (23–25%).
 - Những ý chính của paper chưa được xác nhận dưới protocol sạch. Đó là StepFinder vượt rõ các baseline học máy, và các thành phần đều đóng góp vào kết quả. Ablation (mục 5) cho thấy chỉ BiLSTM (TFE) có đóng góp nhất quán. Bỏ temporal consistency loss, position bias hoặc thông tin agent không làm giảm accuracy, trái với Bảng 5 của paper.
+
+- **Tái lập toàn bộ paper với seed 42, cả hai subset (mục 5b).** Code gốc tái lập được Bảng 2 trên HC (24.14 so với 22.99). Các baseline BiGRU, TCN và Transformer, khi train trên cùng feature và cùng protocol, ngang StepFinder chứ không thua 5–6 điểm như paper báo. Số token của Bảng 6 khớp paper. Không chạy baseline LLM, vì cần API trả phí.
 
 ## 2. Bài toán và phương pháp (tóm tắt)
 
@@ -166,6 +168,91 @@ Bảng đầy đủ mọi metric nằm ở `experiments/tables/alg_main.md`.
 
 Tóm lại, dưới paper protocol, ablation tái lập được hướng tác động của TFE và ASI. Nó **không** tái lập được tác động của TCLoss, PB và AI. Dưới clean protocol, ngoài TFE, không thành phần nào cho thấy đóng góp có ý nghĩa.
 
+## 5b. Tái lập toàn bộ thực nghiệm của paper, seed 42, cả hai subset
+
+**Phạm vi.** Mỗi ô chạy đúng một lần với seed 42 (mặc định của `main.py` gốc), trên feature fp16 encode bằng Kaggle T4, ở cả Algorithm-Generated (Alg) lẫn Hand-Crafted (HC). Các thí nghiệm gồm:
+- Bảng 2: baseline Random, BiGRU, TCN, Transformer và StepFinder.
+- Bảng 3: Acc@K.
+- Hình 3–4: tolerance accuracy và MRR@3.
+- Bảng 4: chọn checkpoint theo từng metric.
+- Bảng 5: ablation, kèm biến thể encoder LSTM / BiGRU / Transformer.
+- Bảng 6: số token và thời gian suy luận.
+- Hình 5: độ nhạy của α, β, γ, λ trên lưới 0.1–0.9.
+
+**Không chạy:** baseline LLM (All-at-Once, Step-by-Step, Binary Search, cần API GPT-4o trả phí) và Bảng 7 (số trích từ các paper khác).
+
+**Nguồn số liệu.** Bảng đầy đủ nằm ở `experiments/tables/s42_full.md`, sinh bởi `scripts/make_tables_s42.py`. Script chạy là `scripts/run_s42.sh`. Kết quả ở `experiments/runs/s42/`, log ở `experiments/logs/s42/`. Mỗi file kết quả lưu các override cấu hình, và em đã kiểm tra lại: không có lần chạy nào sai cấu hình. Các điểm khác paper ghi ở `docs/deviations.md`, mục S1–S9.
+
+**Lưu ý về nhiễu.** Chỉ có một seed nên không có std.
+- Trên Alg, std đo qua 5 seed là 2–3 điểm.
+- Trên HC, test chỉ có 58 trajectory, nên **một trajectory = 1,72 điểm**. Chênh lệch dưới khoảng 5 điểm trên HC không đủ để kết luận.
+
+### Bảng 2 (Accuracy %, seed 42)
+
+| Method | Alg paper | Alg (c) paper / clean | Alg (b) paper / clean | HC paper | HC (c) paper / clean | HC (b) paper / clean |
+|---|---|---|---|---|---|---|
+| Random | 15.08 | 12.00 (kỳ vọng) | — | 4.60 | 4.16 (kỳ vọng) | — |
+| BiGRU | 23.28 | 30.16 / 20.63 | — | 12.64 | 22.41 / 13.79 | — |
+| TCN | 24.34 | 30.16 / 25.40 | — | 10.35 | 13.79 / 13.79 | — |
+| Transformer | 24.87 | 28.57 / 26.19 | — | 9.19 | 13.79 / 12.07 | — |
+| **StepFinder** | 29.63 | 29.37 / 21.43 | 33.33 / 24.60 | 22.99 | 17.24 / 13.79 | 24.14 / 12.07 |
+
+**Nhận xét:**
+1. **Dưới paper protocol, StepFinder tái lập được.** Trên Alg, (c) đạt 29.37 và (b) đạt 33.33, so với 29.63 của paper. Trên HC, code gốc (b) đạt 24.14, so với 22.99 của paper.
+2. **Trên HC, bản (c) mặc định thấp hơn (b)** (17.24 so với 24.14). Biến thể "PB theo T_max của batch", tức đúng cách code gốc làm (deviation M2), cho **đúng 24.14**. Độ dài trajectory HC dao động 5–130 step, nên khác biệt giữa T của từng trajectory và T_max của batch lớn hơn nhiều so với Alg (5–10 step). Nhiều khả năng khoảng chênh giữa (b) và (c) trên HC đến từ M2. Tuy vậy, với một seed thì đây vẫn là giả thuyết, chưa phải kết luận.
+3. **Ưu thế so với baseline học máy không được tái lập.** Dùng cùng feature, cùng lịch train và cùng protocol, BiGRU, TCN và Transformer đạt 28–30% trên Alg dưới paper protocol, ngang StepFinder. Dưới clean protocol, chúng còn nhỉnh hơn (20.6–26.2 so với 21.4). Trên HC, BiGRU đạt 22.41 dưới paper protocol, cao hơn StepFinder (c). Dưới clean protocol, mọi phương pháp trên HC đều ở mức 12–14%. Các baseline trong paper thấp hơn hẳn (Alg 23–25, HC 9–13), có thể do paper train chúng với cấu hình kém hơn. Paper không công bố code baseline (deviation S4).
+4. **Random:** kỳ vọng giải tích trên Alg là 12.00, thấp hơn 15.08 của paper (deviation S6).
+
+### Bảng 4: chọn checkpoint theo metric (paper protocol)
+
+Hiện tượng paper mô tả xuất hiện ở cả hai subset: epoch tốt nhất cho Acc@1 khác epoch tốt nhất cho Acc@2 và Acc@3.
+- Alg (b): epoch tối ưu Acc@1 cho 33.33 / 50.00 / 60.32. Epoch tối ưu Acc@3 cho 25.40 / 47.62 / 65.08.
+- HC (b): epoch tối ưu Acc@1 cho 24.14 / 29.31 / 34.48. Epoch tối ưu Acc@3 cho 15.52 / 24.14 / 34.48.
+
+Bảng này chỉ dựng được vì mỗi epoch đều được đánh giá trên test. Đây chính là việc chọn checkpoint trên test đã nêu ở mục 4.
+
+### Bảng 5: ablation (Accuracy %, seed 42)
+
+| Biến thể | Alg paper | Alg (c) paper / clean | HC paper | HC (c) paper / clean |
+|---|---|---|---|---|
+| Đầy đủ | 29.63 | 29.37 / 21.43 | 22.99 | 17.24 / 13.79 |
+| Encoder LSTM | 25.93 | 28.57 / 26.98 | 9.20 | 10.34 / 8.62 |
+| Encoder BiGRU | 26.19 | 28.57 / 19.05 | 17.82 | 18.97 / 13.79 |
+| Encoder Transformer | 26.45 | 11.90 / 20.63 | 16.67 | 8.62 / 12.07 |
+| w/o TFE | 25.13 | 23.02 / 19.05 | 12.64 | 12.07 / 12.07 |
+| w/o ASI | 27.51 | 30.16 / 23.02 | 18.97 | 12.07 / 6.90 |
+| w/o AI | 28.04 | 31.75 / 26.19 | 19.54 | 24.14 / 13.79 |
+| w/o MsDiff | 29.37 | 26.98 / 22.22 | 19.54 | 12.07 / 12.07 |
+| w/o PB | 26.98 | 28.57 / 26.98 | 20.11 | 17.24 / 15.52 |
+| w/o TCLoss | 25.13 | 27.78 / 15.87 | 16.67 | 17.24 / 18.97 |
+| PB theo T_max của batch (code gốc) | — | 26.19 / 24.60 | — | 24.14 / 15.52 |
+
+**Nhận xét:**
+- **Khớp với paper:**
+  - Bỏ TFE làm giảm accuracy ở cả hai subset.
+  - Encoder LSTM một chiều rất kém trên HC (10.34, paper báo 9.20). Đây là kết quả khớp paper rõ nhất.
+  - Trên HC, bỏ ASI hoặc MsDiff làm giảm khoảng 5 điểm dưới paper protocol, cùng hướng với paper.
+- **Không khớp với paper:**
+  - Bỏ AI, PB hoặc TCLoss không làm giảm accuracy một cách nhất quán, giống kết luận 5 seed ở mục 5.
+  - Encoder Transformer cho 11.90 trên Alg dưới paper protocol. Lý do: L_temporal (≈ 30) lấn át CE, mô hình không học được và early-stop ở epoch 11 (deviation M6, S5). Đây là kết quả thật, em giữ nguyên.
+
+### Hình 5: độ nhạy hyperparameter
+
+- **Alg:** dưới paper protocol, accuracy dao động 24–33% trên toàn lưới của cả bốn tham số, không có xu hướng rõ. Biên độ này cỡ nhiễu giữa các seed.
+- **HC:** λ là tham số nhạy nhất. Mặc định λ = 0.02. Với mọi λ ≥ 0.1, accuracy chỉ còn 8.6–10.3% (paper protocol) và 1.7–12% (clean protocol). Nguyên nhân giống M6: trajectory HC dài, L_temporal lớn và lấn át CE. α lớn hơn 0.3 cũng làm giảm accuracy (12% so với 17–22%).
+- Vì vậy, khuyến nghị của paper về λ nhỏ cho HC là đúng, nhưng đó là hệ quả của việc L_temporal chưa được chuẩn hoá, hơn là một đặc tính của dữ liệu.
+
+### Bảng 6: hiệu năng suy luận mỗi trajectory test
+
+| Subset | Input tokens (paper / đo) | Output tokens | Thời gian TB (paper / đo) | Trung vị đo |
+|---|---|---|---|---|
+| Alg | 3,289 / 2,925 | 0 | 0.61 s / 1.53 s | 1.01 s |
+| HC | 19,257 / 17,131 | 0 | 3.56 s / 9.59 s | 5.81 s |
+
+- Số token khớp paper trong khoảng 11%. Phần lệch có thể do paper đếm thêm prompt hoặc định dạng.
+- Thời gian chậm hơn khoảng 2,5 lần. Em đo trên Tesla T4, trong khi paper dùng RTX 3080 Ti có hiệu năng fp16 cao hơn nhiều. Em cũng encode từng step riêng lẻ, không batch (deviation S8).
+- Kết luận chính của Bảng 6 vẫn giữ: StepFinder không sinh output token, và chạy trong vài giây mỗi trajectory, rẻ hơn hẳn các baseline LLM.
+
 ## 6. Đã tái lập được và chưa tái lập được
 
 **Tái lập được:**
@@ -174,10 +261,11 @@ Tóm lại, dưới paper protocol, ablation tái lập được hướng tác �
 
 **Chưa tái lập được hoặc không giữ được:**
 - **MRR@3:** khoảng 43%, thấp hơn mức ≈ 50% đọc từ Hình 4.
-- **Ưu thế so với baseline học máy:** dưới clean protocol, StepFinder chỉ đạt 23–25%, ngang BiGRU, TCN và Transformer mà paper báo. Em chưa chạy lại các baseline này, nên chưa so sánh được trên cùng protocol.
+- **Ưu thế so với baseline học máy:** dưới clean protocol, StepFinder chỉ đạt 23–25%, ngang BiGRU, TCN và Transformer mà paper báo. Khi chạy lại các baseline này trên cùng feature và cùng protocol (seed 42, mục 5b), chúng ngang hoặc hơn StepFinder ở cả hai subset.
 - **Ablation:** bản tái lập không thấy tác động của TCLoss (paper: −4,5 điểm), PB (paper: −2,65) và AI (paper: −1,6). Chỉ TFE, và ASI dưới paper protocol, cho thấy đóng góp như paper báo.
-- **Subset Hand-Crafted:** không chạy, theo phạm vi đồ án.
-- **Bảng 6 (thời gian suy luận):** không đo. Lần chạy Kaggle GPU chỉ ghi thời gian train (40–55 giây mỗi lần), không đo riêng thời gian suy luận theo cách của paper.
+- **Subset Hand-Crafted:** đã chạy với seed 42 (mục 5b). Code gốc tái lập được Bảng 2 (24.14 so với 22.99). Bản (c) mặc định thấp hơn (17.24), và khoảng chênh có vẻ do deviation M2.
+- **Bảng 6:** số token khớp paper trong khoảng 11%. Thời gian chậm hơn khoảng 2,5 lần vì đo trên T4 (mục 5b).
+- **Baseline LLM và Bảng 7:** không chạy (cần API trả phí; Bảng 7 là số trích từ các paper khác).
 
 ## 7. Hạn chế của bản tái lập
 
@@ -186,7 +274,7 @@ Tóm lại, dưới paper protocol, ablation tái lập được hướng tác �
 3. **Validation lấy từ train, có phân phối giống train** (bước lỗi trung bình khoảng 8), trong khi test lệch hẳn về các step đầu. Mức giảm 4,5–6,7 điểm ở clean protocol gồm cả tác động của sự lệch phân phối này, chứ không thuần túy do "chọn trên test".
 4. **Không tune lại hyperparameter** cho clean protocol. Một grid search làm đúng trên validation có thể cho kết quả khác.
 5. **5 seed** cho mỗi ô; std khoảng 2–3 điểm, nên các chênh lệch dưới khoảng 2 điểm không có ý nghĩa thống kê.
-6. **Chỉ một subset** (Algorithm-Generated).
+6. **Hand-Crafted và các thí nghiệm phụ chỉ chạy một seed (42).** Test HC chỉ có 58 trajectory (1 trajectory = 1,72 điểm), nên các kết luận trên HC ở mục 5b mới là định tính.
 
 ## 8. Bài học rút ra
 

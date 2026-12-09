@@ -1,10 +1,10 @@
 # stepfinder-reimpl
 
-Tái lập (reimplementation) paper **StepFinder: A Temporal Semantic Framework for Failure Attribution in Multi-Agent Systems** (KDD 2026, [arXiv:2606.03467](https://arxiv.org/abs/2606.03467)) trên subset **Who&When Algorithm-Generated**. Đây là đồ án cuối kỳ thạc sĩ CS.
+Tái lập (reimplementation) paper **StepFinder: A Temporal Semantic Framework for Failure Attribution in Multi-Agent Systems** (KDD 2026, [arXiv:2606.03467](https://arxiv.org/abs/2606.03467)) trên **Who&When Algorithm-Generated** (5 seed, hai protocol), cùng một đợt tái lập toàn bộ thực nghiệm của paper với seed 42 trên cả Algorithm-Generated và Hand-Crafted. Đây là đồ án cuối kỳ thạc sĩ CS.
 
 - Code chính thức (tham khảo, MIT): https://github.com/taiyu-zhu/StepFinder @ `48d71c7`
 - Ghi chú paper: [`docs/paper-notes.md`](docs/paper-notes.md) · Kế hoạch: [`docs/plan.md`](docs/plan.md) · Deviation: [`docs/deviations.md`](docs/deviations.md)
-- Kết quả: [`experiments/tables/alg_main.md`](experiments/tables/alg_main.md) · Báo cáo: [`reports/`](reports/)
+- Kết quả: [`experiments/tables/alg_main.md`](experiments/tables/alg_main.md) (5 seed, Alg) · [`experiments/tables/s42_full.md`](experiments/tables/s42_full.md) (seed 42, toàn bộ Bảng 2–6 và Hình 3–5, cả hai subset) · Báo cáo: [`reports/`](reports/)
 
 Ba nguồn số liệu luôn được tách riêng: **(a)** số trong paper, **(b)** kết quả chạy code chính thức, **(c)** kết quả của bản reimplement trong `src/`.
 
@@ -24,6 +24,8 @@ experiments/splits/           split cố định và báo cáo trùng lặp
 experiments/runs/             JSON từng lần chạy (nguồn của mọi con số trong bảng)
 experiments/logs/             stdout của các lần chạy
 experiments/tables/           bảng sinh tự động
+scripts/run_s42.sh            seed 42: baseline, ablation, encoder, độ nhạy (alg|hc); scripts/make_tables_s42.py
+kaggle/offline/               kernel Kaggle offline (T4): encode fp16, đo Bảng 6 (run_kernel_hc.py)
 reports/                      báo cáo cuối kỳ (tiếng Việt)
 ```
 
@@ -47,4 +49,10 @@ python -m pytest -q tests
 ./scripts/run_all.sh && ./scripts/run_ablations.sh
 python scripts/const_baseline.py
 python scripts/make_tables.py > experiments/tables/alg_main.md
+
+# 6. Seed 42, toàn bộ paper (feature fp16 từ Kaggle trong features_gpu/, checksum ở experiments/features_manifest_gpu.json)
+KERNEL=hc bash kaggle/offline/push_offline.sh       # encode Hand-Crafted + đo Bảng 6 trên T4
+python scripts/random_baseline.py Algorithm-Generated; python scripts/random_baseline.py Hand-Crafted
+bash scripts/run_s42.sh alg 4 && bash scripts/run_s42.sh hc 4
+python scripts/make_tables_s42.py > experiments/tables/s42_full.md
 ```

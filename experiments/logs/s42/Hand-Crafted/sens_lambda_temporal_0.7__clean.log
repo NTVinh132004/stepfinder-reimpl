@@ -35,3 +35,6 @@
 [clean seed=42] ep 35 loss 31.6261 sel_acc 0.1439
 [clean seed=42] ep 36 loss 32.9870 sel_acc 0.1389
 [clean seed=42] ep 37 loss 33.5830 sel_acc 0.1490
+[clean seed=42] ep 38 loss 33.8915 sel_acc 0.1540
+[clean seed=42] ep 39 loss 37.7944 sel_acc 0.1490
+==> experiments/runs/s42/Hand-Crafted/reimpl/sens_lambda_temporal_0.7__clean__seed42.json: test acc 0.0172 | disjoint 0.0185 | best_epoch 29

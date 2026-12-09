@@ -33,10 +33,10 @@ Paper: mean ± std (paper không nói số seed). Ở đây: một lần chạy,
 | All-at-Once (G) | 4.60 ± 2.64 | not run (cần API LLM) | — | — | — |
 | Step-by-Step (G) | 6.90 ± 1.73 | not run (cần API LLM) | — | — | — |
 | Binary Search (G) | 5.75 ± 1.00 | not run (cần API LLM) | — | — | — |
-| BiGRU | 12.64 ± 2.15 | not run | not run | — | — |
-| TCN | 10.35 ± 2.44 | not run | not run | — | — |
-| Transformer | 9.19 ± 0.81 | not run | not run | — | — |
-| **StepFinder** | 22.99 ± 2.15 | not run | not run | not run | not run |
+| BiGRU | 12.64 ± 2.15 | 22.41 | 13.79 | — | — |
+| TCN | 10.35 ± 2.44 | 13.79 | 13.79 | — | — |
+| Transformer | 9.19 ± 0.81 | 13.79 | 12.07 | — | — |
+| **StepFinder** | 22.99 ± 2.15 | 17.24 | 13.79 | 24.14 | 12.07 |
 
 ## Bảng 3: Acc@K (%), paper protocol
 
@@ -57,10 +57,10 @@ Paper lấy Bảng 3 từ một cấu hình 'cân bằng nhất trên mọi metr
 | Method | Paper Acc@1/2/3 | (c) Acc@1/2/3 | (c) clean Acc@1/2/3 |
 |---|---|---|---|
 | All-at-Once | 12.07 / 15.52 / 18.97 | not run | not run |
-| BiGRU | 15.52 / 17.24 / 17.24 | not run | not run |
-| TCN | 12.07 / 15.52 / 18.97 | not run | not run |
-| Transformer | 10.34 / 17.24 / 22.41 | not run | not run |
-| StepFinder | 21.26 / 25.29 / 30.46 | not run | not run |
+| BiGRU | 15.52 / 17.24 / 17.24 | 22.41 / 24.14 / 31.03 | 13.79 / 24.14 / 34.48 |
+| TCN | 12.07 / 15.52 / 18.97 | 13.79 / 15.52 / 22.41 | 13.79 / 25.86 / 39.66 |
+| Transformer | 10.34 / 17.24 / 22.41 | 13.79 / 18.97 / 24.14 | 12.07 / 22.41 / 32.76 |
+| StepFinder | 21.26 / 25.29 / 30.46 | 17.24 / 27.59 / 31.03 | 13.79 / 17.24 / 25.86 |
 
 ## Hình 3–4: Tolerance accuracy ±δ và MRR@3 (%), paper protocol
 
@@ -82,11 +82,11 @@ Paper chỉ có biểu đồ (không có bảng số), nên ở đây chỉ báo
 | Method | ±1 | ±2 | ±3 | ±4 | ±5 | MRR@3 |
 |---|---|---|---|---|---|---|
 | Random (kỳ vọng) | 11.22 | 17.85 | 24.21 | 29.72 | 34.11 | 7.62 |
-| BiGRU | not run | not run | not run | not run | not run | not run |
-| TCN | not run | not run | not run | not run | not run | not run |
-| Transformer | not run | not run | not run | not run | not run | not run |
-| StepFinder (c) | not run | not run | not run | not run | not run | not run |
-| StepFinder (b) | not run | not run | not run | not run | not run | not run |
+| BiGRU | 29.31 | 32.76 | 36.21 | 36.21 | 41.38 | 25.57 |
+| TCN | 15.52 | 24.14 | 32.76 | 44.83 | 46.55 | 16.95 |
+| Transformer | 20.69 | 27.59 | 36.21 | 50.00 | 53.45 | 18.10 |
+| StepFinder (c) | 31.03 | 36.21 | 41.38 | 44.83 | 50.00 | 23.56 |
+| StepFinder (b) | 32.76 | 34.48 | 39.66 | 43.10 | 48.28 | 28.45 |
 
 ## Bảng 4: chọn checkpoint theo từng metric (StepFinder, %)
 
@@ -104,25 +104,25 @@ Với *paper protocol*, mỗi epoch đều đã được đánh giá trên test 
 
 | Tối ưu theo | Paper Acc@1/2/3 | (c) Acc@1/2/3 (epoch) | (b) Acc@1/2/3 (epoch) |
 |---|---|---|---|
-| Acc@1 | 22.99 / 26.44 / 29.89 | not run | not run |
-| Acc@2 | 20.69 / 28.16 / 31.03 | not run | not run |
-| Acc@3 | 16.67 / 25.29 / 35.06 | not run | not run |
+| Acc@1 | 22.99 / 26.44 / 29.89 | 17.24 / 27.59 / 31.03 (ep 14) | 24.14 / 29.31 / 34.48 (ep 14) |
+| Acc@2 | 20.69 / 28.16 / 31.03 | 17.24 / 27.59 / 31.03 (ep 14) | 20.69 / 31.03 / 32.76 (ep 12) |
+| Acc@3 | 16.67 / 25.29 / 35.06 | 17.24 / 27.59 / 31.03 (ep 14) | 15.52 / 24.14 / 34.48 (ep 6) |
 
 ## Bảng 5: Ablation (Accuracy %)
 
 | Biến thể | Alg paper | Alg (c) paper | Alg (c) clean | HC paper | HC (c) paper | HC (c) clean |
 |---|---|---|---|---|---|---|
-| Encoder LSTM | 25.93 | 28.57 | 26.98 | 9.20 | not run | not run |
-| Encoder BiGRU | 26.19 | 28.57 | 19.05 | 17.82 | not run | not run |
-| Encoder Transformer | 26.45 | 11.90 | 20.63 | 16.67 | not run | not run |
-| w/o TFE | 25.13 | 23.02 | 19.05 | 12.64 | not run | not run |
-| w/o ASI | 27.51 | 30.16 | 23.02 | 18.97 | not run | not run |
-| w/o AI | 28.04 | 31.75 | 26.19 | 19.54 | not run | not run |
-| w/o MsDiff | 29.37 | 26.98 | 22.22 | 19.54 | not run | not run |
-| w/o PB | 26.98 | 28.57 | 26.98 | 20.11 | not run | not run |
-| w/o TCLoss | 25.13 | 27.78 | 15.87 | 16.67 | not run | not run |
-| PB theo T_max của batch (như code gốc) | — | 26.19 | 24.60 | — | not run | not run |
-| **Đầy đủ** | 29.63 | 29.37 | 21.43 | 22.99 | not run | not run |
+| Encoder LSTM | 25.93 | 28.57 | 26.98 | 9.20 | 10.34 | 8.62 |
+| Encoder BiGRU | 26.19 | 28.57 | 19.05 | 17.82 | 18.97 | 13.79 |
+| Encoder Transformer | 26.45 | 11.90 | 20.63 | 16.67 | 8.62 | 12.07 |
+| w/o TFE | 25.13 | 23.02 | 19.05 | 12.64 | 12.07 | 12.07 |
+| w/o ASI | 27.51 | 30.16 | 23.02 | 18.97 | 12.07 | 6.90 |
+| w/o AI | 28.04 | 31.75 | 26.19 | 19.54 | 24.14 | 13.79 |
+| w/o MsDiff | 29.37 | 26.98 | 22.22 | 19.54 | 12.07 | 12.07 |
+| w/o PB | 26.98 | 28.57 | 26.98 | 20.11 | 17.24 | 15.52 |
+| w/o TCLoss | 25.13 | 27.78 | 15.87 | 16.67 | 17.24 | 18.97 |
+| PB theo T_max của batch (như code gốc) | — | 26.19 | 24.60 | — | 24.14 | 15.52 |
+| **Đầy đủ** | 29.63 | 29.37 | 21.43 | 22.99 | 17.24 | 13.79 |
 
 ## Bảng 6: hiệu năng mỗi trajectory test (StepFinder)
 
@@ -159,17 +159,17 @@ Mỗi lần chỉ đổi một tham số, các tham số khác giữ mặc đị
 
 | Tham số | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 |
 |---|---|---|---|---|---|---|---|---|---|
-| alpha | not run | not run | **not run** | not run | not run | not run | not run | not run | not run |
-| beta | **not run** | not run | not run | not run | not run | not run | not run | not run | not run |
-| gamma | not run | not run | not run | not run | not run | not run | not run | not run | not run |
-| lambda | not run | not run | not run | not run | not run | not run | not run | not run | not run |
+| alpha | 22.41 | 17.24 | **17.24** | 12.07 | 12.07 | 12.07 | 10.34 | 10.34 | 12.07 |
+| beta | **17.24** | 18.97 | 17.24 | 15.52 | 15.52 | 12.07 | 13.79 | 13.79 | 12.07 |
+| gamma | 17.24 | 15.52 | 13.79 | 15.52 | 13.79 | 15.52 | 17.24 | 17.24 | 15.52 |
+| lambda | 10.34 | 10.34 | 10.34 | 10.34 | 10.34 | 8.62 | 8.62 | 8.62 | 8.62 |
 
 ### HC, clean protocol
 
 | Tham số | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 |
 |---|---|---|---|---|---|---|---|---|---|
-| alpha | not run | not run | **not run** | not run | not run | not run | not run | not run | not run |
-| beta | **not run** | not run | not run | not run | not run | not run | not run | not run | not run |
-| gamma | not run | not run | not run | not run | not run | not run | not run | not run | not run |
-| lambda | not run | not run | not run | not run | not run | not run | not run | not run | not run |
+| alpha | 13.79 | 12.07 | **13.79** | 12.07 | 12.07 | 10.34 | 10.34 | 12.07 | 12.07 |
+| beta | **13.79** | 13.79 | 13.79 | 15.52 | 12.07 | 5.17 | 6.90 | 17.24 | 13.79 |
+| gamma | 15.52 | 15.52 | 17.24 | 17.24 | 15.52 | 12.07 | 13.79 | 12.07 | 10.34 |
+| lambda | 1.72 | 1.72 | 12.07 | 8.62 | 6.90 | 1.72 | 1.72 | 1.72 | 5.17 |
 
