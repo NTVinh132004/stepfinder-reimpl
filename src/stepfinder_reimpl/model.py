@@ -13,6 +13,14 @@ chọn trong `StepFinderConfig` để chạy ablation và ghi deviation:
 - `attn_out_proj`: paper viết H_attn = H_out + Attn·V, nhưng 2 head × 32 = 64
   chiều, còn H_out có 128 chiều, nên cần một phép chiếu 64→128 để cộng residual.
   Mặc định True; nếu False thì V chiếu thẳng ra 128 chiều (mỗi head 64 chiều).
+- `encoder`: lõi tuần tự của TFE. "bilstm" (paper); "lstm" / "bigru" / "transformer"
+  là các biến thể "Encoder" của Bảng 5; "tcn" dùng cho baseline.
+- `seq_baseline`: baseline tuần tự của Bảng 2 (Mục 5.4): bỏ ASI, MsDiff, position bias
+  và temporal loss, chỉ giữ encoder + cùng MLP chiếu ra logit, train bằng CE.
+
+Các encoder thay thế (paper Mục 5.4: BiGRU 2 lớp; TCN 2 lớp, kernel 3, dilation 2^i;
+Transformer 2 lớp encoder, 4 head, positional encoding sinusoid; hidden giữ như
+StepFinder) đều cho ra 128 chiều. LSTM một chiều dùng hidden 128 để giữ 128 chiều.
 """
 from __future__ import annotations
 
@@ -46,26 +54,78 @@ class StepFinderConfig:
     use_agent_info: bool = True
     use_msdiff: bool = True
     use_pos_bias: bool = True
+    encoder: str = "bilstm"        # "bilstm" | "lstm" | "bigru" | "transformer" | "tcn"
+    seq_baseline: bool = False
+
+
+def sinusoid(T: int, d: int, device) -> torch.Tensor:
+    pos = torch.arange(T, device=device, dtype=torch.float32)[:, None]
+    i = torch.arange(0, d, 2, device=device, dtype=torch.float32)
+    ang = pos / torch.pow(10000.0, i / d)
+    pe = torch.zeros(T, d, device=device)
+    pe[:, 0::2], pe[:, 1::2] = torch.sin(ang), torch.cos(ang)
+    return pe
+
+
+class TCN(nn.Module):
+    """2 khối conv nhân quả (kernel 3, dilation 2^i), residual, ReLU, dropout."""
+
+    def __init__(self, d_in: int, d: int, layers: int, k: int, dropout: float):
+        super().__init__()
+        self.inp = nn.Linear(d_in, d)
+        self.k = k
+        self.convs = nn.ModuleList(nn.Conv1d(d, d, k, dilation=2 ** i) for i in range(layers))
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        h = self.inp(x) * mask.unsqueeze(-1)
+        for i, conv in enumerate(self.convs):
+            pad = (self.k - 1) * 2 ** i
+            y = conv(F.pad(h.transpose(1, 2), (pad, 0))).transpose(1, 2)
+            h = (h + self.drop(F.relu(y))) * mask.unsqueeze(-1)
+        return h
 
 
 class TFE(nn.Module):
-    """Eq. 2: H_out = LN(BiLSTM(LN(C)))."""
+    """Eq. 2: H_out = LN(Enc(LN(C))), Enc = BiLSTM theo paper; các encoder khác cho Bảng 5
+    và baseline. Đầu ra luôn 2 × lstm_hidden = 128 chiều."""
 
     def __init__(self, cfg: StepFinderConfig):
         super().__init__()
+        d = 2 * cfg.lstm_hidden
+        self.kind = cfg.encoder
         self.ln_in = nn.LayerNorm(cfg.content_dim)
-        self.rnn = nn.LSTM(cfg.content_dim, cfg.lstm_hidden, num_layers=cfg.lstm_layers,
-                           batch_first=True, bidirectional=True,
-                           dropout=cfg.dropout if cfg.lstm_layers > 1 else 0.0)
-        self.ln_out = nn.LayerNorm(2 * cfg.lstm_hidden)
+        drop = cfg.dropout if cfg.lstm_layers > 1 else 0.0
+        if self.kind in ("bilstm", "lstm", "bigru"):
+            rnn = nn.GRU if self.kind == "bigru" else nn.LSTM
+            bi = self.kind != "lstm"
+            self.rnn = rnn(cfg.content_dim, cfg.lstm_hidden if bi else d, num_layers=cfg.lstm_layers,
+                           batch_first=True, bidirectional=bi, dropout=drop)
+        elif self.kind == "transformer":
+            self.inp = nn.Linear(cfg.content_dim, d)
+            layer = nn.TransformerEncoderLayer(d, nhead=4, dim_feedforward=2 * d, dropout=cfg.dropout,
+                                               batch_first=True)
+            self.tr = nn.TransformerEncoder(layer, num_layers=2, enable_nested_tensor=False)
+        elif self.kind == "tcn":
+            self.tcn = TCN(cfg.content_dim, d, 2, 3, cfg.dropout)
+        else:
+            raise ValueError(self.kind)
+        self.ln_out = nn.LayerNorm(d)
 
     def forward(self, c: torch.Tensor, lengths: torch.Tensor) -> torch.Tensor:
         x = self.ln_in(c)
-        packed = nn.utils.rnn.pack_padded_sequence(x, lengths.cpu(), batch_first=True,
-                                                   enforce_sorted=False)
-        out, _ = self.rnn(packed)
-        out, _ = nn.utils.rnn.pad_packed_sequence(out, batch_first=True,
-                                                  total_length=c.size(1))
+        T = c.size(1)
+        mask = torch.arange(T, device=c.device)[None] < lengths[:, None].to(c.device)
+        if self.kind in ("bilstm", "lstm", "bigru"):
+            packed = nn.utils.rnn.pack_padded_sequence(x, lengths.cpu(), batch_first=True,
+                                                       enforce_sorted=False)
+            out, _ = self.rnn(packed)
+            out, _ = nn.utils.rnn.pad_packed_sequence(out, batch_first=True, total_length=T)
+        elif self.kind == "transformer":
+            h = self.inp(x) + sinusoid(T, self.inp.out_features, c.device)
+            out = self.tr(h, src_key_padding_mask=~mask)
+        else:
+            out = self.tcn(x, mask)
         return self.ln_out(out)
 
 
@@ -150,6 +210,8 @@ class StepFinder(nn.Module):
         self.tfe = TFE(cfg) if cfg.use_tfe else None
         if not cfg.use_tfe:  # "w/o TFE": thay BiLSTM bằng một phép chiếu tuyến tính
             self.proj = nn.Sequential(nn.LayerNorm(cfg.content_dim), nn.Linear(cfg.content_dim, d))
+        if cfg.seq_baseline:  # Bảng 2: encoder + MLP, không ASI/MsDiff/PB/TCLoss
+            cfg.use_asi = cfg.use_msdiff = cfg.use_pos_bias = False
         self.asi = ASI(cfg, d) if cfg.use_asi else None
         self.mlp = nn.Sequential(nn.Linear(d, d // 2), nn.GELU(), nn.Linear(d // 2, 1))  # Eq. 6
         self.tc_head = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Linear(d, d))

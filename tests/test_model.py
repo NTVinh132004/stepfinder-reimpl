@@ -118,3 +118,19 @@ def test_matches_official_core():
         ht = theirs.asi(theirs.tfe(c, m.float()), r, m.float())
     assert torch.allclose(h[m], ht[m], atol=1e-5)
     assert torch.allclose(lo[m], lt[m], atol=1e-5)
+
+
+def test_encoder_variants_and_baselines_padding_independent():
+    """Mọi encoder (Bảng 5) và baseline tuần tự (Bảng 2) không bị padding ảnh hưởng."""
+    for enc in ("bilstm", "lstm", "bigru", "transformer", "tcn"):
+        for base in (False, True):
+            torch.manual_seed(0)
+            m = StepFinder(StepFinderConfig(encoder=enc, seq_baseline=base)).eval()
+            c, r = torch.randn(2, 6, 128), torch.randn(2, 6, 32)
+            mask = torch.ones(2, 6, dtype=torch.bool)
+            mask[1, 3:] = False
+            logits, _, _ = m(c, r, mask)
+            alone, _, _ = m(c[1:, :3], r[1:, :3], mask[1:, :3])
+            assert logits.shape == (2, 6)
+            assert torch.allclose(logits[1, :3], alone[0], atol=1e-5), (enc, base)
+            assert torch.isinf(logits[1, 3:]).all()
