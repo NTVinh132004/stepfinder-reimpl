@@ -1,0 +1,12 @@
+[paper seed=42] ep  1 loss 6.5205 sel_acc 0.0862
+[paper seed=42] ep  2 loss 6.4109 sel_acc 0.0345
+[paper seed=42] ep  3 loss 6.3268 sel_acc 0.0690
+[paper seed=42] ep  4 loss 5.9690 sel_acc 0.0690
+[paper seed=42] ep  5 loss 5.3273 sel_acc 0.0690
+[paper seed=42] ep  6 loss 4.6066 sel_acc 0.0862
+[paper seed=42] ep  7 loss 4.1781 sel_acc 0.0690
+[paper seed=42] ep  8 loss 4.0980 sel_acc 0.0690
+[paper seed=42] ep  9 loss 4.0892 sel_acc 0.0517
+[paper seed=42] ep 10 loss 4.0959 sel_acc 0.0690
+[paper seed=42] ep 11 loss 4.1158 sel_acc 0.0862
+==> experiments/runs/s42/Hand-Crafted/reimpl/enc_transformer__paper__seed42.json: test acc 0.0862 | disjoint 0.0926 | best_epoch 1

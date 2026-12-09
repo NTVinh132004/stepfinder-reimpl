@@ -1,0 +1,17 @@
+[clean seed=42] ep  1 loss 151.6341 sel_acc 0.0227
+[clean seed=42] ep  2 loss 145.9377 sel_acc 0.0253
+[clean seed=42] ep  3 loss 144.9989 sel_acc 0.0328
+[clean seed=42] ep  4 loss 144.7416 sel_acc 0.0480
+[clean seed=42] ep  5 loss 141.8668 sel_acc 0.0631
+[clean seed=42] ep  6 loss 132.7107 sel_acc 0.0707
+[clean seed=42] ep  7 loss 113.0742 sel_acc 0.0960
+[clean seed=42] ep  8 loss 83.4511 sel_acc 0.1035
+[clean seed=42] ep  9 loss 52.7204 sel_acc 0.1010
+[clean seed=42] ep 10 loss 32.3879 sel_acc 0.0732
+[clean seed=42] ep 11 loss 26.6620 sel_acc 0.0783
+[clean seed=42] ep 12 loss 25.2156 sel_acc 0.0884
+[clean seed=42] ep 13 loss 23.7845 sel_acc 0.1035
+[clean seed=42] ep 14 loss 22.6650 sel_acc 0.1288
+[clean seed=42] ep 15 loss 21.7127 sel_acc 0.1439
+[clean seed=42] ep 16 loss 21.0323 sel_acc 0.1515
+[clean seed=42] ep 17 loss 20.8144 sel_acc 0.1641

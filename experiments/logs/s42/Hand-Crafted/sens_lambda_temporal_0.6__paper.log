@@ -1,0 +1,19 @@
+[paper seed=42] ep  1 loss 113.8633 sel_acc 0.0172
+[paper seed=42] ep  2 loss 109.9669 sel_acc 0.0000
+[paper seed=42] ep  3 loss 109.8806 sel_acc 0.0172
+[paper seed=42] ep  4 loss 109.0173 sel_acc 0.0172
+[paper seed=42] ep  5 loss 103.4932 sel_acc 0.0345
+[paper seed=42] ep  6 loss 87.9622 sel_acc 0.0690
+[paper seed=42] ep  7 loss 61.7342 sel_acc 0.0517
+[paper seed=42] ep  8 loss 35.4140 sel_acc 0.0862
+[paper seed=42] ep  9 loss 22.5556 sel_acc 0.0690
+[paper seed=42] ep 10 loss 20.4075 sel_acc 0.0690
+[paper seed=42] ep 11 loss 19.0524 sel_acc 0.0517
+[paper seed=42] ep 12 loss 18.1009 sel_acc 0.0690
+[paper seed=42] ep 13 loss 17.2158 sel_acc 0.0862
+[paper seed=42] ep 14 loss 16.6735 sel_acc 0.0862
+[paper seed=42] ep 15 loss 16.5192 sel_acc 0.0345
+[paper seed=42] ep 16 loss 16.7513 sel_acc 0.0345
+[paper seed=42] ep 17 loss 17.6551 sel_acc 0.0345
+[paper seed=42] ep 18 loss 19.5965 sel_acc 0.0172
+==> experiments/runs/s42/Hand-Crafted/reimpl/sens_lambda_temporal_0.6__paper__seed42.json: test acc 0.0862 | disjoint 0.0556 | best_epoch 8
