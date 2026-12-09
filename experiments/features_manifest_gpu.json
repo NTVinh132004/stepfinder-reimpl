@@ -30,5 +30,37 @@
   "device": "Tesla T4",
   "dtype": "float16",
   "attn_impl": "sdpa"
+ },
+ "Hand-Crafted_test.pt": {
+  "sha256": "e26f97ba9c40da9617a6ca6dd530ef9076938e63254018bb530b461f8052d47c",
+  "model": "/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614",
+  "revision": "",
+  "subset": "Hand-Crafted",
+  "split": "test",
+  "n_files": 58,
+  "seconds": 413.5,
+  "sec_per_traj": 7.1287,
+  "n_truncated_steps": 7,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "device": "Tesla T4",
+  "dtype": "float16",
+  "attn_impl": "sdpa"
+ },
+ "Hand-Crafted_train.pt": {
+  "sha256": "6e00fc932642e53debb794852e78fa37d3d74bbdbdfd64342b5987971730b747",
+  "model": "/kaggle/input/datasets/nguynthvnh/qwen3-embedding-0-6b-97b0c614",
+  "revision": "",
+  "subset": "Hand-Crafted",
+  "split": "train",
+  "n_files": 2604,
+  "seconds": 2726.0,
+  "sec_per_traj": 1.0468,
+  "n_truncated_steps": 0,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "device": "Tesla T4",
+  "dtype": "float16",
+  "attn_impl": "sdpa"
  }
 }
