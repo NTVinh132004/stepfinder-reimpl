@@ -1,0 +1,24 @@
+[paper seed=42] ep  1 loss 45.6687 sel_acc 0.1270
+[paper seed=42] ep  2 loss 15.9407 sel_acc 0.2460
+[paper seed=42] ep  3 loss 11.5995 sel_acc 0.2302
+[paper seed=42] ep  4 loss 8.8257 sel_acc 0.2381
+[paper seed=42] ep  5 loss 8.6160 sel_acc 0.2143
+[paper seed=42] ep  6 loss 9.9359 sel_acc 0.2381
+[paper seed=42] ep  7 loss 7.6191 sel_acc 0.2460
+[paper seed=42] ep  8 loss 7.2098 sel_acc 0.2381
+[paper seed=42] ep  9 loss 6.5330 sel_acc 0.1746
+[paper seed=42] ep 10 loss 5.6009 sel_acc 0.2222
+[paper seed=42] ep 11 loss 5.6675 sel_acc 0.2460
+[paper seed=42] ep 12 loss 4.8836 sel_acc 0.2698
+[paper seed=42] ep 13 loss 4.7044 sel_acc 0.2937
+[paper seed=42] ep 14 loss 3.9405 sel_acc 0.2381
+[paper seed=42] ep 15 loss 4.1042 sel_acc 0.2619
+[paper seed=42] ep 16 loss 3.3728 sel_acc 0.2381
+[paper seed=42] ep 17 loss 2.9132 sel_acc 0.2063
+[paper seed=42] ep 18 loss 2.5242 sel_acc 0.2381
+[paper seed=42] ep 19 loss 2.8261 sel_acc 0.2619
+[paper seed=42] ep 20 loss 2.9759 sel_acc 0.2619
+[paper seed=42] ep 21 loss 3.0300 sel_acc 0.2222
+[paper seed=42] ep 22 loss 3.1919 sel_acc 0.2222
+[paper seed=42] ep 23 loss 2.9535 sel_acc 0.2302
+==> experiments/runs/s42/Algorithm-Generated/reimpl/sens_alpha_0.1__paper__seed42.json: test acc 0.2937 | disjoint 0.2883 | best_epoch 13

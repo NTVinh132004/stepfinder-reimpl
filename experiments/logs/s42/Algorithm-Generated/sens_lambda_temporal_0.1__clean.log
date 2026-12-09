@@ -1,0 +1,22 @@
+[clean seed=42] ep  1 loss 7.7603 sel_acc 0.1838
+[clean seed=42] ep  2 loss 4.8035 sel_acc 0.1838
+[clean seed=42] ep  3 loss 4.4496 sel_acc 0.2393
+[clean seed=42] ep  4 loss 3.5833 sel_acc 0.3034
+[clean seed=42] ep  5 loss 3.1511 sel_acc 0.3205
+[clean seed=42] ep  6 loss 3.0728 sel_acc 0.3462
+[clean seed=42] ep  7 loss 2.5954 sel_acc 0.3205
+[clean seed=42] ep  8 loss 2.4595 sel_acc 0.3333
+[clean seed=42] ep  9 loss 2.2355 sel_acc 0.3504
+[clean seed=42] ep 10 loss 2.0322 sel_acc 0.3205
+[clean seed=42] ep 11 loss 1.7973 sel_acc 0.3547
+[clean seed=42] ep 12 loss 1.5931 sel_acc 0.3419
+[clean seed=42] ep 13 loss 1.5331 sel_acc 0.3419
+[clean seed=42] ep 14 loss 1.4120 sel_acc 0.3333
+[clean seed=42] ep 15 loss 1.3978 sel_acc 0.3504
+[clean seed=42] ep 16 loss 1.4688 sel_acc 0.3462
+[clean seed=42] ep 17 loss 1.5626 sel_acc 0.3291
+[clean seed=42] ep 18 loss 2.0222 sel_acc 0.2949
+[clean seed=42] ep 19 loss 2.1375 sel_acc 0.3547
+[clean seed=42] ep 20 loss 1.3945 sel_acc 0.3291
+[clean seed=42] ep 21 loss 1.5273 sel_acc 0.2949
+==> experiments/runs/s42/Algorithm-Generated/reimpl/sens_lambda_temporal_0.1__clean__seed42.json: test acc 0.2540 | disjoint 0.2432 | best_epoch 11

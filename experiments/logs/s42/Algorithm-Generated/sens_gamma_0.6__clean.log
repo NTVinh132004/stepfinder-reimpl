@@ -1,0 +1,27 @@
+[clean seed=42] ep  1 loss 48.2910 sel_acc 0.1538
+[clean seed=42] ep  2 loss 20.0327 sel_acc 0.1752
+[clean seed=42] ep  3 loss 18.8291 sel_acc 0.1880
+[clean seed=42] ep  4 loss 11.0612 sel_acc 0.2137
+[clean seed=42] ep  5 loss 18.1798 sel_acc 0.0897
+[clean seed=42] ep  6 loss 13.2635 sel_acc 0.2436
+[clean seed=42] ep  7 loss 12.0283 sel_acc 0.2564
+[clean seed=42] ep  8 loss 12.0751 sel_acc 0.2906
+[clean seed=42] ep  9 loss 9.0931 sel_acc 0.2821
+[clean seed=42] ep 10 loss 8.9128 sel_acc 0.2906
+[clean seed=42] ep 11 loss 8.2217 sel_acc 0.3205
+[clean seed=42] ep 12 loss 6.2307 sel_acc 0.3120
+[clean seed=42] ep 13 loss 6.6216 sel_acc 0.3291
+[clean seed=42] ep 14 loss 6.2492 sel_acc 0.3205
+[clean seed=42] ep 15 loss 4.6441 sel_acc 0.3162
+[clean seed=42] ep 16 loss 4.1013 sel_acc 0.3590
+[clean seed=42] ep 17 loss 3.8018 sel_acc 0.3376
+[clean seed=42] ep 18 loss 3.5460 sel_acc 0.3547
+[clean seed=42] ep 19 loss 3.6641 sel_acc 0.3462
+[clean seed=42] ep 20 loss 3.8730 sel_acc 0.3419
+[clean seed=42] ep 21 loss 3.9780 sel_acc 0.3205
+[clean seed=42] ep 22 loss 4.4845 sel_acc 0.3333
+[clean seed=42] ep 23 loss 4.4606 sel_acc 0.3248
+[clean seed=42] ep 24 loss 4.4883 sel_acc 0.3205
+[clean seed=42] ep 25 loss 4.0304 sel_acc 0.2991
+[clean seed=42] ep 26 loss 4.6594 sel_acc 0.3376
+==> experiments/runs/s42/Algorithm-Generated/reimpl/sens_gamma_0.6__clean__seed42.json: test acc 0.2063 | disjoint 0.2072 | best_epoch 16
