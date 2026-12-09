@@ -1,0 +1,28 @@
+{
+ "_source": "Paper Table 1 (HC) + Section 5.4; ch\u1ec9 seed 42 (m\u1eb7c \u0111\u1ecbnh main.py g\u1ed1c)",
+ "subset": "Hand-Crafted",
+ "content_dim": 128,
+ "agent_dim": 32,
+ "hidden_dim": 64,
+ "lstm_layers": 2,
+ "dropout": 0.5,
+ "num_heads": 2,
+ "head_dim": 32,
+ "alpha": 0.3,
+ "beta": 0.1,
+ "gamma": 0.75,
+ "scales": [
+  1,
+  2
+ ],
+ "lambda_temporal": 0.02,
+ "lr": 1e-05,
+ "weight_decay": 1e-05,
+ "batch_size": 16,
+ "epochs": 50,
+ "patience": 10,
+ "grad_clip": 1.0,
+ "seeds": [
+  42
+ ]
+}
