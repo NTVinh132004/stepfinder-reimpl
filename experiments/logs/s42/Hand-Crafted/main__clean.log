@@ -1,0 +1,7 @@
+[clean seed=42] ep  1 loss 6.6445 sel_acc 0.0227
+[clean seed=42] ep  2 loss 6.4835 sel_acc 0.0227
+[clean seed=42] ep  3 loss 6.4237 sel_acc 0.0379
+[clean seed=42] ep  4 loss 6.3817 sel_acc 0.0505
+[clean seed=42] ep  5 loss 6.2761 sel_acc 0.0707
+[clean seed=42] ep  6 loss 5.9988 sel_acc 0.0758
+[clean seed=42] ep  7 loss 5.4853 sel_acc 0.0934

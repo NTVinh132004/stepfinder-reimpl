@@ -1,0 +1,9 @@
+Loading train_split:   0%|          | 0/2208 [00:00<?, ?it/s]Loading train_split:   0%|          | 1/2208 [00:00<04:20,  8.47it/s]Loading train_split:  16%|█▌        | 351/2208 [00:00<00:00, 1919.08it/s]Loading train_split:  36%|███▌      | 785/2208 [00:00<00:00, 2979.13it/s]Loading train_split:  59%|█████▉    | 1313/2208 [00:00<00:00, 3864.96it/s]Loading train_split:  82%|████████▏ | 1812/2208 [00:00<00:00, 4262.13it/s]Loading train_split: 100%|██████████| 2208/2208 [00:00<00:00, 3588.51it/s]
+Loading val_split:   0%|          | 0/396 [00:00<?, ?it/s]Loading val_split: 100%|██████████| 396/396 [00:00<00:00, 4495.36it/s]
+[official clean seed=42] ep 1 val_acc 0.0682
+[official clean seed=42] ep 2 val_acc 0.0707
+[official clean seed=42] ep 3 val_acc 0.0783
+[official clean seed=42] ep 4 val_acc 0.0859
+[official clean seed=42] ep 5 val_acc 0.0833
+[official clean seed=42] ep 6 val_acc 0.0833
+[official clean seed=42] ep 7 val_acc 0.0859
