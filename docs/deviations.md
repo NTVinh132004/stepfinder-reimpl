@@ -19,7 +19,7 @@ Mỗi dòng ghi một điểm mà bản tái lập khác paper hoặc code chín
 | # | Hạng mục | Paper | Code gốc | (c) mặc định | Ghi chú |
 |---|---|---|---|---|---|
 | M1 | Phép chiếu sau attention | H_attn = H_out + Attn·V | thêm `out_proj` 64→128 | **có** phép chiếu 64→128 | Bắt buộc vì 2 head × 32 = 64 ≠ 128 chiều của H_out; paper không nói rõ. Tùy chọn `attn_out_proj=false` cho V ra thẳng 128 chiều. |
-| M2 | T trong position bias | T của trajectory (Eq. 9) | T_max của batch | **T của trajectory** | Với code gốc, dự đoán phụ thuộc trajectory nào nằm cùng batch (test `test_batch_independence`). Tùy chọn `pos_bias_len=batch` tái tạo hành vi của code gốc. |
+| M2 | T trong position bias | T của trajectory (Eq. 9) | T_max của batch | **T của trajectory** | Với code gốc, dự đoán phụ thuộc trajectory nào nằm cùng batch (test `test_batch_independence`). Tùy chọn `pos_bias_len=batch` tái tạo hành vi của code gốc. **Đã đo trên HC (6 seed, `experiments/tables/hc_m2.md`):** dưới paper protocol, PB theo batch cho +5,75 điểm (t = 3,37, 6/6 seed) và khớp code gốc (chênh 0,57, không có ý nghĩa). Trên Alg không có ảnh hưởng. |
 | M3 | Multi-scale diff tính trên | h_t (mơ hồ) | H_final | H_final | Tùy chọn `diff_on=tfe`. |
 | M4 | Chuẩn hoá diff | chia trung bình theo trajectory | trung bình gồm cả các vị trí t<s (giá trị 0) | trung bình **chỉ trên t ≥ s** | Theo đúng nghĩa của Eq. 8. Khác code gốc một hệ số nhỏ. |
 | M5 | Target temporal consistency | không nói | `detach()` | `detach()` | Tùy chọn `tc_detach=false`. |

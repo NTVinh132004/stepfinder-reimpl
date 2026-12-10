@@ -199,7 +199,7 @@ Tóm lại, dưới paper protocol, ablation tái lập được hướng tác �
 
 **Nhận xét:**
 1. **Dưới paper protocol, StepFinder tái lập được.** Trên Alg, (c) đạt 29.37 và (b) đạt 33.33, so với 29.63 của paper. Trên HC, code gốc (b) đạt 24.14, so với 22.99 của paper.
-2. **Trên HC, bản (c) mặc định thấp hơn (b)** (17.24 so với 24.14). Biến thể "PB theo T_max của batch", tức đúng cách code gốc làm (deviation M2), cho **đúng 24.14**. Độ dài trajectory HC dao động 5–130 step, nên khác biệt giữa T của từng trajectory và T_max của batch lớn hơn nhiều so với Alg (5–10 step). Nhiều khả năng khoảng chênh giữa (b) và (c) trên HC đến từ M2. Tuy vậy, với một seed thì đây vẫn là giả thuyết, chưa phải kết luận.
+2. **Trên HC, bản (c) mặc định thấp hơn (b)** (17.24 so với 24.14). Biến thể "PB theo T_max của batch", tức đúng cách code gốc làm (deviation M2), cho **đúng 24.14**. Em đã kiểm chứng giả thuyết này bằng 5 seed thêm (0–4), xem mục 5c bên dưới: dưới paper protocol, M2 giải thích gần như toàn bộ khoảng chênh.
 3. **Ưu thế so với baseline học máy không được tái lập.** Dùng cùng feature, cùng lịch train và cùng protocol, BiGRU, TCN và Transformer đạt 28–30% trên Alg dưới paper protocol, ngang StepFinder. Dưới clean protocol, chúng còn nhỉnh hơn (20.6–26.2 so với 21.4). Trên HC, BiGRU đạt 22.41 dưới paper protocol, cao hơn StepFinder (c). Dưới clean protocol, mọi phương pháp trên HC đều ở mức 12–14%. Các baseline trong paper thấp hơn hẳn (Alg 23–25, HC 9–13), có thể do paper train chúng với cấu hình kém hơn. Paper không công bố code baseline (deviation S4).
 4. **Random:** kỳ vọng giải tích trên Alg là 12.00, thấp hơn 15.08 của paper (deviation S6).
 
@@ -253,6 +253,35 @@ Bảng này chỉ dựng được vì mỗi epoch đều được đánh giá tr
 - Thời gian chậm hơn khoảng 2,5 lần. Em đo trên Tesla T4, trong khi paper dùng RTX 3080 Ti có hiệu năng fp16 cao hơn nhiều. Em cũng encode từng step riêng lẻ, không batch (deviation S8).
 - Kết luận chính của Bảng 6 vẫn giữ: StepFinder không sinh output token, và chạy trong vài giây mỗi trajectory, rẻ hơn hẳn các baseline LLM.
 
+## 5c. Kiểm chứng deviation M2 trên Hand-Crafted (6 seed)
+
+**Câu hỏi.** Ở mục 5b, với seed 42, bản (c) thấp hơn code gốc 6,9 điểm trên HC. Khi bật cách tính position bias như code gốc (theo T_max của batch thay cho T của từng trajectory), bản (c) cho đúng con số của code gốc. Chỉ một seed thì chưa đủ để kết luận, nên em chạy thêm seed 0–4 cho ba biến thể, ở cả hai protocol.
+
+**Thiết lập.** Script `scripts/run_hc_m2.sh`, kết quả ở `experiments/runs/hc_m2/`, bảng sinh bởi `scripts/make_table_hc_m2.py` ở `experiments/tables/hc_m2.md`. Cấu hình và feature giống hệt mục 5b. Gộp với seed 42 được n = 6. Script tổng hợp có kiểm tra cấu hình `pos_bias_len` của từng file kết quả.
+
+**Accuracy HC (%), mean ± std trên 6 seed:**
+
+| Biến thể | Paper protocol | Clean protocol |
+|---|---|---|
+| (c) PB theo T của trajectory (Eq. 9, mặc định) | 15.23 ± 4.14 | 9.48 ± 3.23 |
+| (c) PB theo T_max của batch (như code gốc) | 20.98 ± 3.99 | 12.07 ± 5.67 |
+| (b) code gốc | 21.55 ± 4.19 | 11.21 ± 3.74 |
+| (a) paper, Bảng 2 | 22.99 ± 2.15 | — |
+
+**So sánh cặp theo seed (paper protocol, t-test cặp, n = 6):**
+- PB batch − PB trajectory: **+5.75 điểm**, t = 3.37, có ý nghĩa ở α = 0.05. PB batch thắng ở cả 6/6 seed.
+- Code gốc − (c) PB trajectory: +6.32 điểm, t = 5.97, có ý nghĩa, 6/6 seed.
+- Code gốc − (c) PB batch: +0.57 điểm, t = 0.54, **không** có ý nghĩa (2 thắng, 1 thua, 3 hoà).
+
+Dưới clean protocol, cùng hướng nhưng nhỏ hơn và không có ý nghĩa (PB batch − PB trajectory: +2.59, t = 1.42).
+
+**Kết luận.**
+1. **Giả thuyết M2 được xác nhận dưới paper protocol.** Khi chỉ đổi cách tính T trong position bias sang cách của code gốc, bản viết lại cho kết quả không phân biệt được với code gốc. Khoảng chênh 6 điểm giữa (b) và (c) trên HC gần như hoàn toàn đến từ M2, không phải từ lỗi khác trong bản viết lại.
+2. **Con số HC của paper (22.99) dựa vào hành vi này của code gốc.** Theo đúng Eq. 9 trong paper, StepFinder chỉ đạt khoảng 15% trên HC dưới paper protocol.
+3. **Lợi ích này gắn với việc chọn checkpoint trên test.** Dưới clean protocol, khác biệt nhỏ và không có ý nghĩa, và mọi biến thể đều chỉ đạt 9–12%.
+4. **Trên Alg không thấy hiệu ứng này** (mục 5: 30.16 so với 29.52, 5 seed). Trajectory Alg chỉ dài 5–10 step, nên T và T_max của batch gần như bằng nhau. Trajectory HC dài 5–130 step, nên với phần lớn trajectory, T_max của batch lớn hơn T nhiều lần.
+5. **Vì sao PB theo batch lại tốt hơn: em chưa kiểm chứng.** Một khả năng là khi T_max ≫ T, position bias gần như phẳng trên các step của trajectory ngắn. Như vậy nó yếu đi, tương đương một γ nhỏ hơn cho trajectory ngắn. Dù lý do là gì, cách này làm dự đoán của một trajectory phụ thuộc vào việc trajectory nào nằm cùng batch (test `test_batch_independence`), nên em vẫn giữ cách theo Eq. 9 làm mặc định.
+
 ## 6. Đã tái lập được và chưa tái lập được
 
 **Tái lập được:**
@@ -263,7 +292,7 @@ Bảng này chỉ dựng được vì mỗi epoch đều được đánh giá tr
 - **MRR@3:** khoảng 43%, thấp hơn mức ≈ 50% đọc từ Hình 4.
 - **Ưu thế so với baseline học máy:** dưới clean protocol, StepFinder chỉ đạt 23–25%, ngang BiGRU, TCN và Transformer mà paper báo. Khi chạy lại các baseline này trên cùng feature và cùng protocol (seed 42, mục 5b), chúng ngang hoặc hơn StepFinder ở cả hai subset.
 - **Ablation:** bản tái lập không thấy tác động của TCLoss (paper: −4,5 điểm), PB (paper: −2,65) và AI (paper: −1,6). Chỉ TFE, và ASI dưới paper protocol, cho thấy đóng góp như paper báo.
-- **Subset Hand-Crafted:** đã chạy với seed 42 (mục 5b). Code gốc tái lập được Bảng 2 (24.14 so với 22.99). Bản (c) mặc định thấp hơn (17.24), và khoảng chênh có vẻ do deviation M2.
+- **Subset Hand-Crafted:** đã chạy với seed 42 (mục 5b). Code gốc tái lập được Bảng 2 (24.14 so với 22.99; trung bình 6 seed 21.55 ± 4.19). Bản (c) theo đúng Eq. 9 của paper thấp hơn (15.23 ± 4.14). Khoảng chênh này do cách code gốc tính position bias theo batch (M2), đã kiểm chứng qua 6 seed (mục 5c).
 - **Bảng 6:** số token khớp paper trong khoảng 11%. Thời gian chậm hơn khoảng 2,5 lần vì đo trên T4 (mục 5b).
 - **Baseline LLM và Bảng 7:** không chạy (cần API trả phí; Bảng 7 là số trích từ các paper khác).
 

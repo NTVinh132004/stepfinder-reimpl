@@ -1,0 +1,20 @@
+[paper seed=3] ep  1 loss 6.5078 sel_acc 0.0862
+[paper seed=3] ep  2 loss 6.3115 sel_acc 0.1207
+[paper seed=3] ep  3 loss 6.1615 sel_acc 0.1552
+[paper seed=3] ep  4 loss 5.9078 sel_acc 0.1724
+[paper seed=3] ep  5 loss 5.5008 sel_acc 0.1724
+[paper seed=3] ep  6 loss 4.8544 sel_acc 0.2069
+[paper seed=3] ep  7 loss 4.1326 sel_acc 0.1897
+[paper seed=3] ep  8 loss 3.6590 sel_acc 0.2241
+[paper seed=3] ep  9 loss 3.4901 sel_acc 0.2586
+[paper seed=3] ep 10 loss 3.4243 sel_acc 0.2069
+[paper seed=3] ep 11 loss 3.3741 sel_acc 0.1724
+[paper seed=3] ep 12 loss 3.3389 sel_acc 0.1552
+[paper seed=3] ep 13 loss 3.3045 sel_acc 0.1552
+[paper seed=3] ep 14 loss 3.2797 sel_acc 0.1552
+[paper seed=3] ep 15 loss 3.2569 sel_acc 0.1552
+[paper seed=3] ep 16 loss 3.2433 sel_acc 0.1034
+[paper seed=3] ep 17 loss 3.2282 sel_acc 0.0517
+[paper seed=3] ep 18 loss 3.2163 sel_acc 0.0517
+[paper seed=3] ep 19 loss 3.2187 sel_acc 0.0517
+==> experiments/runs/hc_m2/reimpl/posbias_batch__paper__seed3.json: test acc 0.2586 | disjoint 0.2407 | best_epoch 9

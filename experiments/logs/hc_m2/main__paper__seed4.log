@@ -1,0 +1,19 @@
+[paper seed=4] ep  1 loss 6.4804 sel_acc 0.0172
+[paper seed=4] ep  2 loss 6.1551 sel_acc 0.0172
+[paper seed=4] ep  3 loss 5.9434 sel_acc 0.0172
+[paper seed=4] ep  4 loss 5.6845 sel_acc 0.0345
+[paper seed=4] ep  5 loss 5.2504 sel_acc 0.0862
+[paper seed=4] ep  6 loss 4.6162 sel_acc 0.0690
+[paper seed=4] ep  7 loss 3.9975 sel_acc 0.0690
+[paper seed=4] ep  8 loss 3.6650 sel_acc 0.1379
+[paper seed=4] ep  9 loss 3.5662 sel_acc 0.1034
+[paper seed=4] ep 10 loss 3.5003 sel_acc 0.1034
+[paper seed=4] ep 11 loss 3.4458 sel_acc 0.0862
+[paper seed=4] ep 12 loss 3.4039 sel_acc 0.0690
+[paper seed=4] ep 13 loss 3.3686 sel_acc 0.0690
+[paper seed=4] ep 14 loss 3.3366 sel_acc 0.0690
+[paper seed=4] ep 15 loss 3.3092 sel_acc 0.0862
+[paper seed=4] ep 16 loss 3.2826 sel_acc 0.0862
+[paper seed=4] ep 17 loss 3.2698 sel_acc 0.0862
+[paper seed=4] ep 18 loss 3.2453 sel_acc 0.0690
+==> experiments/runs/hc_m2/reimpl/main__paper__seed4.json: test acc 0.1379 | disjoint 0.1296 | best_epoch 8
