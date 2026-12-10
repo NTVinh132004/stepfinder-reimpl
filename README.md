@@ -4,7 +4,7 @@ Tái lập (reimplementation) paper **StepFinder: A Temporal Semantic Framework 
 
 - Code chính thức (tham khảo, MIT): https://github.com/taiyu-zhu/StepFinder @ `48d71c7`
 - Ghi chú paper: [`docs/paper-notes.md`](docs/paper-notes.md) · Kế hoạch: [`docs/plan.md`](docs/plan.md) · Deviation: [`docs/deviations.md`](docs/deviations.md)
-- Kết quả: [`experiments/tables/alg_main.md`](experiments/tables/alg_main.md) (5 seed, Alg) · [`experiments/tables/s42_full.md`](experiments/tables/s42_full.md) (seed 42, toàn bộ Bảng 2–6 và Hình 3–5, cả hai subset) · [`experiments/tables/hc_m2.md`](experiments/tables/hc_m2.md) (kiểm chứng M2 trên HC, 6 seed) · Báo cáo: [`reports/`](reports/)
+- Kết quả: [`experiments/tables/alg_main.md`](experiments/tables/alg_main.md) (5 seed, Alg) · [`experiments/tables/s42_full.md`](experiments/tables/s42_full.md) (seed 42, toàn bộ Bảng 2–6 và Hình 3–5, cả hai subset) · [`experiments/tables/hc_m2.md`](experiments/tables/hc_m2.md) (kiểm chứng M2 trên HC, 6 seed) · [`experiments/tables/hc_m2.md`](experiments/tables/hc_m2.md) (kiểm chứng M2 trên HC, 6 seed) · Báo cáo: [`reports/`](reports/)
 
 Ba nguồn số liệu luôn được tách riêng: **(a)** số trong paper, **(b)** kết quả chạy code chính thức, **(c)** kết quả của bản reimplement trong `src/`.
 
@@ -55,4 +55,5 @@ KERNEL=hc bash kaggle/offline/push_offline.sh       # encode Hand-Crafted + đo 
 python scripts/random_baseline.py Algorithm-Generated; python scripts/random_baseline.py Hand-Crafted
 bash scripts/run_s42.sh alg 4 && bash scripts/run_s42.sh hc 4
 python scripts/make_tables_s42.py > experiments/tables/s42_full.md
+bash scripts/run_hc_m2.sh 4 && python scripts/make_table_hc_m2.py > experiments/tables/hc_m2.md   # kiểm chứng M2, seed 0-4
 ```
