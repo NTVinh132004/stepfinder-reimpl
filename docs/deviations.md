@@ -26,6 +26,7 @@ Mỗi dòng ghi một điểm mà bản tái lập khác paper hoặc code chín
 | M6 | Chuẩn hoá L_temporal | 1/(T−1) Σ‖·‖² theo trajectory | tổng toàn batch / số step hợp lệ | trung bình theo trajectory, rồi theo batch | Ở cả hai cách, ‖·‖² cộng trên 128 chiều nên L_temporal ≈ 10²; với λ = 0.9, nó lấn át CE (≈ 2) ở các epoch đầu. Đây là hành vi của chính paper/code, không phải lỗi tái lập. |
 | M7 | "w/o TFE" (ablation) | không mô tả cách thay | — | LayerNorm + Linear 128→128 | Chỉ dùng nếu chạy ablation. |
 | M8 | Hoà điểm khi xếp hạng | — | `torch.sort` (không ổn định) | sắp xếp ổn định (chỉ số nhỏ trước) | Ảnh hưởng không đáng kể với score dạng float. |
+| M9 | Chỉ số trong MsDiff với s ≥ 3 | Eq. 7: h_t − s·h_{t−1} + (s−1)·h_{t−s} | `model.py:204` dùng `H[:, 1:T-s+1]`, tức h_{t−s+1} thay cho h_{t−1}; đúng với s ≤ 2, sai với s ≥ 3 | đúng Eq. 7 cho mọi s | Không ảnh hưởng kết quả vì S = {1, 2}. Kiểm bằng `on-tap/vai-tro-phuong-phap/xem_kien_truc.py` (s = 3: code [3, −6, 0], Eq. 7 [−9, −9, −3]). |
 
 Kiểm tra tương đương: `tests/test_model.py::test_matches_official_core` chép trọng số của model gốc sang (c). Với β = γ = 0, H_final và logits trùng nhau đến 1e-5.
 

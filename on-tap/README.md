@@ -17,6 +17,8 @@ Tài liệu này giúp nhóm hiểu chắc mọi kiến thức trên bộ slide 
 | 31–38 | Đối chiếu dữ liệu, hạn chế, kết quả chạy lại của nhóm | [`05-tai-lap-va-doi-chieu/`](05-tai-lap-va-doi-chieu/) |
 | 39–41 | Kết luận, tài liệu tham khảo, ngân hàng câu hỏi tổng hợp | [`06-ket-luan-va-hoi-dap/`](06-ket-luan-va-hoi-dap/) |
 
+Tài liệu theo vai trò: [`vai-tro-phuong-phap/`](vai-tro-phuong-phap/) dành cho người phụ trách rà soát phương pháp, kiến trúc và đối chiếu paper với code.
+
 ## Cách ôn hiệu quả
 
 - **Bản web:** https://claude.ai/artifact/H5CUQWgTethaUMC5Aq9nkF (nguồn: `trang-on-tap.html`), có ví dụ 6 bước chỉnh được và 44 thẻ hỏi đáp lọc theo phần và mức độ.
