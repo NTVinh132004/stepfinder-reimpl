@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập StepFinder</title>
+<meta name="claude:search" content="Trang ôn tập cho bài thuyết trình về StepFinder, mô hình tìm bước gây lỗi trong nhật ký hệ đa tác tử (KDD 2026). Có ví dụ chấm điểm 6 bước chỉnh được bằng thanh trượt, tóm tắt từng phần của slide và bộ thẻ hỏi đáp lọc theo phần và mức độ. Giống một sổ tay học tập kiểu flashcard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--red:light-dark(#e4002b,#ff4a5f);--grey:light-dark(#6a6a6a,#a3a3a3);--soft:light-dark(#f1f1f1,#1b1b1b);--line:light-dark(#111,#f1f1f1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;margin:22px 0 6px;line-height:1.2}
+p{margin:8px 0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:4px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px;max-width:34em}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:20px;background:var(--line);border:2px solid var(--line)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1}
+.figs b.r{color:var(--red)}
+.figs span{font-size:14px;color:var(--grey)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:4px}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.sec{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}}
+.num{font-stretch:125%;font-weight:800;font-size:clamp(56px,9vw,120px);line-height:.85;color:var(--red)}
+.slides{color:var(--grey);font-size:14px;margin-top:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+th{border-bottom:2px solid var(--line);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{font-weight:700}
+.warn{border-left:4px solid var(--red);padding:8px 14px;background:var(--soft);margin:14px 0}
+.eq{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--soft);padding:2px 6px;border-radius:3px}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:14px 0;border:2px solid var(--line)}
+.steps div{flex:1 1 150px;padding:12px;border-right:2px solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-size:15px}.steps span{font-size:14px;color:var(--grey)}
+/* ví dụ chấm điểm */
+.demo{border:2px solid var(--line);padding:16px}
+.demo h3{margin-top:0}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:10px 0 14px}
+@media(max-width:460px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.ctl label{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+.chk{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.chk label{display:flex;align-items:center;gap:8px;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.row .bar{height:22px;background:var(--soft);position:relative}
+.row .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--grey)}
+.row.top .bar i{background:var(--red)}
+.row.top{font-weight:700}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.out{margin-top:12px;font-size:15px}
+.out b{color:var(--red)}
+.reset{margin-top:10px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+/* hỏi đáp */
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+.prog{height:10px;background:var(--soft);margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--red)}
+.qs{display:grid;gap:0;border-top:2px solid var(--line)}
+.q{border-bottom:1px solid var(--grey);padding:14px 0}
+.q .meta{font-size:13px;color:var(--grey)}
+.q .t{font-weight:700;font-size:17px;margin:4px 0 8px}
+.q .a{display:none;background:var(--soft);padding:10px 14px;margin:8px 0}
+.q.open .a{display:block}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap}
+.q.known .t::after{content:" · đã thuộc";color:var(--red);font-weight:600;font-size:14px}
+footer{font-size:14px;color:var(--grey)}
+@media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .25s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="border-top:0">
+<div class="wrap hero">
+  <div>
+    <h1>Ôn tập StepFinder</h1>
+    <p class="lede">StepFinder tìm bước gây lỗi trong nhật ký của hệ đa tác tử bằng cách mã hoá từng bước rồi chấm điểm. Paper báo cáo mô hình vượt GPT-4o và các mô hình chuỗi. Khi chạy lại, nhóm chỉ đạt được con số đó nếu chọn checkpoint trên tập test như code gốc.</p>
+    <div class="figs">
+      <div><b>29,63%</b><span>Alg, theo paper</span></div>
+      <div><b>22,99%</b><span>HC, theo paper</span></div>
+      <div><b class="r">22–25%</b><span>Alg, chọn trên validation</span></div>
+      <div><b class="r">≈ 11%</b><span>HC, chọn trên validation</span></div>
+    </div>
+    <p class="slides">Tài liệu đi kèm slide StepFinder_UIT (41 slide). Chi tiết đầy đủ nằm trong thư mục <code>on-tap/</code> của repo.</p>
+  </div>
+
+  <div class="demo" id="demo">
+    <h3>Ví dụ 6 bước: điểm cuối = MLP + β·Δ + γ·b</h3>
+    <p style="font-size:14px;color:var(--grey);margin:0">Ví dụ doanh thu trên slide 16–21. Đáp án là bước 3 (SQL lấy nhầm quý). Thử tắt biến động hoặc vị trí để xem vì sao cần chúng.</p>
+    <div class="ctl">
+      <label for="beta">β (trọng số biến động) <output id="betaV">0,9</output></label>
+      <label for="gamma">γ (ưu tiên bước sớm) <output id="gammaV">0,4</output></label>
+      <input type="range" id="beta" min="0" max="1.5" step="0.05" value="0.9">
+      <input type="range" id="gamma" min="0" max="1.5" step="0.05" value="0.4">
+    </div>
+    <div class="chk">
+      <label><input type="checkbox" id="useD" checked> Dùng biến động Δ</label>
+      <label><input type="checkbox" id="useP" checked> Dùng vị trí b</label>
+    </div>
+    <div id="rows"></div>
+    <div class="out" id="out"></div>
+    <button class="reset" id="reset" type="button">Về cấu hình Alg</button>
+  </div>
+</div>
+</header>
+
+<nav aria-label="Các phần"><div class="scroll">
+  <a href="#bai-toan">1. Bài toán</a>
+  <a href="#tong-quan">2. Tổng quan</a>
+  <a href="#phuong-phap">3. Phương pháp</a>
+  <a href="#thuc-nghiem">4. Thực nghiệm</a>
+  <a href="#tai-lap">5. Tái lập</a>
+  <a href="#ket-luan">6. Kết luận</a>
+  <a href="#hoi-dap">Hỏi đáp</a>
+</div></nav>
+
+<section class="band" id="bai-toan"><div class="wrap sec">
+  <div><div class="num">1</div><div class="slides">Slide 1–4</div></div>
+  <div>
+    <h2>Tìm nơi lỗi bắt đầu, không phải nơi lỗi lộ ra</h2>
+    <div class="cols">
+      <div>
+        <ul>
+          <li><b>Hệ đa tác tử:</b> mỗi tác tử LLM một vai. Đầu ra bước này là đầu vào bước sau, nên lỗi lan dần.</li>
+          <li><b>Failure attribution:</b> cho một phiên <b>đã thất bại</b>, tìm bước gây lỗi. StepFinder chỉ làm mức bước, và giả định đã biết phiên thất bại.</li>
+          <li><b>Đầu vào:</b> T bước (tên tác tử, nội dung). <b>Đầu ra:</b> một điểm mỗi bước, argmax là dự đoán. Bài toán là chọn 1 trong T.</li>
+          <li><b>Nhãn (Who&amp;When):</b> bước <b>sớm nhất</b> mà nếu chỉ sửa nó thì nhiệm vụ thành công. Đây là định nghĩa phản thực tế.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tbl"><table>
+          <thead><tr><th>Bước</th><th>Tác tử</th><th>Nội dung</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Lập kế hoạch</td><td>So sánh quý I 2024 và 2025</td></tr>
+            <tr><td>2</td><td>SQL</td><td>Quý I/2024 = 100 tỷ</td></tr>
+            <tr class="hl"><td>3</td><td>SQL</td><td>Lấy <span style="color:var(--red)">quý II</span>/2025 = 150 tỷ</td></tr>
+            <tr><td>4</td><td>Phân tích</td><td>(150 − 100)/100 = 50%</td></tr>
+            <tr><td>5</td><td>Phân tích</td><td>Nhận xét tăng mạnh</td></tr>
+            <tr><td>6</td><td>Báo cáo</td><td>Quý I/2025 = 150 tỷ, tăng 50%</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:14px">Bước 3 đứng riêng vẫn "đúng". Phải đối chiếu với kế hoạch (bước 1) và báo cáo (bước 6) mới thấy sai. Ví dụ do nhóm tự dựng, không có trong paper. Đáp án đúng: 120 tỷ, tăng 20%.</p>
+      </div>
+    </div>
+    <h3>Ba câu hỏi nghiên cứu (cách nhóm diễn giải)</h3>
+    <p>Độ chính xác so với LLM (Bảng 2, 3) · Đóng góp của từng thành phần (Bảng 5) · Thời gian xử lý (Bảng 6).</p>
+  </div>
+</div></section>
+
+<section class="band" id="tong-quan"><div class="wrap sec">
+  <div><div class="num">2</div><div class="slides">Slide 5–6</div></div>
+  <div>
+    <h2>LLM chỉ dùng để mã hoá, mạng nhỏ học cách chấm điểm</h2>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>Cách</th><th>Làm gì</th><th>Hạn chế</th></tr></thead>
+      <tbody>
+        <tr><td>Đọc toàn bộ</td><td>Đưa cả nhật ký vào một prompt</td><td>Nhật ký dài gây nhiễu (HC khoảng 17 nghìn token)</td></tr>
+        <tr><td>Đọc từng bước</td><td>Hỏi lần lượt, dừng ở bước đầu bị cho là lỗi</td><td>Chậm nhất; có thể dừng ở lỗi nhỏ</td></tr>
+        <tr><td>Tìm nhị phân</td><td>Hỏi nửa đầu hay nửa sau rồi chia tiếp</td><td>Chọn sai một lần là mất bước đúng</td></tr>
+        <tr><td>BiGRU / TCN / Transformer</td><td>Học từ dữ liệu có nhãn, cùng MLP chấm điểm</td><td>Không dùng tác tử, biến động, vị trí</td></tr>
+        <tr class="hl"><td>StepFinder</td><td>Chuỗi + tác tử + biến động + vị trí + loss phụ</td><td>Cần sinh dữ liệu train bằng LLM</td></tr>
+      </tbody>
+    </table></div>
+    <p>Biến thể <b>(G)</b> cho LLM xem đáp án đúng của câu hỏi. GPT-4o tốt nhất đạt 20,11% (Alg) và 7,47% (HC). Bảng 7 (AgenTracer, CDC-MAS) là số tác giả trích từ paper khác, không chạy cùng điều kiện.</p>
+  </div>
+</div></section>
+
+<section class="band" id="phuong-phap"><div class="wrap sec">
+  <div><div class="num">3</div><div class="slides">Slide 7–22</div></div>
+  <div>
+    <h2>Bốn khối, khoảng 278 nghìn tham số học được</h2>
+    <div class="steps">
+      <div><b>1. Mã hoá</b><span>Qwen3-Embedding-0.6B đóng băng. Nội dung 128 chiều, tác tử 32 chiều</span></div>
+      <div><b>2. TFE</b><span>LayerNorm → BiLSTM 2 tầng (64 + 64) → LayerNorm</span></div>
+      <div><b>3. ASI</b><span>Attention 2 đầu + α·cos(tác tử) + cổng tác tử</span></div>
+      <div><b>4. Chấm điểm</b><span>MLP + β·Δ + γ·b, rồi argmax</span></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Mã hoá</h3>
+        <ul>
+          <li>Last-token pooling: lấy vector của token cuối làm embedding cả chuỗi.</li>
+          <li>Cắt 1024 chiều xuống 128 / 32 chiều đầu (Matryoshka): các chiều đầu đã mang nhiều nghĩa nhất.</li>
+          <li>Đóng băng: embedding tính một lần, train nhanh, ít overfit.</li>
+        </ul>
+        <h3>BiLSTM</h3>
+        <ul>
+          <li>f, i, o là cổng quên, vào, ra; <span class="eq">c_t = f⊙c_{t−1} + i⊙c̃</span>; <span class="eq">h_t = o⊙tanh(c_t)</span>.</li>
+          <li>Ô nhớ cập nhật bằng phép cộng nên gradient không bị triệt tiêu.</li>
+          <li>Đọc được hai chiều vì phiên đã kết thúc. LSTM một chiều chỉ đạt 9,20% trên HC (paper).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ASI: liên hệ giữa các bước</h3>
+        <ul>
+          <li><span class="eq">softmax(QKᵀ/√d_k + α·cos(r_i, r_j))</span>: hai bước cùng tác tử được cộng α (ví dụ 1,50 + 0,1 = 1,60).</li>
+          <li>Residual H_out + Attn·V. Code gốc có thêm <code>out_proj</code> 64→128.</li>
+          <li>Cổng <span class="eq">H ⊙ (1 + α·σ(W·r̄))</span>, r̄ = trung bình tác tử cả nhật ký, nên mọi bước dùng chung hệ số.</li>
+        </ul>
+        <h3>Chấm điểm và loss</h3>
+        <ul>
+          <li>Δ: sai phân bậc một ‖h_t − h_{t−1}‖ và bậc hai ‖h_t − 2h_{t−1} + h_{t−2}‖, chia trung bình rồi lấy TB.</li>
+          <li><span class="eq">b_t = −(t−1)/(T−1)</span>: ưu tiên bước sớm, vì nhãn là bước lỗi sớm nhất.</li>
+          <li><span class="eq">L = CE + λ·L_temporal</span>, với L_temporal là sai số khi đoán trạng thái bước kế tiếp. Chỉ dùng lúc train.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Hyperparameter (Bảng 1)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Tập</th><th class="n">lr</th><th class="n">α</th><th class="n">β</th><th class="n">γ</th><th class="n">λ</th></tr></thead>
+      <tbody>
+        <tr><td>Alg</td><td class="n">1e-3</td><td class="n">0,1</td><td class="n">0,9</td><td class="n">0,4</td><td class="n">0,9</td></tr>
+        <tr><td>HC</td><td class="n">1e-5</td><td class="n">0,3</td><td class="n">0,1</td><td class="n">0,75</td><td class="n">0,02</td></tr>
+      </tbody>
+    </table></div>
+    <p>Chung: AdamW, weight decay 1e-5, batch 16, tối đa 50 epoch, gradient clipping 1,0, dừng sớm sau 10 epoch. HC cần λ nhỏ vì L_temporal cộng bình phương trên 128 chiều nên lấn át CE. Repo đo được: mọi λ ≥ 0,1 trên HC làm accuracy rơi xuống còn 2–12%.</p>
+  </div>
+</div></section>
+
+<section class="band" id="thuc-nghiem"><div class="wrap sec">
+  <div><div class="num">4</div><div class="slides">Slide 23–30</div></div>
+  <div>
+    <h2>Theo paper, StepFinder dẫn đầu ở cả hai tập</h2>
+    <div class="cols">
+      <div class="tbl"><table>
+        <thead><tr><th>Who&amp;When</th><th class="n">Alg</th><th class="n">HC</th></tr></thead>
+        <tbody>
+          <tr><td>Hệ tác tử</td><td class="n">CaptainAgent</td><td class="n">Magentic-One</td></tr>
+          <tr><td>Nhật ký test</td><td class="n">126</td><td class="n">58</td></tr>
+          <tr><td>Độ dài test TB / max</td><td class="n">8,7 / 10</td><td class="n">51,6 / 130</td></tr>
+          <tr><td>Train do LLM sinh</td><td class="n">92 × 17 = 1.564</td><td class="n">186 × 14 = 2.604</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Accuracy (Bảng 2)</th><th class="n">Alg</th><th class="n">HC</th></tr></thead>
+        <tbody>
+          <tr><td>Ngẫu nhiên</td><td class="n">15,08</td><td class="n">4,60</td></tr>
+          <tr><td>GPT-4o tốt nhất</td><td class="n">20,11</td><td class="n">7,47</td></tr>
+          <tr><td>BiGRU</td><td class="n">23,28</td><td class="n">12,64</td></tr>
+          <tr><td>TCN</td><td class="n">24,34</td><td class="n">10,35</td></tr>
+          <tr><td>Transformer</td><td class="n">24,87</td><td class="n">9,19</td></tr>
+          <tr class="hl"><td>StepFinder</td><td class="n">29,63</td><td class="n">22,99</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <h3>Metric</h3>
+    <ul>
+      <li><b>Accuracy:</b> bước đứng đầu trùng nhãn. <b>Tolerance ±δ:</b> lệch tối đa δ bước.</li>
+      <li><b>Acc@3:</b> bước đúng nằm trong 3 bước điểm cao nhất. <b>MRR@3:</b> trung bình của 1/hạng nếu hạng ≤ 3, ngược lại 0. Ví dụ hạng 1, 3, 5 cho (1 + 1/3 + 0)/3 = 0,444.</li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h3>Ablation (Bảng 5)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Bỏ</th><th class="n">Alg</th><th class="n">HC</th></tr></thead>
+          <tbody>
+            <tr><td>Đầy đủ</td><td class="n">29,63</td><td class="n">22,99</td></tr>
+            <tr><td>TFE</td><td class="n">25,13</td><td class="n">12,64</td></tr>
+            <tr><td>ASI</td><td class="n">27,51</td><td class="n">18,97</td></tr>
+            <tr><td>Tác tử (AI)</td><td class="n">28,04</td><td class="n">19,54</td></tr>
+            <tr><td>MsDiff</td><td class="n">29,37</td><td class="n">19,54</td></tr>
+            <tr><td>Vị trí (PB)</td><td class="n">26,98</td><td class="n">20,11</td></tr>
+            <tr><td>TCLoss</td><td class="n">25,13</td><td class="n">16,67</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:14px">Nhiều mức chênh (0,3–2,6 điểm) nhỏ hơn hoặc ngang std. Trên Alg, 1 nhật ký = 0,79 điểm; trên HC, 1 nhật ký = 1,72 điểm.</p>
+      </div>
+      <div>
+        <h3>Thời gian mỗi nhật ký (Bảng 6)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Cách</th><th class="n">Alg (s)</th><th class="n">HC (s)</th></tr></thead>
+          <tbody>
+            <tr><td>Đọc toàn bộ</td><td class="n">2,92</td><td class="n">3,92</td></tr>
+            <tr><td>Đọc từng bước</td><td class="n">26,18</td><td class="n">35,49</td></tr>
+            <tr><td>Tìm nhị phân</td><td class="n">5,41</td><td class="n">6,92</td></tr>
+            <tr class="hl"><td>StepFinder</td><td class="n">0,61</td><td class="n">3,56</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:14px">Nhanh hơn đọc toàn bộ 79% (Alg) và 9% (HC). Trên HC, thời gian chủ yếu là mã hoá nhật ký dài. Bảng không tính chi phí sinh 4.168 nhật ký train. Đo lại trên T4: 1,53 s và 9,59 s.</p>
+      </div>
+    </div>
+    <p>Bảng 3 dùng cấu hình "cân bằng nhất" (Acc@1 = 28,84; Acc@3 = 60,31 / 30,46). Bảng 4 chọn checkpoint riêng cho Acc@3 thì đạt 64,81 / 35,06.</p>
+  </div>
+</div></section>
+
+<section class="band" id="tai-lap"><div class="wrap sec">
+  <div><div class="num">5</div><div class="slides">Slide 31–38</div></div>
+  <div>
+    <h2>Con số tái lập được, nhưng nhờ chọn checkpoint trên test</h2>
+    <div class="warn"><b>Phát hiện lớn nhất:</b> <code>main.py</code> đánh giá trên test sau mỗi epoch, giữ epoch có test accuracy cao nhất và dừng sớm theo test. Paper không nhắc điều này.</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Accuracy (%)</th><th class="n">Chọn trên test</th><th class="n">Chọn trên validation</th></tr></thead>
+      <tbody>
+        <tr><td>Alg, code gốc (5 seed)</td><td class="n">29,37 ± 2,63</td><td class="n">24,92 ± 3,25</td></tr>
+        <tr><td>Alg, bản viết lại (5 seed)</td><td class="n">29,52 ± 2,34</td><td class="n">22,86 ± 2,34</td></tr>
+        <tr><td>HC, code gốc (6 seed)</td><td class="n">21,55 ± 4,19</td><td class="n">11,21 ± 3,74</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cols">
+      <div>
+        <h3>Đối chiếu dữ liệu</h3>
+        <ul>
+          <li>Câu hỏi train phân biệt: 87 so với 92 paper ghi (Alg); 145 so với 186 (HC). Chưa giải thích được.</li>
+          <li>Câu hỏi test trùng train sau khi bỏ đường dẫn file: <b>15/126</b> (Alg). HC: <b>2</b> khớp hoàn toàn, <b>4</b> nếu tính cả 2 câu gần khớp (0,958 và 0,668).</li>
+          <li>Bỏ 15 file trùng thì accuracy đổi dưới 1 điểm. Rò rỉ có thật nhưng không phải nguyên nhân chính.</li>
+        </ul>
+        <h3>Baseline và ablation khi chạy lại</h3>
+        <ul>
+          <li>BiGRU, TCN, Transformer cài lại đạt 28,6–30,2% trên Alg (1 seed), ngang StepFinder.</li>
+          <li>Ablation 5 seed (Alg): bỏ TFE giảm khoảng 4,4 điểm. Bỏ TCLoss, PB hoặc AI <b>không</b> làm giảm accuracy.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Deviation M2 trên HC (6 seed)</h3>
+        <ul>
+          <li>Paper (Eq. 9) tính vị trí theo T của từng nhật ký; code gốc theo T_max của cả batch.</li>
+          <li>Cách của code cao hơn <b>+5,75 điểm</b> (t = 3,37, thắng 6/6 seed). Bản viết lại khi bật cách này khớp code gốc (chênh 0,57, không có ý nghĩa).</li>
+          <li>Làm đúng Eq. 9 thì HC chỉ đạt khoảng 15%.</li>
+        </ul>
+        <h3>Nguồn các số trên slide 5.2</h3>
+        <ul>
+          <li><b>Khớp:</b> "môi trường B = 28,41%" là code gốc, Kaggle 2×T4, 5 seed, chọn trên test.</li>
+          <li><b>Không khớp với repo:</b> Acc@2/Acc@3 của B, "bỏ TFE −8,10", lọc trùng 27,75→26,67, HC nửa cuối 38,33%. Người phụ trách phải biết rõ từng số lấy từ log nào và bao nhiêu seed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ket-luan"><div class="wrap sec">
+  <div><div class="num">6</div><div class="slides">Slide 39–41</div></div>
+  <div>
+    <h2>Kết luận trong 30 giây</h2>
+    <p class="lede">StepFinder mã hoá từng bước bằng một mô hình embedding đóng băng, rồi dùng BiLSTM và attention có xét tác tử để chấm điểm, cộng thêm mức biến động và ưu tiên bước sớm. Paper báo cáo 29,63% (Alg) và 22,99% (HC), nhanh hơn cách đọc toàn bộ 79% trên Alg. Nhóm tái lập được con số này khi làm đúng như code gốc. Nhưng code gốc chọn checkpoint trên test; chọn trên validation thì kết quả thấp hơn và ngang các baseline.</p>
+    <h3>Nếu thầy hỏi nhóm học được gì</h3>
+    <ul>
+      <li>Đọc vòng train/eval của code trước khi tin bảng số.</li>
+      <li>Tái lập được con số chưa có nghĩa là xác nhận được kết luận.</li>
+      <li>Kiểm tra dữ liệu, kể cả khi paper đã khẳng định.</li>
+      <li>Với test nhỏ, cần nhiều seed và kiểm định thống kê; không kết luận từ chênh lệch nhỏ hơn std.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="hoi-dap"><div class="wrap">
+  <h2>Hỏi đáp: tự trả lời thành lời trước khi mở đáp án</h2>
+  <div class="bar2">
+    <label for="fPhase">Phần</label>
+    <select id="fPhase">
+      <option value="">Tất cả</option>
+      <option value="1">1. Bài toán</option>
+      <option value="2">2. Tổng quan</option>
+      <option value="3">3. Phương pháp</option>
+      <option value="4">4. Thực nghiệm</option>
+      <option value="5">5. Tái lập</option>
+    </select>
+    <label for="fLv">Mức</label>
+    <select id="fLv">
+      <option value="">Tất cả</option>
+      <option value="A">A. Cơ bản</option>
+      <option value="B">B. Cơ chế</option>
+      <option value="C">C. Phản biện</option>
+    </select>
+    <button id="hideKnown" type="button">Ẩn câu đã thuộc</button>
+    <button id="shuffle" type="button">Xáo thứ tự</button>
+  </div>
+  <div class="prog"><i id="progBar" style="width:0"></i></div>
+  <p id="progTxt" style="font-size:14px;color:var(--grey);margin:0 0 12px"></p>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  Nguồn: Zhu và cộng sự, StepFinder, KDD 2026 (arXiv:2606.03467); code gốc taiyu-zhu/StepFinder @ 48d71c7; các bảng trong <code>experiments/tables/</code> và báo cáo <code>reports/bao-cao.md</code> của repo tái lập. Ví dụ doanh thu và các điểm trong đó là số giả lập để minh hoạ. Đánh dấu "đã thuộc" chỉ lưu trong trình duyệt của bạn.
+</div></footer>
+
+<script>
+{
+const Q = [
+ ["1","A","StepFinder giải bài toán gì? Đầu vào, đầu ra là gì?","Tìm bước gây ra thất bại trong nhật ký của một hệ đa tác tử đã chạy hỏng. Đầu vào: T bước, mỗi bước gồm tên tác tử và nội dung. Đầu ra: một điểm mỗi bước, argmax là dự đoán."],
+ ["1","A","Failure attribution khác phát hiện lỗi thế nào?","Phát hiện lỗi hỏi \"phiên này có sai không\". Failure attribution hỏi \"sai ở đâu, do ai\". StepFinder giả định đã biết phiên thất bại."],
+ ["1","B","Vì sao nhãn là bước sớm nhất chứ không phải bước sai rõ nhất?","Theo định nghĩa phản thực tế của Who&When: sửa bước sớm nhất có tính quyết định là đủ để cứu cả phiên, các bước sai sau chỉ là hệ quả. Người vận hành cũng cần sửa đúng gốc."],
+ ["1","B","Vì sao coi đây là chọn 1 trong T mà không phân loại nhị phân từng bước?","Mỗi nhật ký có đúng một nhãn, nên softmax + cross-entropy cho các bước cạnh tranh nhau và cho ra thứ hạng, dùng được cho Acc@K và MRR. Phân loại nhị phân dễ ra nhiều hoặc không có bước lỗi nào, và dữ liệu mất cân bằng nặng."],
+ ["1","B","StepFinder có tìm được tác tử gây lỗi không?","Không trực tiếp, vì paper chỉ làm mức bước. Đoán đúng bước thì suy ra được tác tử; ngược lại thì không, vì một tác tử có thể chạy nhiều bước."],
+ ["1","C","Ví dụ doanh thu lấy từ đâu?","Nhóm tự dựng để minh hoạ, không có trong paper. Điểm MLP và trạng thái ẩn đều là số giả lập; các phép tính đã được kiểm tra bằng script."],
+ ["2","A","Ba cách hỏi LLM trong Who&When là gì?","Đọc toàn bộ (một prompt cho cả nhật ký), đọc từng bước (dừng ở bước đầu bị cho là lỗi), tìm nhị phân (hỏi nửa nào rồi chia tiếp). Biến thể (G) cho LLM xem đáp án đúng."],
+ ["2","B","Vì sao GPT-4o lại kém, có khi ngang ngẫu nhiên?","Nhật ký dài làm LLM mất chú ý. Bước lỗi quyết định thường trông hợp lệ khi đứng riêng. LLM hay chỉ vào nơi lỗi lộ ra thay vì nơi lỗi bắt đầu."],
+ ["2","B","Sao không fine-tune một LLM?","Rất tốn kém, vì phải đọc cả nhật ký dài mỗi lần. StepFinder đóng băng mô hình 0,6B và chỉ train khoảng 278 nghìn tham số, chạy được cả trên CPU. Paper không so sánh với LLM fine-tune."],
+ ["2","B","TCN khác RNN thế nào?","TCN dùng tích chập 1 chiều với causal padding (chỉ nhìn quá khứ) và dilation 2^i (tầng sau nhìn xa hơn). Tính song song được, gradient ổn định hơn, nhưng vùng nhìn bị giới hạn bởi số tầng và kernel."],
+ ["2","C","So với BiGRU, TCN, Transformer có công bằng không?","Paper dùng chung embedding, MLP và dữ liệu, chỉ đổi encoder, nhưng không công bố hyperparameter hay code baseline. Khi nhóm cài lại và train cùng lịch, baseline đạt 28–30% trên Alg, ngang StepFinder."],
+ ["3","A","Kể tên 4 khối của mô hình theo thứ tự.","Mã hoá Qwen3 (đóng băng, 128/32 chiều) → TFE (BiLSTM 2 tầng) → ASI (attention 2 đầu + bias cosine tác tử + cổng) → chấm điểm (MLP + β·Δ + γ·b)."],
+ ["3","A","Loss gồm những gì?","L = CE(softmax trên T bước, nhãn) + λ·L_temporal. L_temporal là sai số bình phương khi đoán trạng thái ẩn của bước kế tiếp. Chỉ dùng lúc train."],
+ ["3","B","Cơ chế cổng của LSTM hoạt động thế nào?","Cổng quên giữ bao nhiêu ô nhớ cũ, cổng vào ghi bao nhiêu nội dung mới, c_t = f⊙c_{t−1} + i⊙c̃; cổng ra cho h_t = o⊙tanh(c_t). Cập nhật bằng phép cộng nên tránh vanishing gradient."],
+ ["3","B","Vì sao dùng BiLSTM hai chiều?","Bước lỗi thường trông đúng khi đứng riêng; cần cả kế hoạch phía trước và hệ quả phía sau. Phiên đã kết thúc nên đọc ngược được. LSTM một chiều chỉ đạt 9,20% trên HC."],
+ ["3","B","Vì sao cần attention khi đã có BiLSTM?","BiLSTM truyền thông tin tuần tự nên bước xa bị mờ. Attention nối trực tiếp hai bước bất kỳ (bước 3 với bước 6), và là chỗ đưa được bias tác tử vào."],
+ ["3","B","Thông tin tác tử vào mô hình ở đâu?","Hai chỗ, cùng hệ số α: bias α·cos(r_i, r_j) cộng vào điểm attention trước softmax, và cổng H ⊙ (1 + α·σ(W·r̄)) với r̄ là trung bình tác tử cả nhật ký."],
+ ["3","B","Vì sao chia √d_k trong attention?","Tích vô hướng d_k chiều có phương sai tăng theo d_k; giá trị lớn làm softmax gần one-hot và gradient gần 0. Chia √d_k giữ phương sai khoảng 1."],
+ ["3","B","Sai phân bậc một và bậc hai nghĩa là gì?","Bậc một ‖h_t − h_{t−1}‖ là \"vận tốc\". Bậc hai ‖h_t − 2h_{t−1} + h_{t−2}‖ là \"gia tốc\". Bước lỗi làm câu chuyện rẽ hướng đột ngột nên cả hai đều lớn."],
+ ["3","B","Tính lại điểm cuối của bước 3.","0,6 + 0,9 × 3 + 0,4 × (−0,4) = 3,14. Δ = (4 ÷ (8/6) + 3 ÷ 1)/2 = 3."],
+ ["3","B","Vì sao softmax cho bước 3 là 58,1%?","e^3,14 / Σ e^điểm ≈ 23,10 / 39,75 ≈ 0,581. CE = −ln 0,581 ≈ 0,54. Tổng loss minh hoạ: 0,54 + 0,9 × 1,82 ≈ 2,18."],
+ ["3","B","Position bias có làm mô hình luôn chọn bước 1 không?","Không: γ·b tối đa chỉ trừ γ (0,4 trên Alg), trong khi MLP và Δ chênh nhiều hơn. Nhưng nó có lợi khi test lệch về đầu: chỉ số bước lỗi trung bình ở test Alg là 3,0 so với 8,0 ở train."],
+ ["3","B","Sao đóng băng Qwen3 và cắt xuống 128 chiều?","Rẻ, nhanh (tính embedding một lần), ít overfit với vài nghìn nhật ký. Qwen3-Embedding huấn luyện theo Matryoshka nên các chiều đầu đã mang phần lớn thông tin."],
+ ["3","B","Vì sao HC dùng λ = 0,02 còn Alg dùng 0,9?","L_temporal cộng bình phương trên 128 chiều nên rất lớn, nhất là với nhật ký dài, và lấn át CE. Repo đo được: trên HC, mọi λ ≥ 0,1 làm accuracy rơi còn 2–12%."],
+ ["3","C","Temporal consistency loss có thực sự giúp không?","Paper báo bỏ nó giảm 4,5 điểm (Alg) và 6,3 điểm (HC). Repo chạy 5 seed trên Alg không thấy giảm (29,68 so với 29,52). Có thể vì L_temporal quá lớn và lấn át CE. Đây là điểm chưa tái lập được."],
+ ["3","C","Code gốc khác paper ở đâu quan trọng nhất?","Chọn checkpoint trên test (paper không nói), và position bias theo T_max của batch thay vì T của nhật ký (M2): +5,75 điểm trên HC, và dự đoán phụ thuộc vào nhật ký nằm cùng batch."],
+ ["4","A","Dataset là gì? Alg và HC khác nhau thế nào?","Who&When, 184 nhật ký thất bại. Alg: 126 nhật ký, CaptainAgent, tối đa 10 bước. HC: 58 nhật ký, Magentic-One, tối đa 130 bước. Train (1.564 và 2.604) do LLM sinh lại."],
+ ["4","A","Kết quả chính là bao nhiêu?","29,63% (Alg) và 22,99% (HC). Mô hình chuỗi tốt nhất 24,87 / 12,64; GPT-4o tốt nhất 20,11 / 7,47; ngẫu nhiên 15,08 / 4,60."],
+ ["4","A","Acc@3 và MRR@3 là gì?","Acc@3: tỉ lệ nhật ký có bước đúng trong top 3. MRR@3: trung bình 1/hạng nếu hạng ≤ 3, ngược lại 0."],
+ ["4","B","Vì sao HC khó hơn Alg nhiều?","Nhật ký dài hơn nhiều nên nhiều ứng viên; tác tử như WebSurfer sinh nội dung dài nhiều nhiễu; train HC (TB 21 bước) khác phân phối test (TB 52 bước)."],
+ ["4","B","Random 15,08% trên Alg tính thế nào?","Kỳ vọng chọn đều là trung bình 1/T; repo tính ra 12,00%, thấp hơn paper. Paper không nói cách tính nên chênh lệch chưa giải thích được."],
+ ["4","C","Train do LLM sinh thì nhãn có tin được không?","Đây là hạn chế: nhãn do LLM tự gán có thể sai, và phân phối khác test. Nhưng test là nhãn người gán của Who&When nên phần đánh giá vẫn đáng tin."],
+ ["4","C","StepFinder có thật sự rẻ hơn LLM không?","Khi suy luận thì có: không sinh token, mô hình mã hoá 0,6B. Nhưng Bảng 6 không tính chi phí sinh khoảng 4.168 nhật ký train và chi phí huấn luyện. Trên HC chỉ nhanh hơn đọc toàn bộ 9%."],
+ ["4","C","Chênh 0,26 điểm khi bỏ MsDiff có ý nghĩa không?","Không. Trên Alg, 1 nhật ký = 0,79 điểm, nên 0,26 điểm chưa bằng một nhật ký, và nhỏ hơn nhiều so với std 1,50."],
+ ["5","C","Kết quả của paper có tin được không?","Con số tái lập được (29,52 so với 29,63), nhưng code gốc chọn checkpoint và dừng sớm trên test. Chọn trên validation thì còn 22–25% (Alg) và khoảng 11% (HC), ngang baseline."],
+ ["5","C","Ai cũng early stopping, chọn trên test sai ở đâu?","Early stopping phải dựa trên validation. Dừng và chọn theo test thì test đã bị dùng để tối ưu, không còn là ước lượng không thiên lệch. Với 50 epoch và 126 nhật ký, lấy max là chọn epoch \"may mắn\": lạc quan khoảng 4,5–6,7 điểm."],
+ ["5","C","Clean protocol giảm điểm có phải chỉ vì ít dữ liệu train?","Một phần: bớt 15% train làm validation. Ngoài ra validation có phân phối giống train (lỗi muộn), còn test lệch về đầu, nên mức giảm gồm cả tác động của lệch phân phối."],
+ ["5","C","Train và test có thực sự tách biệt?","Không hoàn toàn: sau khi bỏ đường dẫn file, 15/126 câu hỏi test Alg trùng train (HC: 2 khớp hoàn toàn, 4 nếu tính gần khớp). Bỏ chúng thì accuracy đổi dưới 1 điểm."],
+ ["5","C","Sao biết bản viết lại của nhóm đúng?","Unit test chép trọng số model gốc sang cho đầu ra trùng đến 1e-5; embedding giống hệt script gốc (chênh tối đa 0.0 trên 1.690 file); code gốc chạy trên cùng feature cho 29,37 so với 29,52."],
+ ["5","C","Kết quả có phụ thuộc GPU hay fp16 không?","Rất ít: feature fp16 và fp32 có cosine ≥ 0,99999, accuracy chênh trong khoảng 1 std (29,37 CPU so với 28,41 GPU với code gốc)."],
+ ["5","C","58 nhật ký HC thì kết luận được gì?","1 nhật ký = 1,72 điểm, nên cần nhiều seed và kiểm định cặp. Kết luận M2 dùng 6 seed, t = 3,37 > 2,571 (ngưỡng α = 0,05, 5 bậc tự do). Kết luận chỉ dựa trên 1 seed là định tính."],
+ ["5","C","Số trên slide 5.2 chạy bao nhiêu seed, protocol nào?","Người phụ trách phải tự trả lời. Repo chỉ xác nhận \"môi trường B = 28,41%\": code gốc, Kaggle 2×T4, fp16, 5 seed, chọn trên test. Các số khác không có trong log repo."],
+ ["5","C","StepFinder có tổng quát sang hệ tác tử khác không?","Chưa chứng minh. Hai tập được train riêng với hyperparameter rất khác (lr chênh 100 lần); hệ tác tử mới nhiều khả năng phải sinh dữ liệu và train lại."],
+ ["5","C","Nếu làm tiếp, nhóm sẽ làm gì?","Chọn checkpoint trên validation và báo nhiều seed; tách theo mã câu hỏi trước khi sinh dữ liệu; chuẩn hoá L_temporal theo số chiều; thử nghiệm nhân quả bằng cách sửa bước dự đoán rồi chạy lại hệ tác tử; so với LLM nhỏ fine-tune."]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const LV = {A:"Cơ bản",B:"Cơ chế",C:"Phản biện"};
+const PH = {"1":"Bài toán","2":"Tổng quan","3":"Phương pháp","4":"Thực nghiệm","5":"Tái lập"};
+const KEY = "sf-on-tap-known";
+let known = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) {} };
+let order = Q.map((_, i) => i);
+let hideKnown = false;
+
+function renderQs() {
+  const p = $("fPhase").value, l = $("fLv").value;
+  const pool = order.filter(i => (!p || Q[i][0] === p) && (!l || Q[i][1] === l));
+  const show = pool.filter(i => !(hideKnown && known.has(i)));
+  $("qs").innerHTML = show.map(i => {
+    const [ph, lv, q, a] = Q[i];
+    return `<div class="q${known.has(i) ? " known" : ""}" data-i="${i}">
+      <div class="meta">Phần ${ph} · ${PH[ph]} · Mức ${lv} (${LV[lv]})</div>
+      <div class="t">${esc(q)}</div>
+      <div class="a">${esc(a)}</div>
+      <div class="acts"><button type="button" data-act="open">Hiện đáp án</button><button type="button" data-act="known">${known.has(i) ? "Bỏ đánh dấu" : "Đã thuộc"}</button></div>
+    </div>`;
+  }).join("") || "<p>Không còn câu nào trong bộ lọc này.</p>";
+  const k = pool.filter(i => known.has(i)).length;
+  $("progBar").style.width = (pool.length ? 100 * k / pool.length : 0) + "%";
+  $("progTxt").textContent = `Đã thuộc ${k}/${pool.length} câu trong bộ lọc · tổng ${Q.length} câu`;
+}
+
+$("qs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const card = b.closest(".q"), i = +card.dataset.i;
+  if (b.dataset.act === "open") {
+    card.classList.toggle("open");
+    b.textContent = card.classList.contains("open") ? "Ẩn đáp án" : "Hiện đáp án";
+  } else {
+    known.has(i) ? known.delete(i) : known.add(i);
+    save(); renderQs();
+  }
+});
+$("fPhase").addEventListener("change", renderQs);
+$("fLv").addEventListener("change", renderQs);
+$("hideKnown").addEventListener("click", e => {
+  hideKnown = !hideKnown;
+  e.currentTarget.classList.toggle("on", hideKnown);
+  e.currentTarget.textContent = hideKnown ? "Hiện câu đã thuộc" : "Ẩn câu đã thuộc";
+  renderQs();
+});
+$("shuffle").addEventListener("click", () => {
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  renderQs();
+});
+
+// Ví dụ 6 bước (giống on-tap/03-phuong-phap/kiem_tra_vi_du.py)
+const H = [1, 2, 6, 7, 8, 9], MLP = [0.1, 0.2, 0.6, 0.8, 0.5, 1.1];
+const NAME = ["1 · Kế hoạch", "2 · SQL 2024", "3 · SQL nhầm quý", "4 · Tính mức tăng", "5 · Nhận xét", "6 · Báo cáo"];
+const T = H.length;
+const diff = s => H.map((_, t) => t < s ? 0 : Math.abs(H[t] - s * H[t - 1] + (s - 1) * H[t - s]));
+const d1 = diff(1), d2 = diff(2);
+const m1 = d1.reduce((a, b) => a + b) / T, m2 = d2.reduce((a, b) => a + b) / T;
+const DELTA = d1.map((x, t) => (x / m1 + d2[t] / m2) / 2);
+const B = H.map((_, t) => -t / (T - 1));
+const fmt = (x, n = 2) => x.toFixed(n).replace(".", ",");
+
+function draw() {
+  const beta = +$("beta").value, gamma = +$("gamma").value;
+  const uD = $("useD").checked, uP = $("useP").checked;
+  $("betaV").textContent = fmt(beta); $("gammaV").textContent = fmt(gamma);
+  const f = MLP.map((l, t) => l + (uD ? beta * DELTA[t] : 0) + (uP ? gamma * B[t] : 0));
+  const mx = Math.max(...f.map(Math.abs), 0.01);
+  const top = f.indexOf(Math.max(...f));
+  $("rows").innerHTML = f.map((v, t) => `<div class="row${t === top ? " top" : ""}"><span>${NAME[t]}</span><span class="bar"><i style="width:${Math.max(0, v) / mx * 100}%"></i></span><span class="v">${fmt(v, 3)}</span></div>`).join("");
+  const z = f.map(Math.exp), s = z.reduce((a, b) => a + b);
+  const p3 = z[2] / s;
+  const rank = f.map((v, t) => [v, t]).sort((a, b) => b[0] - a[0]).map(x => x[1] + 1);
+  $("out").innerHTML = `Chọn bước <b>${top + 1}</b>${top === 2 ? " (đúng)" : " (sai, đáp án là bước 3)"} · thứ hạng ${rank.join(" › ")} · p(bước 3) = ${fmt(100 * p3, 1)}% · CE = ${fmt(-Math.log(p3), 2)}`;
+}
+for (const id of ["beta", "gamma", "useD", "useP"]) $(id).addEventListener("input", draw);
+$("reset").addEventListener("click", () => {
+  $("beta").value = 0.9; $("gamma").value = 0.4; $("useD").checked = true; $("useP").checked = true; draw();
+});
+
+draw();
+renderQs();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -19,6 +19,7 @@ Tài liệu này giúp nhóm hiểu chắc mọi kiến thức trên bộ slide 
 
 ## Cách ôn hiệu quả
 
+- **Bản web:** https://claude.ai/artifact/H5CUQWgTethaUMC5Aq9nkF (nguồn: `trang-on-tap.html`), có ví dụ 6 bước chỉnh được và 44 thẻ hỏi đáp lọc theo phần và mức độ.
 - **Lần 1:** đọc phần "Nắm ý chính" của cả 6 thư mục để thấy mạch câu chuyện.
 - **Lần 2:** mỗi người phụ trách phần mình trình bày, đọc kỹ "Hiểu sâu". Chạy `python on-tap/03-phuong-phap/kiem_tra_vi_du.py` để tự thấy từng con số của ví dụ 6 bước được tính ra thế nào.
 - **Lần 3:** dùng [`06-ket-luan-va-hoi-dap/ngan-hang-cau-hoi.md`](06-ket-luan-va-hoi-dap/ngan-hang-cau-hoi.md) để hỏi chéo nhau. Che đáp án, tự nói thành lời, rồi mới mở ra.
