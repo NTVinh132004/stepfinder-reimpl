@@ -9,7 +9,9 @@ Thầy thường hỏi người giữ vai trò này theo ba hướng:
 
 Tài liệu này chuẩn bị cho cả ba.
 
-**Đọc kèm:** [`so-sanh-cach-tiep-can.md`](so-sanh-cach-tiep-can.md): StepFinder khác gì LLM và mô hình chuỗi (slide 2.1).
+**Đọc kèm:**
+- [`so-sanh-cach-tiep-can.md`](so-sanh-cach-tiep-can.md): StepFinder khác gì LLM và mô hình chuỗi (slide 2.1).
+- [`content-va-agent-embedding.md`](content-va-agent-embedding.md): hai loại embedding, số liệu thật, và vì sao bias tác tử rất yếu (slide 9, 15).
 
 **Chạy thử trước khi ôn** (mất khoảng 5 giây, cần đứng ở gốc repo):
 
