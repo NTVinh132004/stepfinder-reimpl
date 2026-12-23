@@ -3,6 +3,7 @@
 Tái lập (reimplementation) paper **StepFinder: A Temporal Semantic Framework for Failure Attribution in Multi-Agent Systems** (KDD 2026, [arXiv:2606.03467](https://arxiv.org/abs/2606.03467)) trên **Who&When Algorithm-Generated** (5 seed, hai protocol), cùng một đợt tái lập toàn bộ thực nghiệm của paper với seed 42 trên cả Algorithm-Generated và Hand-Crafted. Đây là đồ án cuối kỳ thạc sĩ CS.
 
 - Code chính thức (tham khảo, MIT): https://github.com/taiyu-zhu/StepFinder @ `48d71c7`
+- Tài liệu ôn tập thuyết trình: [`on-tap/`](on-tap/)
 - Ghi chú paper: [`docs/paper-notes.md`](docs/paper-notes.md) · Kế hoạch: [`docs/plan.md`](docs/plan.md) · Deviation: [`docs/deviations.md`](docs/deviations.md)
 - Kết quả: [`experiments/tables/alg_main.md`](experiments/tables/alg_main.md) (5 seed, Alg) · [`experiments/tables/s42_full.md`](experiments/tables/s42_full.md) (seed 42, toàn bộ Bảng 2–6 và Hình 3–5, cả hai subset) · [`experiments/tables/hc_m2.md`](experiments/tables/hc_m2.md) (kiểm chứng M2 trên HC, 6 seed) · [`experiments/tables/hc_m2.md`](experiments/tables/hc_m2.md) (kiểm chứng M2 trên HC, 6 seed) · Báo cáo: [`reports/`](reports/)
 
