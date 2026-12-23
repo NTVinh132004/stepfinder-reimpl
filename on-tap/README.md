@@ -19,6 +19,8 @@ Tài liệu này giúp nhóm hiểu chắc mọi kiến thức trên bộ slide 
 
 Tài liệu theo vai trò: [`vai-tro-phuong-phap/`](vai-tro-phuong-phap/) dành cho người phụ trách rà soát phương pháp, kiến trúc và đối chiếu paper với code.
 
+Bảng từ khoá và viết tắt trên slide: [`tu-khoa-viet-tat.md`](tu-khoa-viet-tat.md).
+
 ## Cách ôn hiệu quả
 
 - **Bản web:** https://claude.ai/artifact/H5CUQWgTethaUMC5Aq9nkF (nguồn: `trang-on-tap.html`), có ví dụ 6 bước chỉnh được và 44 thẻ hỏi đáp lọc theo phần và mức độ.
